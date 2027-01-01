@@ -8,7 +8,7 @@ import { importRoots, manifestName, parseManifest, validatePath, checkProse, req
 const privacyOnly = process.argv.length === 3 && process.argv[2] === '--privacy-only';
 const limit = 8 * 1024 * 1024, sourceLimit = 1024 * 1024;
 const template = '.github/ISSUE_TEMPLATE/change.yml';
-const required = [template, 'CONTRIBUTING.md', 'AGENTS.md', '.github/pull_request_template.md', 'docs/contracts/README.md'];
+const required = [template, 'CONTRIBUTING.md', '.github/pull_request_template.md', 'docs/contracts/README.md'];
 const manifests = importRoots.map(root => root + '/' + manifestName);
 const decode = bytes => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
 const git = (args, input) => execFileSync('git', ['--no-replace-objects', ...args], {

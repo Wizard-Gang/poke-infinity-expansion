@@ -5,7 +5,7 @@ description: Build or review Emerald locations, map layouts, connections, warps,
 
 # Build a location
 
-Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
 1. Run `python3 skills/emerald-design/scripts/inspect_map.py OldaleTown`, substituting the target. Inspect both ends of each affected link. Sketch walkable entry, exit, intended obstacle, and return route with coordinates and elevation.
 2. Resolve `data/maps/<Name>/map.json` to its layout in `data/layouts/layouts.json`. Check other owners of the layout, blockdata, border, tilesets, shared_events_map and shared_scripts_map. A local NPC usually needs only an event edit. For a unique floor plan on a shared layout, give it separate blockdata and a distinct layout entry. Keep the shared original intact.

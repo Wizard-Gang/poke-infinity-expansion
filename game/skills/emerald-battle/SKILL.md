@@ -5,7 +5,7 @@ description: Implement and test battle moves, abilities, held effects, and confi
 
 # Change a battle rule
 
-Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
 Describe when the effect triggers, legal targets, ordering, duration, failure message, and cleanup. Identify the closest existing effect and one interaction that must stay unchanged. Search the active configuration and guards in include/config/ before adding a switch. Follow docs/STYLEGUIDE.md for C changes.
 

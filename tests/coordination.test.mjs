@@ -20,7 +20,7 @@ function fixture() {
         '### Risk', 'High', '### Risk rationale', 'Misleading an agent', '### Scope', 'One scoped improvement',
         '### Acceptance', '- AC1 | Clean checkout | run checks | pass safely | `npm run check`',
         '### Controls', 'Paths: ' + paths, 'Requires: ' + requires,
-        'References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/' + base + '/AGENTS.md)',
+        'References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/' + base + '/CONTRIBUTING.md)',
         'Baseline: Missing source context', 'Environment: Node 22 with Git',
         'Evidence: Verify safe refusal with offline tests', '### Recovery', 'Restore the last good tree.'].join('\n') };
     if (type === 'RELEASE') issue.title = issue.title.split(' Example')[0] + ' v1.2.3';
@@ -257,7 +257,7 @@ test('autonomous pickup requires complete cloud references before any write', as
     ]),
     line => line.replace('github.com/', 'github.com.invalid/'),
     line => line.replace('/blob/' + base, '/blob/main'),
-    line => line.replace('/AGENTS.md', '/../AGENTS.md'),
+    line => line.replace('/CONTRIBUTING.md', '/../CONTRIBUTING.md'),
   ]) {
     const f = fixture();
     f.work.body = change(f.work.body);
