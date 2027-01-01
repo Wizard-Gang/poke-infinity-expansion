@@ -214,8 +214,9 @@ TEST("Match call rematches choose the next party and stay in their save")
         EXPECT_EQ(GetRematchTrainerIdFromTable(sWestTable, 10), 42);
         SetTrainerFlag(party);
         ClearTrainerWantRematchState(sEastTable, party);
-        Reload();
     }
+    Reload(); // Each save takes a while, so the cleared state is only reloaded once
+    EXPECT(!IsFirstTrainerIdReadyForRematch(sEastTable, 10));
     EXPECT_EQ(GetRematchTrainerIdFromTable(sEastTable, 10), 12); // The last party stays
     *gSaveBlock1Ptr = *backup;
     Free(backup);
