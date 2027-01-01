@@ -91,6 +91,13 @@ class Queue(unittest.TestCase):
             self.assertFalse(self.results)
             self.assertNotEqual(json.loads(self.record.read_text())['state'], 'building')
 
+    def test_receipt_accepts_every_number_that_fits_an_issue_id(self):
+        rest = f" {self.sha} {self.digest} {self.trust['live']}"
+        for number in ('5', '9999', '10000', '99999'):
+            self.assertEqual(watch.RECEIPT.fullmatch('Frozen prepare ' + number + rest)[2], number)
+        for number in ('0', '00005', '100000'):
+            self.assertIsNone(watch.RECEIPT.fullmatch('Frozen prepare ' + number + rest), number)
+
     def test_backoff(self):
         def limited(path):
             raise watch.Backoff(600)

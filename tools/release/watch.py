@@ -22,7 +22,7 @@ SHA = r'[0-9a-f]{40}'
 VALIDATION = 1 + 3 + 1 + 1 + 2 + 2
 PAIR = VALIDATION * 2 + 1  # The builder also reads the run by ID.
 FLOOR = 3
-RECEIPT = re.compile(r'Frozen (prepare|noop) ([1-9][0-9]{0,3}) (' + SHA + r') ([0-9a-f]{64}) (\S+)')
+RECEIPT = re.compile(r'Frozen (prepare|noop) ([1-9][0-9]{0,4}) (' + SHA + r') ([0-9a-f]{64}) (\S+)')
 VERSION = r'v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
 
 

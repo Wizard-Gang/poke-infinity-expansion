@@ -73,7 +73,7 @@ async function ready({ state, request, issue }) {
   need(!state.attempt(), 'An earlier attempt is still open. Reconcile it first');
 }
 
-// `record` writes the attempt to GitHub (#23). `verify` compares what is served with the package (#25) and answers like judge.
+// `record` writes the attempt to GitHub. `verify` compares what is served with the package and answers like judge.
 // `saved` is what `verify` needs from before the attempt. It stays with the attempt, so reconciling also works after a restart.
 export async function publish({ candidate, issue, saved, wait = sleep, state, provider, request, record, verify, now = Date.now, host = thisHost() }) {
   allowed(host);
@@ -99,7 +99,7 @@ export async function publish({ candidate, issue, saved, wait = sleep, state, pr
   }
 }
 
-// `plan` reads the destination again and answers like planRollback (#25). It runs for the approval and again for the
+// `plan` reads the destination again and answers like planRollback. It runs for the approval and again for the
 // rollback itself, so an earlier version that no longer fits is refused even after the approval.
 async function rollbackSubject(plan, issue) {
   const { ready: fits, problems, plan: found } = await plan();

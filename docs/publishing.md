@@ -89,7 +89,7 @@ If the site can't be used and a fix would take too long, the product owner can g
 5. Compare every served file with the destination that the first release's report saved. Note the result on the incident.
 6. Prepare the fix as the next release, with the first release as its previous live record. The publisher accepts the earlier version as live only under the name that the closed attempt on the Mac saved, and only while the first release is the only one that was ever verified. After the fix is live, going back to the Emerald-only version again leaves no release possible, so go back to a recorded release or fix forward. So keep the publisher's private folder. The record of the fix names the earlier version as its previous one and lists every change since the empty base.
 
-Accounts stay. Emerald saves from before the release load again, because the first release uses a new Emerald slot. Progress made after the release, in Emerald or FireRed, stays stored but can't be loaded until a later release offers those slots again. These steps have to be rehearsed in #26 before the first release.
+Accounts stay. Emerald saves from before the release load again, because the first release uses a new Emerald slot. Progress made after the release, in Emerald or FireRed, stays stored but can't be loaded until a later release offers those slots again. Rehearse these steps before the first release.
 
 ## One-attempt agent reconciliation
 

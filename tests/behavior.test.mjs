@@ -48,7 +48,7 @@ for (const [name, { game }] of Object.entries(readContract().targets)) {
     assert.ok(report[0].includes(game + ' (' + name + ') at ' + revision));
     assert.equal(report.filter(line => line.endsWith('observed PASS')).length, 12);
     assert.ok(report.includes('avatar field records — 6/6 prefixes matched'));
-    assert.match(report.at(-1), /Open:.*#178/);
+    assert.match(report.at(-1), /Open:.*\(#11\)/);
   });
 }
 
