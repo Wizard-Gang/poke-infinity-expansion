@@ -46,7 +46,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
-- The region map has no close-up pictures of the towns, and nobody can fly in Johto yet.
+- The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. No Johto script opens the map yet, so for now players meet it on the area page of the Pokédex. The PokéNav would show it too, but its labels still say Hoenn.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 ## The Sinnoh build
