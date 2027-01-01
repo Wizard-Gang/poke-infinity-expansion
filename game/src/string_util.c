@@ -469,19 +469,14 @@ static const u8 *ExpandPlaceholder_KunChan(void)
 
 static const u8 *ExpandPlaceholder_RivalName(void)
 {
-#if IS_FRLG
-    if (gSaveBlock1Ptr->rivalName[0] != EOS)
-        return gSaveBlock1Ptr->rivalName;
-#else
+#if !IS_FRLG
     // Kanto's rival is not the friend from the player's home town.
     if (ON_KANTO_MAP)
         return gText_ExpandedPlaceholder_Blue;
-#if IS_HGSS
-    // The player names him in Professor Elm's lab.
-    if (gSaveBlock1Ptr->rivalName[0] != EOS && gSaveBlock1Ptr->rivalName[0] != CHAR_SPACE)
+#endif
+    // The player names him in FireRed and LeafGreen, and in Professor Elm's lab.
+    if ((IS_FRLG || (IS_HGSS && gSaveBlock1Ptr->rivalName[0] != CHAR_SPACE)) && gSaveBlock1Ptr->rivalName[0] != EOS)
         return gSaveBlock1Ptr->rivalName;
-#endif
-#endif
 
     if (gSaveBlock2Ptr->playerGender == MALE)
         return (IS_FRLG ? gText_ExpandedPlaceholder_Green : gText_ExpandedPlaceholder_May);

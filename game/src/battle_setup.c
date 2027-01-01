@@ -1478,12 +1478,7 @@ void BattleSetup_StartTrainerBattle(void)
         }
     }
 
-#if IS_HGSS
-    // The tutorial's value holds the bit for healing too. Johto's first rival battle heals, but it teaches nothing.
-    if (TRAINER_BATTLE_PARAM.earlyRival && (GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL)
-#else
-    if (TRAINER_BATTLE_PARAM.earlyRival && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL)
-#endif
+    if (TRAINER_BATTLE_PARAM.earlyRival && IS_RIVAL_BATTLE_TUTORIAL(GetRivalBattleFlags()))
         gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)

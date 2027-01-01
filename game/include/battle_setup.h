@@ -145,6 +145,8 @@ s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId);
 u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBattleTrainerId);
 u8 GetRivalBattleFlags(void);
+// The tutorial's value holds the bit for healing too. Johto's first rival battle heals, but it teaches nothing.
+#define IS_RIVAL_BATTLE_TUTORIAL(flags) (IS_HGSS ? ((flags) & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL : ((flags) & RIVAL_BATTLE_TUTORIAL) != 0)
 void BattleSetup_StartBXPYBattle(u32 battleType);
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
