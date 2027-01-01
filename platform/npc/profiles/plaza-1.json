@@ -1,0 +1,28 @@
+{
+  "name": "AgentB",
+  "runs": "world",
+  "purpose": "Battle Plaza regular with a random rental team. Keeps to the west side of the court. Accepts singles challenges.",
+  "arena": true,
+  "ai": {
+    "invites": "accept",
+    "roam": {
+      "route": [
+        [3, 7],
+        [9, 7],
+        [9, 9],
+        [3, 9]
+      ],
+      "pause": [2, 7]
+    },
+    "think_ms": 900
+  },
+  "spot": {
+    "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+    "x": 3,
+    "y": 7,
+    "gender": 0,
+    "graphicsId": 230,
+    "facing": 1,
+    "place": "Battle Plaza"
+  }
+}

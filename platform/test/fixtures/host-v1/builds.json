@@ -1,0 +1,62 @@
+{
+  "E03": {
+    "revision": "2a9d75266928bd38bfeb79127a9642506b0fe5b8",
+    "romSha256": "dfe6408db32362765e5032ef96b55ec0840de908f2e5cd7631b32ade1bf61bfb",
+    "manifestSha256": "d9aee290de76912358aa41f8422d119d69aa5a75b41e9a26f58e0bc8958993c0",
+    "catalogSha256": "51a28ef94831a72b838432a6bef8b7d2b24cc512a478b0eff387ca57e997abd7",
+    "fixturesSha256": "f1fb49f397a80c68f983b1c1115e66fcec903f68972bc4305a46f3188e2ea6bf",
+    "runtimeSha256": "0c75d8eed06f4d714edd53a1b513c0d197d51035ae1f889a41fa71e8b4469e24"
+  },
+  "E04": {
+    "revision": "81e17dab25894c3e568994ce66bda0cd2027878b",
+    "romSha256": "9073ed08466e306c3966c297be8672ec4e03e153a70f938c2f4db937923e6841",
+    "manifestSha256": "307975a3cffa02f7182a06e48ea42716981b6c88a1e69f17dfd70615d88a2a0a",
+    "catalogSha256": "f4179a16bf04545f61ad2a857ebea8410eff91c444539728902c188e3a4d1fe2",
+    "fixturesSha256": "b4d6b34a0a1edffc8230f8cea535228f56f10c6829fed0eb1872a89574e3ec34",
+    "round05Sha256": "762dc5567641c47fda1da2a221c638f309f6e50783a6b3902cfeed70b0487796"
+  },
+  "E06": {
+    "revision": "900fc1905d8a0f0a98dc76db5bd29749d6ceb39a",
+    "romSha256": "25946c06979baf85d5137305d8a529a3999e21d26bda8a3f7489da3671d4d732",
+    "manifestSha256": "52968c8fe052f1fbe68ea4bee00afb5bfa923fac4b0d992189843d15641942de",
+    "catalogSha256": "edc357402154ffb806c03e6c460c4aa415b8d26b1dc6f46750f9e62a36cfed86",
+    "fixturesSha256": "c241d71e0253829a580af64689a65bff57113f118e0abf820ee63b5e5c18bb42",
+    "sumsSha256": "3c8303b314b00035f746e6410593460e361330e3bb218de160c88134a47bf9f3",
+    "pacingSha256": "e43cd88450f2870af2827fb52a564b5d3a5a51db20b77a93fd40dee8553e06de"
+  },
+  "E20": {
+    "revision": "157a540cbcf18a46316d6969e700672b44a1ec9a",
+    "romSha256": "8014a7f82bdf30efffded485105b1bac0db2741f7eedcd8cd034884d1142d630",
+    "manifestSha256": "546d8315af1dc81e0d0eed3afaedfe91b3832c4346a2e6d38f726dc99ff2183e",
+    "catalogSha256": "1325599b6c0b5fe230d19ef8e8af3c48829322666b29723f4d67189daeacdce5",
+    "save": {
+      "gSaveblock1": 18300,
+      "gSaveblock2": 4012,
+      "gSaveblock3": 1412,
+      "gPokemonStorage": 34876
+    },
+    "assets": {
+      "trainer-0.png": "f33ec07a5fd17f4422455f8bc55cd3d3522fa65c3bf740ecbdc00da705eaa0d1",
+      "trainer-89.png": "7f185cda9854f7812545c306795b454dc750be440e582974518ba8a63c9b7e87",
+      "trainer-230.png": "080c8eac0a6cb8288f5f5b13351500763609061f39126ea7742dbe3bf03ad391",
+      "trainer-231.png": "917c546b3143a46ca53bf08ee0a2467ba5c55540bc4222e947cac9b758a10849",
+      "trainer-235.png": "9792a6ed4b83f8aa286d1042e9faf0614c759fb5c7d2548ab8fc13e46511a57d",
+      "trainer-236.png": "ee189388b766de8327777da7962a4ffcdc8204cbd184d761e0c1b0a2017c2334",
+      "trainer-135.png": "13e4c15ed996858feea6ebff6d858c26fcb54415933a2f57ae6488c76612f111",
+      "trainer-134.png": "1985641fddd18d7ac996228eb9160ca67f6806cfd002e15518083607a015b3d8",
+      "trainer-0-run.png": "231bf06e0c45cd1eb14e2039bd63cbbfc735ff646c7e3b8986c22b423a7a6896",
+      "trainer-89-run.png": "502d64cc79413b113761cb78e56ae8d9a08a093a5fc4599f46986dd44016a987"
+    }
+  },
+  "F09": {
+    "revision": "157a540cbcf18a46316d6969e700672b44a1ec9a",
+    "romSha256": "70deb95f79337daa801d9d684346f57e9bba78332b1b034ef1fd19e1f1e61983",
+    "manifestSha256": "3c4bbcf6402e5fd6457bd85c270eacf71692dbaa6392c3f9126bb96b03610606",
+    "save": {
+      "gSaveblock1": 18300,
+      "gSaveblock2": 4012,
+      "gSaveblock3": 1412,
+      "gPokemonStorage": 34876
+    }
+  }
+}

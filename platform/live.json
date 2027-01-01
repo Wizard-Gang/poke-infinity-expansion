@@ -1,0 +1,5 @@
+{
+  "name": "pokeemerald-deploy",
+  "vars": { "APP_ORIGIN": "https://wizardgang.ai" },
+  "routes": [{ "pattern": "wizardgang.ai", "custom_domain": true }]
+}

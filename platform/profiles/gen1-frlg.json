@@ -1,0 +1,10 @@
+{
+  "id": "gen1-frlg",
+  "saveId": "gen1-frlg-v2",
+  "saveSchema": 6,
+  "title": "FireRed and LeafGreen",
+  "world": "Kanto",
+  "adapter": "emerald",
+  "artifact": "pokefirered-host",
+  "handoff": "F09"
+}

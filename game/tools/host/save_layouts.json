@@ -1,0 +1,62 @@
+{
+  "emerald": {
+    "saveBytes": {
+      "HallofFameTeam": 144,
+      "PokemonStorage": 34748,
+      "RecordedBattleSave": 4092,
+      "SaveBlock1": 18172,
+      "SaveBlock2": 3884,
+      "SaveBlock3": 1412,
+      "SaveSector": 4096,
+      "TrainerHillChallenge": 8,
+      "TrainerHillFloor": 952
+    },
+    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+    "saveSchema": 6
+  },
+  "firered": {
+    "saveBytes": {
+      "HallofFameTeam": 144,
+      "PokemonStorage": 34748,
+      "RecordedBattleSave": 4092,
+      "SaveBlock1": 18172,
+      "SaveBlock2": 3884,
+      "SaveBlock3": 1412,
+      "SaveSector": 4096,
+      "TrainerHillChallenge": 8,
+      "TrainerHillFloor": 952
+    },
+    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+    "saveSchema": 6
+  },
+  "heartgold": {
+    "saveBytes": {
+      "HallofFameTeam": 144,
+      "PokemonStorage": 34748,
+      "RecordedBattleSave": 4092,
+      "SaveBlock1": 18172,
+      "SaveBlock2": 3884,
+      "SaveBlock3": 1412,
+      "SaveSector": 4096,
+      "TrainerHillChallenge": 8,
+      "TrainerHillFloor": 952
+    },
+    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+    "saveSchema": 6
+  },
+  "platinum": {
+    "saveBytes": {
+      "HallofFameTeam": 144,
+      "PokemonStorage": 34748,
+      "RecordedBattleSave": 4092,
+      "SaveBlock1": 18172,
+      "SaveBlock2": 3884,
+      "SaveBlock3": 1412,
+      "SaveSector": 4096,
+      "TrainerHillChallenge": 8,
+      "TrainerHillFloor": 952
+    },
+    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+    "saveSchema": 6
+  }
+}

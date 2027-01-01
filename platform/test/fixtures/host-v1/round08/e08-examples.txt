@@ -1,0 +1,11 @@
+# E08 FIELD_VIEW and RENTALS wire examples from the full make check on 096226c0008b32fa07d3fb704a6b892f7fb1ba1f (test/host_field.c).
+# reply= is the reply payload, len bytes. view-avatar: Brendan at six poses, trainer AgentA, Littleroot Town. rentals: slot 4's nature edited, dirty=1.
+e08 RAW rentals-0 id=17 status=0 len=92 reply=00030100fb82b5004c01fc00d80072010800000d0200fc00fc00041f1f1f1f1f1f000000f701390049023a00e402020f00fc000000fc041f1f1f1f1f1f0000000b023b01090205015500050a00000000fcfc041f001f1f1f1f000000
+e08 RAW rentals-3 id=17 status=0 len=92 reply=03030100fb82b500d8019d0163017101c002030800fc00fc0000041f1f1f1f1f1f000000ba01db02c4011a0171010e030200fc00fc00041f1f1f1f1f1f000000e1019801e2019e01be010f0a00000000fcfc041f001f1f1f1f000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=170100007000400010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=170201005300430010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=170302003600460010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=170402011900490010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=17010300fcff4c0010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-avatar id=38 status=0 len=48 reply=17040701dfff4f0010200000bbdbd9e2e8bbffffc6c3cecec6bfccc9c9ce00cec9d1c8ffffffffffffffffff00000000
+e08 RAW view-outside id=38 status=0 len=48 reply=000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000

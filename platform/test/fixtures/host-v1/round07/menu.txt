@@ -1,0 +1,188 @@
+# E07 native menu, dialog and portrait transcripts, from the full 'make check' at fe7316228555d8eaa97ff1700a1a09fae83d9dfd.
+# session68 = session bytes 68-79 after the command. '<' marks the cursor row. '?' in text is a line or paragraph break or a character the printer has no ASCII for.
+e07 T logout-court | OFFER actions=31
+e07 T logout-court | start menu row 0 ??
+e07 T logout-court | start menu row 1 LOG OUT
+e07 T logout-court | start menu row 2 OPTION
+e07 T logout-court | start menu row 3 EXIT
+e07 T logout-court | start menu row 0 ??
+e07 T logout-court | start menu row 1 OPTION
+e07 T logout-court | start menu row 2 EXIT
+e07 T logout-court-native | OFFER actions=1
+e07 T logout-court-native | start menu row 0 ??
+e07 T logout-court-native | start menu row 1 SAVE
+e07 T logout-court-native | start menu row 2 OPTION
+e07 T logout-court-native | start menu row 3 EXIT
+e07 T logout-error | OFFER actions=31
+e07 T logout-failed | OFFER actions=31
+e07 T logout-failed | DONE result=2 flags=0 status=0 session68=030000000100000004010400
+e07 T logout-failed | soft reset
+e07 T logout-native | OFFER actions=1
+e07 T logout-native | start menu row 0 POK?DEX
+e07 T logout-native | start menu row 1 POK?MON
+e07 T logout-native | start menu row 2 BAG
+e07 T logout-native | start menu row 3 POK?NAV
+e07 T logout-native | start menu row 4 ??
+e07 T logout-native | start menu row 5 SAVE
+e07 T logout-native | start menu row 6 OPTION
+e07 T logout-native | start menu row 7 EXIT
+e07 T logout-no | OFFER actions=31
+e07 T logout-no | start menu row 0 POK?DEX
+e07 T logout-no | start menu row 1 POK?MON
+e07 T logout-no | start menu row 2 BAG
+e07 T logout-no | start menu row 3 POK?NAV
+e07 T logout-no | start menu row 4 ??
+e07 T logout-no | start menu row 5 LOG OUT
+e07 T logout-no | start menu row 6 OPTION
+e07 T logout-no | start menu row 7 EXIT
+e07 T logout-ok | OFFER actions=31
+e07 T logout-ok | start menu row 0 POK?DEX
+e07 T logout-ok | start menu row 1 POK?MON
+e07 T logout-ok | start menu row 2 BAG
+e07 T logout-ok | start menu row 3 POK?NAV
+e07 T logout-ok | start menu row 4 ??
+e07 T logout-ok | start menu row 5 LOG OUT
+e07 T logout-ok | start menu row 6 OPTION
+e07 T logout-ok | start menu row 7 EXIT
+e07 T logout-ok | session68=030000000100000004000100
+e07 T logout-ok | WAIT result=0 flags=0 status=0 session68=030000000100000004010300
+e07 T logout-ok |   text "Still connecting..."
+e07 T logout-ok | DONE result=0 flags=4 status=0 session68=030000000100000004020400
+e07 T logout-ok | soft reset
+e07 T logout-timeout | OFFER actions=31
+e07 T logout-timeout | soft reset
+e07 T menu-native | OFFER actions=1
+e07 T menu-native | native main menu, 2 rows
+e07 T menu-no-save | OFFER actions=31
+e07 T menu-no-save | row 0 NEW GAME <
+e07 T menu-no-save | row 1 OPTION
+e07 T menu-no-save | row 2 PASSKEY
+e07 T menu-no-save | row 3 LINK CODE
+e07 T menu-no-save | row 0 NEW GAME
+e07 T menu-no-save | row 1 OPTION
+e07 T menu-no-save | row 2 PASSKEY <
+e07 T menu-no-save | row 3 LINK CODE
+e07 T menu-no-save | row 0 NEW GAME
+e07 T menu-no-save | row 1 OPTION
+e07 T menu-no-save | row 2 PASSKEY
+e07 T menu-no-save | row 3 LINK CODE <
+e07 T menu-no-save | session68=030000000100000003000100
+e07 T menu-no-save | INPUT result=0 flags=0 status=0 session68=030000000100000003010200
+e07 T menu-no-save |   text "Type the code from your other?device? ????-????"
+e07 T menu-no-save | session68=030000000100000003020102
+e07 T menu-no-save | DONE result=1 flags=0 status=0 session68=030000000100000003030402
+e07 T menu-no-save | row 0 NEW GAME
+e07 T menu-no-save | row 1 OPTION
+e07 T menu-no-save | row 2 PASSKEY
+e07 T menu-no-save | row 3 LINK CODE <
+e07 T menu-partial | OFFER actions=3
+e07 T menu-partial | row 0 CONTINUE <
+e07 T menu-partial | row 1 NEW GAME
+e07 T menu-partial | row 2 OPTION
+e07 T menu-partial | row 3 PASSKEY
+e07 T menu-save | OFFER actions=31
+e07 T menu-save | row 0 CONTINUE <
+e07 T menu-save | row 1 NEW GAME
+e07 T menu-save | row 2 OPTION
+e07 T menu-save | row 3 PASSKEY
+e07 T menu-save | row 4 LINK CODE
+e07 T menu-save | session68=030000000100000002000100
+e07 T menu-save | WAIT result=0 flags=0 status=0 session68=030000000100000002010300
+e07 T menu-save |   text "Waiting for your passkey..."
+e07 T menu-save | CONFIRM result=0 flags=1 status=0 session68=030000000100000002020200
+e07 T menu-save |   text "This trainer has no key and will?be lost. Switch anyway?"
+e07 T menu-save | session68=030000000100000002030102
+e07 T menu-save | DONE result=1 flags=0 status=0 session68=030000000100000002040402
+e07 T menu-save | row 0 CONTINUE
+e07 T menu-save | row 1 NEW GAME
+e07 T menu-save | row 2 OPTION
+e07 T menu-save | row 3 PASSKEY <
+e07 T menu-save | row 4 LINK CODE
+e07 T menu-save | session68=030000000200000003000100
+e07 T menu-save | INPUT result=0 flags=0 status=0 session68=030000000200000003010200
+e07 T menu-save |   text "Type the code from your other?device? ????-????"
+e07 T menu-save | INPUT result=0 flags=0 status=0 session68=030000000200000003010200
+e07 T menu-save |   text "Type the code from your other?device? 4F7K-92QX"
+e07 T menu-save | session68=030000000200000003010200
+e07 T menu-save | session68=030000000200000003020101
+e07 T menu-save | DONE result=0 flags=0 status=0 session68=030000000200000003030401
+e07 T menu-save | row 0 CONTINUE
+e07 T menu-save | row 1 NEW GAME
+e07 T menu-save | row 2 OPTION
+e07 T menu-save | row 3 PASSKEY
+e07 T menu-save | row 4 LINK CODE <
+e07 T menu-switch | OFFER actions=31
+e07 T menu-switch | CONFIRM result=0 flags=1 status=0 session68=030000000100000002010200
+e07 T menu-switch |   text "This trainer has no key and will?be lost. Switch anyway?"
+e07 T menu-switch | session68=030000000100000002020101
+e07 T menu-switch | DONE result=0 flags=2 status=0 session68=030000000100000002030501
+e07 T menu-timeout | OFFER actions=31
+e07 T menu-timeout | WAIT result=0 flags=0 status=0 session68=030000000100000002010300
+e07 T menu-timeout |   text "Waiting for your passkey..."
+e07 T menu-timeout | row 0 NEW GAME
+e07 T menu-timeout | row 1 OPTION
+e07 T menu-timeout | row 2 PASSKEY <
+e07 T menu-timeout | row 3 LINK CODE
+e07 T speed-8x | OFFER actions=31
+e07 T speed-8x | WAIT result=0 flags=0 status=0 session68=030000000100000001010300
+e07 T speed-8x |   text "Connecting to the Shared world..."
+e07 T speed-8x | session68=030000000100000001010300
+e07 T speed-8x | DONE result=0 flags=0 status=0 session68=030000000100000001020400
+e07 T speed-8x | row 0 CONTINUE <
+e07 T speed-8x | row 1 NEW GAME
+e07 T speed-8x | row 2 OPTION
+e07 T speed-8x | row 3 PASSKEY
+e07 T speed-8x | row 4 LINK CODE
+e07 T speed-8x | INPUT result=0 flags=0 status=0 session68=030000000200000002010200
+e07 T speed-8x |   text "Type the code from your other?device? ????-????"
+e07 T speed-8x | session68=030000000200000002020102
+e07 T speed-8x | DONE result=1 flags=0 status=0 session68=030000000200000002030402
+e07 T speed-8x | row 0 CONTINUE
+e07 T speed-8x | row 1 NEW GAME
+e07 T speed-8x | row 2 OPTION
+e07 T speed-8x | row 3 PASSKEY <
+e07 T speed-8x | row 4 LINK CODE
+e07 T title-cancel | OFFER actions=31
+e07 T title-cancel | WAIT result=0 flags=0 status=0 session68=030000000100000001010300
+e07 T title-cancel |   text "Connecting to the Shared world..."
+e07 T title-cancel | session68=030000000100000001010300
+e07 T title-cancel | session68=030000000100000001020302
+e07 T title-cancel | DONE result=0 flags=0 status=3 session68=030000000100000001020302
+e07 T title-cancel | DONE result=1 flags=0 status=0 session68=030000000100000001030402
+e07 T title-cancel | session68=030000000200000001000100
+e07 T title-cancel | MESSAGE result=0 flags=0 status=0 session68=030000000200000001010200
+e07 T title-cancel |   text "The Shared world is full.?Try again soon."
+e07 T title-cancel | session68=030000000200000001010200
+e07 T title-cancel | session68=030000000200000001020101
+e07 T title-cancel | DONE result=2 flags=0 status=0 session68=030000000200000001030401
+e07 T title-close | OFFER actions=31
+e07 T title-close | WAIT result=0 flags=0 status=0 session68=030000000100000001010300
+e07 T title-close |   text "Connecting to the Shared world..."
+e07 T title-close | DONE result=0 flags=2 status=0 session68=030000000100000001020500
+e07 T title-native | native main menu, 3 rows
+e07 T title-ok | OFFER actions=31
+e07 T title-ok | session68=030000000100000001000100
+e07 T title-ok | WAIT result=0 flags=0 status=0 session68=030000000100000001010300
+e07 T title-ok |   text "Connecting to the Shared world..."
+e07 T title-ok | WAIT result=0 flags=0 status=0 session68=030000000100000001010300
+e07 T title-ok |   text "Still connecting..."
+e07 T title-ok | session68=030000000100000001010300
+e07 T title-ok | DONE result=0 flags=0 status=0 session68=030000000100000001020400
+e07 T title-ok | row 0 CONTINUE <
+e07 T title-ok | row 1 NEW GAME
+e07 T title-ok | row 2 OPTION
+e07 T title-ok | row 3 PASSKEY
+e07 T title-ok | row 4 LINK CODE
+e07 T title-ok | session68=030000000100000001020400
+e07 T title-timeout | OFFER actions=31
+e07 T title-timeout | session68=030000000100000001000403
+e07 PORTRAIT mode=1 start look=0 front pic=1 Brendan | local look=0 back pic=1 Brendan | passes=15
+e07 PORTRAIT mode=1 start look=0 front pic=1 Brendan | local look=7 back pic=8 Steven | passes=15
+e07 PORTRAIT mode=1 start look=1 front pic=2 May | local look=6 back pic=7 Wally | passes=15
+e07 PORTRAIT mode=1 start look=2 front pic=3 Red | local look=5 back pic=6 RS May | passes=15
+e07 PORTRAIT mode=1 start look=3 front pic=4 Leaf | local look=4 back pic=5 RS Brendan | passes=15
+e07 PORTRAIT mode=1 start look=4 front pic=5 RS Brendan | local look=3 back pic=4 Leaf | passes=31
+e07 PORTRAIT mode=1 start look=5 front pic=6 RS May | local look=2 back pic=3 Red | passes=31
+e07 PORTRAIT mode=1 start look=6 front pic=7 Wally | local look=1 back pic=2 May | passes=15
+e07 PORTRAIT mode=1 start look=7 front pic=8 Steven | local look=0 back pic=1 Brendan | passes=15
+e07 PORTRAIT mode=1 start look=7 front pic=8 Steven | local look=7 back pic=8 Steven | passes=15
