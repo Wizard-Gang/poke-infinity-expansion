@@ -7,7 +7,7 @@ node tools/checks/games.mjs emerald
 node tools/checks/games.mjs firered
 ```
 
-The comparison uses [product baseline b7dbe48](https://github.com/Wizard-Gang/pokeinfinity/tree/b7dbe48b69520f1e6b6a67aebbef8efeadcb001b/game/test). Reproduce its expectations with the inputs below. Each invocation builds the committed game, verifies the host pin, then runs the native tests without the host build flag. FireRed and LeafGreen share one run with BUILD=firered. This evidence covers common code only.
+The comparison uses [native tests](../../game/test). Reproduce its expectations with the inputs below. Each invocation builds the committed game, verifies the host pin, then runs the native tests without the host build flag. FireRed and LeafGreen share one run with BUILD=firered. This evidence covers common code only.
 
 | Profile | Baseline observations | Limit |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Run `node --test tests/behavior.test.mjs` for the offline failure cases. Missing
 
 ## Limits
 
-The shared engine keeps separate slots and combines two Kanto editions. The HnS progression clock does not establish weekday behavior. Regional warp playthroughs, separate edition choices, browser comparisons and activation of followers remain open. Add calls and cooldowns once [#178](https://github.com/Wizard-Gang/pokeinfinity/issues/178) supplies the corresponding behavior. New profiles need explicit evidence before they can pass.
+The shared engine keeps separate slots and combines two Kanto editions. The HnS progression clock does not establish weekday behavior. Regional warp playthroughs, separate edition choices, browser comparisons and activation of followers remain open. Add calls and cooldowns once [#11](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/11) supplies the corresponding behavior. New profiles need explicit evidence before they can pass.

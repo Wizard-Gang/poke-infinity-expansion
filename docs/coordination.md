@@ -29,7 +29,7 @@ Record the analysis in the normal issue fields. Include one Acceptance line per 
 ```text
 Paths: docs/guide.md, tests/example.test.mjs
 Requires: none
-References: [guide](https://github.com/Wizard-Gang/pokeinfinity/blob/<full-commit>/AGENTS.md)
+References: [guide](https://github.com/Wizard-Gang/poke-infinity-expansion/blob/<full-commit>/AGENTS.md)
 Baseline: The queue accepts a claim without source context.
 Environment: Node 22 or later, Git and locked platform packages per docs/setup.md.
 Evidence: Replay offline queue fixtures, verify rejection without writes and report counts on the PR and #2.

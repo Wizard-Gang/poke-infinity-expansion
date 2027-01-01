@@ -64,4 +64,4 @@ A slot that the earlier version does not offer is no refusal. Its saves stay sto
 
 Going back changes code, not data. Accounts and saves stay as the live version left them.
 
-The Emerald-only version from before this repository has no sealed package, so `planRollback` refuses it. Going back to it needs its own rehearsed steps before the first release, under [#26](https://github.com/Wizard-Gang/pokeinfinity/issues/26).
+The Emerald-only version from before this repository has no sealed package, so `planRollback` refuses it. Going back to it needs its own rehearsed steps before the first release.

@@ -19,21 +19,6 @@ python3 -I -B tests/watch_test.py
 npm run check
 ```
 
-### Prerequisite history
-
-These main runs passed at their own squash commits. They establish the
-order of reviewed changes. They cannot substitute for a frozen suite.
-The two result links in each row are Change verification and Game checks.
-
-| Phase | PR | Main SHA | Verification | Games |
-| --- | --- | --- | --- | --- |
-| Save contract | [#179](https://github.com/Wizard-Gang/pokeinfinity/pull/179) | `b75a2c08d4f4652eeeeafbda64d9f4bb8978db0d` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/52993070787) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/52993069703) |
-| Save normalization | [#180](https://github.com/Wizard-Gang/pokeinfinity/pull/180) | `bde25f29137b9117bc5c4a06bd2904f863f0d918` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53000025978) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53000026065) |
-| Avatar movement | [#181](https://github.com/Wizard-Gang/pokeinfinity/pull/181) | `af55c79a32eb8b541b9feb97427f79852267906c` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53004691785) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53004691810) |
-| Identifier audit | [#182](https://github.com/Wizard-Gang/pokeinfinity/pull/182) | `6803d228527e1fc0b4f4e9bed7492a8927b5b151` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53032749889) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53032749983) |
-| Registration | [#199](https://github.com/Wizard-Gang/pokeinfinity/pull/199) | `31c0d5dfaa26591ffe52daa43165aa28378b9dbb` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53066893098) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53066893112) |
-| Capacity | [#201](https://github.com/Wizard-Gang/pokeinfinity/pull/201) | `144922d6e42b3d1892c48cc69e21f83f54f3b8d0` | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53075377927) | [Passed](https://github.com/Wizard-Gang/pokeinfinity/actions/runs/53075377930) |
-
 ### One frozen candidate
 
 Record the receipt SHA, prior verified tag and digest, job results, and

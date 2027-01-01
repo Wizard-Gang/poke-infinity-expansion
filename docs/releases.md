@@ -47,7 +47,7 @@ A release from another commit always sends the service, about 0.8 MB, even when 
 
 ## First release from this repository
 
-Follow the [release checklist](https://github.com/Wizard-Gang/pokeinfinity/issues/3). Keep two evidence records separate.
+Keep two evidence records separate.
 
 - Use the observed live service, site, games and save profiles to assess compatibility and recovery. Verify the actual target list against the serving package.
 - Use the unpublished two-game package to check reproducibility. Compare both game hashes and host manifests with the recorded inputs and explain site and revision differences. A matching build cannot establish what players received.

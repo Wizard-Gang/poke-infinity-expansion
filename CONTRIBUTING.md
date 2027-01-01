@@ -4,7 +4,7 @@ Every change starts with a GitHub issue. This includes documentation, automation
 
 ## 1. Register the outcome
 
-Use the [issue form](https://github.com/Wizard-Gang/pokeinfinity/issues/new/choose). Give it a short action title. The intake workflow turns issue #42 into `[ID-0042] [FIX] Isolate save slots by cartridge`. Never reserve an ID by counting issues. Gaps are normal because GitHub also numbers pull requests.
+Use the [issue form](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/new/choose). Give it a short action title. The intake workflow turns issue #42 into `[ID-0042] [FIX] Isolate save slots by cartridge`. Never reserve an ID by counting issues. Gaps are normal because GitHub also numbers pull requests.
 
 Set one goal from the [goal board #4](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/4) as the parent of the new issue. Work that affects more than one goal belongs to Goal 0, #5. Plans, coverage tables and later slices stay on the goal. Do not open another plan issue.
 

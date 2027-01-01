@@ -11,7 +11,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_START_IN_TRUCK` | Whether the moving truck scene plays first |
 | `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
-| `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#246](https://github.com/Wizard-Gang/pokeinfinity/issues/246) brings them back. |
+| `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/22) brings them back. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 
