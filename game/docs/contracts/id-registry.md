@@ -124,15 +124,16 @@ No overlap was found between the regions' trainers or reserved variables.
 
 ## Active profiles
 
-Run `node tools/checks/identifiers.mjs` from the repository root. The following ranges describe the two shipped profiles and the unreleased platinum build, which still uses Emerald's numbers. All bounds are inclusive. Schema 6 reserves the same storage in every cartridge, but only the declarations of the active profile give a saved number its meaning. The regional claims above remain reservations even where no current target uses them.
+Run `node tools/checks/identifiers.mjs` from the repository root. The following ranges describe the two shipped profiles and the unreleased heartgold and platinum builds, which still use Emerald's numbers. All bounds are inclusive. Schema 6 reserves the same storage in every cartridge, but only the declarations of the active profile give a saved number its meaning. The regional claims above remain reservations even where no current target uses them.
 
 | Target | Flag count | Variable count | Trainer capacity | Daily start | Reserved flag start | Reserved variable start | Cartridge |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | emerald | 10240 | 976 | 4096 | 5568 | 7168 | 16720 | 3 |
 | firered | 2304 | 256 | 768 | 912 | none | none | 1 |
+| heartgold | 10240 | 976 | 4096 | 5568 | 7168 | 16720 | 2 |
 | platinum | 10240 | 976 | 4096 | 5568 | 7168 | 16720 | 4 |
 
-Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its own Kanto numbering starting at 0. Emerald and platinum use the three trainer ranges above. Trainer 0 means no trainer. Zero-valued compatibility flags and variables in the base and FireRed headers are placeholders. Kanto and Johto extension headers may not introduce zero assignments.
+Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its own Kanto numbering starting at 0. Emerald, heartgold and platinum use the three trainer ranges above. Trainer 0 means no trainer. Zero-valued compatibility flags and variables in the base and FireRed headers are placeholders. Kanto and Johto extension headers may not introduce zero assignments.
 
 | Target | Kind | Header | Active ranges |
 | --- | --- | --- | --- |
@@ -141,6 +142,7 @@ Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its 
 | emerald | flag | flags_johto | 6400-7167 |
 | emerald | var | vars | 16384-16639,32768-32789 |
 | emerald | var | vars_kanto | 16640-16719 |
+| emerald | var | vars_johto | 16720-16879 |
 | emerald | trainer | opponents | 1-863 |
 | emerald | trainer | opponents_frlg | 864-1487 |
 | emerald | trainer | opponents_johto | 1488-2239 |
@@ -149,11 +151,21 @@ Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its 
 | firered | var | vars | 16384-16415,32768-32789 |
 | firered | var | vars_frlg | 16416-16639 |
 | firered | trainer | opponents_frlg | 1-767 |
+| heartgold | flag | flags | 1-1279,5376-5631,16384-16511 |
+| heartgold | flag | flags_kanto | 5632-6399 |
+| heartgold | flag | flags_johto | 6400-7167 |
+| heartgold | var | vars | 16384-16639,32768-32789 |
+| heartgold | var | vars_kanto | 16640-16719 |
+| heartgold | var | vars_johto | 16720-16879 |
+| heartgold | trainer | opponents | 1-863 |
+| heartgold | trainer | opponents_frlg | 864-1487 |
+| heartgold | trainer | opponents_johto | 1488-2239 |
 | platinum | flag | flags | 1-1279,5376-5631,16384-16511 |
 | platinum | flag | flags_kanto | 5632-6399 |
 | platinum | flag | flags_johto | 6400-7167 |
 | platinum | var | vars | 16384-16639,32768-32789 |
 | platinum | var | vars_kanto | 16640-16719 |
+| platinum | var | vars_johto | 16720-16879 |
 | platinum | trainer | opponents | 1-863 |
 | platinum | trainer | opponents_frlg | 864-1487 |
 | platinum | trainer | opponents_johto | 1488-2239 |

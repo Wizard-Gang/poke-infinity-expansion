@@ -90,7 +90,8 @@ function compare(target, read) {
   assert.equal(read('.map_version').trim(), target);
   assert.deepEqual(pointers('data/maps/groups.inc'), [...slots, 'gFixture'], 'map membership');
   assert.deepEqual(pointers('data/layouts/layouts_table.inc'),
-    slots.map(name => name === 'NULL' ? name : name + '_Layout'), 'layout membership');
+    // A later region's rows at the end are left out of a game that does not build it.
+    (active.includes('North') ? slots : slots.slice(0, -1)).map(name => name === 'NULL' ? name : name + '_Layout'), 'layout membership');
   for (const [list, part] of [['headers', 'header'], ['events', 'events']]) {
     const includes = [...read('data/maps/' + list + '.inc').matchAll(/\.include "([^"]+)"/g)];
     assert.deepEqual(includes.map(m => m[1]), active.map(name => 'data/maps/' + name + '/' + part + '.inc'));

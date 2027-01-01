@@ -17,11 +17,11 @@
     #define GAME_HAS_CRIES           TRUE
 #elif defined(HEARTGOLD)
     #define GAME_REGION              REGION_JOHTO
-    #define GAME_START_MAP           MAP_PALLET_TOWN_PLAYERS_HOUSE_2F // Until Johto has a map.
-    #define GAME_START_X             6
-    #define GAME_START_Y             6
+    #define GAME_START_MAP           MAP_NEW_BARK_TOWN_HOUSE1_2F
+    #define GAME_START_X             5
+    #define GAME_START_Y             7
     #define GAME_START_IN_TRUCK      FALSE
-    #define GAME_START_HEAL          HEAL_LOCATION_PALLET_TOWN
+    #define GAME_START_HEAL          HEAL_LOCATION_NEW_BARK_TOWN
     #define GAME_DEX_ENDS_AT_DEOXYS  FALSE
     #define GAME_HAS_CRIES           FALSE // The cries take 9 MB, which Johto needs. #246 brings them back.
 #elif defined(PLATINUM)
