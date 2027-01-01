@@ -82,9 +82,22 @@ enum ApricornType
     APRICORN_BERRY_MARANGA = ITEM_MARANGA_BERRY,
 };
 
-// Trees
+// Trees. A map object holds its number, and a picked tree is one bit in a saved variable of the game's own region.
+// Never change a number that a build has used. Add new trees before APRICORN_TREE_COUNT.
 #define APRICORN_TREE_NONE 0
 
+#if IS_HGSS
+#define APRICORN_TREE_ROUTE29       1
+#define APRICORN_TREE_ROUTE30_SOUTH 2
+#define APRICORN_TREE_ROUTE30_NORTH 3
+#define APRICORN_TREE_ROUTE31       4
+#define APRICORN_TREE_VIOLET_CITY   5
+
+#define APRICORN_TREE_COUNT 6
+#define APRICORN_TREE_VARS_START VAR_JOHTO_APRICORN_TREES_1
+#define NUM_APRICORN_TREE_VARS 2
+#else
 #define APRICORN_TREE_COUNT 0
+#endif
 
 #endif //GUARD_CONSTANTS_APRICORN_TREE_H
