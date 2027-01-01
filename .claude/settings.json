@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(npm publish)",
+      "Bash(npm publish *)",
+      "Bash(npx wrangler deploy*)",
+      "Bash(gh release create *)",
+      "Bash(gh release delete *)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/tools/hooks/startup.sh\"", "timeout": 10 }]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/session-start.sh", "timeout": 600 }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor|mcp__terminal__run_in_terminal",
+        "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/run.sh", "timeout": 10 }]
+      }
+    ]
+  }
+}

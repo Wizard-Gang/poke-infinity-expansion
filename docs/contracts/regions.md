@@ -1,0 +1,49 @@
+# Games and regions
+
+One engine source builds every game. A game is one build target in `game/Makefile`. Every target has its own identity.
+
+`game/include/constants/game_description.h` has one block per target, and `constants/global.h` includes it for every file. Engine code that differs by game reads a field from that block. New code does not test for a game by name. Older `IS_FRLG` tests move over when their code changes.
+
+| Field | Meaning |
+| --- | --- |
+| `GAME_REGION` | Home region. It must match the map set that mapjson builds for the target. |
+| `GAME_START_MAP`, `GAME_START_X`, `GAME_START_Y` | Where a new game begins. -1 for both is the middle of the map. |
+| `GAME_START_IN_TRUCK` | Whether the moving truck scene plays first |
+| `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
+| `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
+| `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
+
+Other parts of a region already have one source. Do not copy them into the description.
+
+| Part | Source |
+| --- | --- |
+| Maps and layouts | `region` in each `map.json`, `layout_version` in `layouts.json` and `rom_maps` in `game/tools/mapjson/mapjson.cpp` |
+| Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
+| Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
+| Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. |
+| Wild Pokémon | The guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py` |
+| Trainers, flags, variables and items | [Shared identifiers](../../game/docs/contracts/id-registry.md), checked by `tools/checks/identifiers.mjs` |
+| Site profile, slot and cartridge ID | [targets.json](targets.json) and `platform/profiles` |
+
+## Combined builds
+
+Games of one pair or trio can share a build. HeartGold and SoulSilver are one combined build, and so are Diamond, Pearl and Platinum. A combined build is one game here: one target, one description, one game ID, one cartridge ID and one save slot, with the content of every game in it. Cartridge ID 2 serves HeartGold and SoulSilver, and 4 serves Diamond, Pearl and Platinum. FireRed and LeafGreen already share one build.
+
+Do not add a target or an identity for a single game of a combined build. When the originals contradict each other, the issue that brings the content decides what the build does. Black and White have no decision yet.
+
+One game never loads the save of another. The cartridge ID in the save is what the engine compares, so no two targets may share one.
+
+## The Sinnoh build
+
+`make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. It has no Sinnoh content yet. A new game starts in `SinnohTestRoom`, a made-up room on a layout that Emerald already has, and fainting leads back there. It uses Emerald's numbers for flags, variables and trainers until Sinnoh's claims arrive. Remove the room and its respawn point when Sinnoh has its own first map.
+
+## Adding a game
+
+1. Claim the cartridge ID and the identifiers that the region needs.
+2. Add the target to the Makefile, its maps to `rom_maps` and its block to the description.
+3. Run `node tools/checks/regions.mjs` and `node --test tests/regions.test.mjs`. A missing field, a shared game ID, slot or cartridge ID, or a region that differs from its map set is refused by name.
+4. Build Emerald and FireRed and compare them with their pins. Adding a game must not change them, or the pull request explains each difference.
+
+Only Emerald's maps hold the Battle Plaza, so only Emerald writes a catalog.
+
+Registration on the site is a later step with its own review. See [supported games](README.md#supported-games).

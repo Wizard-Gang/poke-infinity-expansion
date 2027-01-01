@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090e10" />
+    <link rel="icon" href="data:," />
+    <title>WizardGang</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/passkeys.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="i-game" viewBox="0 0 24 24">
+          <path
+            d="M8 5.5h8c3 0 4.2 1.7 4.8 4.6l1.3 6.3c.6 3.2-2.3 4.2-4 2.4L15.6 16H8.4L6 18.8c-1.8 1.8-4.8.8-4.1-2.4l1.3-6.3C3.8 7.2 5 5.5 8 5.5Z"
+          />
+          <path d="M6.2 10.9h4.2M8.3 8.8V13M15.6 11.9h.1M18 9.6h.1" />
+        </symbol>
+        <symbol id="i-players" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path
+            d="M2.5 19.5v-1.2c0-2.5 2.8-4.2 6.5-4.2s6.5 1.7 6.5 4.2v1.2m0-15a3.5 3.5 0 0 1 0 6.8m2.8 3.4c2.2.6 3.2 2 3.2 3.7v1.1"
+          />
+        </symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24">
+          <path d="M11 4 5.5 9H2.6v6h2.9l5.5 5V4Zm5 5.5 5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="i-volume" viewBox="0 0 24 24">
+          <path d="M11 4 5.5 9H2.6v6h2.9l5.5 5V4Zm4.5 4.6a5 5 0 0 1 0 6.8m3-10a9.5 9.5 0 0 1 0 13.2" />
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+        </symbol>
+        <symbol id="i-shrink" viewBox="0 0 24 24">
+          <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" />
+        </symbol>
+        <symbol id="i-battle" viewBox="0 0 24 24"><path d="M4 4h3l11 11M20 4h-3L6 15m-2.5-1.5 7 7m10-7-7 7M6 18l-2.5 2.5M18 18l2.5 2.5" /></symbol>
+        <symbol id="i-watch" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+        <symbol id="i-teleport" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.3" /></symbol>
+        <symbol id="i-trainer" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20.5v-1c0-3 3.4-5 7.5-5s7.5 2 7.5 5v1" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-source" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16" /></symbol>
+      </defs>
+    </svg>
+    <main id="stage">
+      <div id="screen">
+        <canvas id="game" width="240" height="160" tabindex="0" aria-label="Game screen"></canvas>
+        <img id="stream" alt="Live battle" hidden />
+        <div id="loading" role="status"><i></i> Loading cartridge…</div>
+      </div>
+      <div id="hud">
+        <nav aria-label="Game toolbar">
+          <button id="worldButton" aria-controls="worldPanel" aria-expanded="false" aria-label="Shared world" title="Shared world" hidden>
+            <svg aria-hidden="true"><use href="#i-players" /></svg><span id="count" hidden></span>
+          </button>
+          <button id="trainerButton" aria-controls="trainerPanel" aria-expanded="false" aria-label="Your trainer" title="Your trainer" hidden>
+            <svg aria-hidden="true"><use href="#i-trainer" /></svg>
+          </button>
+          <button id="controlsButton" aria-pressed="false" aria-label="Show on-screen controls" title="Show on-screen controls">
+            <svg aria-hidden="true"><use href="#i-game" /></svg>
+          </button>
+          <button id="speed" value="1" title="Game speed" disabled>1×</button>
+          <button id="sound" aria-label="Unmute" title="Unmute" disabled>
+            <svg aria-hidden="true"><use href="#i-muted" /></svg>
+          </button>
+          <button id="full" aria-label="Fullscreen" title="Fullscreen">
+            <svg aria-hidden="true"><use href="#i-expand" /></svg>
+          </button>
+          <a href="https://github.com/thenick775/mgba/tree/86d74811c72a87ac3312b39f6ecca6c3cf97844f" aria-label="mGBA source (MPL 2.0)" title="mGBA source (MPL 2.0)" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-source" /></svg>
+          </a>
+        </nav>
+        <section id="worldPanel" class="popover" aria-label="Shared world" hidden>
+          <p id="connected" hidden></p>
+          <div id="friends"></div>
+          <section id="battle" hidden>
+            <div class="row"><strong id="battleName"></strong><button id="leave">Leave</button></div>
+            <div id="choices" class="actions"></div>
+          </section>
+          <button id="share" hidden>Share CPU battle</button>
+          <button id="stop" hidden>Stop watching</button>
+        </section>
+        <section id="trainerPanel" class="popover" aria-labelledby="trainerHeading" hidden>
+          <header>
+            <h1 id="trainerHeading">Your trainer</h1>
+            <button class="close" aria-label="Close your trainer"><svg aria-hidden="true"><use href="#i-close" /></svg></button>
+          </header>
+          <p data-trainer="state"></p>
+          <div class="actions">
+            <button data-trainer="protect">Protect with a passkey</button>
+            <button data-trainer="link">Link a device</button>
+          </div>
+          <p class="code" data-trainer="code" aria-live="polite" hidden></p>
+          <small data-trainer="status" role="status"></small>
+          <button class="quiet" data-trainer="signOut">Sign out</button>
+        </section>
+      </div>
+      <div id="pad" aria-label="On-screen controls">
+        <div class="cross">
+          <i aria-hidden="true"></i>
+          <button data-key="up" aria-label="Up, Up Arrow key">↑<small>(Up)</small></button>
+          <button data-key="left" aria-label="Left, Left Arrow key">←<small>(Left)</small></button>
+          <button data-key="right" aria-label="Right, Right Arrow key">→<small>(Right)</small></button>
+          <button data-key="down" aria-label="Down, Down Arrow key">↓<small>(Down)</small></button>
+        </div>
+        <div class="pair">
+          <button data-key="select" aria-label="Select, Shift key">Shift<small>(Select)</small></button>
+          <button data-key="start" aria-label="Start, Enter key">Enter<small>(Start)</small></button>
+        </div>
+        <div class="ab">
+          <button data-key="b" aria-label="B, X key">X<small>(B)</small></button>
+          <button data-key="a" aria-label="A, Z key">Z<small>(A)</small></button>
+        </div>
+        <button class="shoulder l" data-key="l" aria-label="L, A key">A<small>(L)</small></button>
+        <button class="shoulder r" data-key="r" aria-label="R, S key">S<small>(R)</small></button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <section id="signin" aria-labelledby="signinHeading" hidden>
+        <div class="card">
+          <h1 id="signinHeading">WizardGang</h1>
+          <p>Sign in to play in the shared world.</p>
+          <div class="stack">
+            <button class="primary" data-signin="passkey">Sign in with a passkey</button>
+            <button data-signin="new">New trainer</button>
+          </div>
+          <form data-signin="nameForm" hidden>
+            <label for="nameInput">Trainer name on this local server</label>
+            <div class="row">
+              <input id="nameInput" data-signin="name" maxlength="7" placeholder="AgentA" autocomplete="off"
+                autocorrect="off" spellcheck="false" enterkeyhint="go" />
+              <button type="submit">Play</button>
+            </div>
+            <small>Any name opens that trainer. Leave it blank for a new one.</small>
+          </form>
+          <p data-signin="noPasskeys" hidden>This browser can’t use passkeys. Use a link code from another device, or play on this device only.</p>
+          <details>
+            <summary>Use another device</summary>
+            <form data-signin="linkForm">
+              <label for="linkInput">Link code from your other device</label>
+              <div class="row">
+                <input id="linkInput" data-signin="code" maxlength="9" placeholder="4F7K-92QX" autocomplete="off"
+                  autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+                <button type="submit">Join</button>
+              </div>
+              <small>On the signed-in device, open Your trainer and choose Link a device.</small>
+            </form>
+          </details>
+          <button class="quiet" data-signin="device">Play on this device only</button>
+          <small data-signin="status" role="status"></small>
+          <a class="credit" href="https://github.com/rh-hideout/pokeemerald-expansion" target="_blank" rel="noopener">
+            <img src="/credits/expansion.png" width="201" height="57" alt="Powered by pret’s pokeemerald and RHH’s pokeemerald-expansion" />
+          </a>
+        </div>
+      </section>
+      <section id="cartridges" aria-labelledby="cartridgesHeading" hidden>
+        <div class="card">
+          <h1 id="cartridgesHeading">Choose a game</h1>
+          <p>Each game keeps its own save.</p>
+          <div class="stack"></div>
+          <a class="credit" href="https://github.com/rh-hideout/pokeemerald-expansion" target="_blank" rel="noopener">
+            <img src="/credits/expansion.png" width="201" height="57" alt="Powered by pret’s pokeemerald and RHH’s pokeemerald-expansion" />
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

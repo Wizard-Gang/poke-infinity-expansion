@@ -1,0 +1,23 @@
+node_modules/
+.game/
+dist/
+.wrangler/
+*.gba
+*.sav
+.env*
+.dev.vars*
+.DS_Store
+.game-*/
+
+# Local design previews
+/mockup/
+*.log
+
+# Isolated local runs (scripts/local.js): lane builds, configs, logs and locks
+/.runs/
+
+# Agent consoles (Chrome profiles) and local findings
+/.agents/
+
+# World NPC profiles compiled for the current cartridge (npm run build)
+/npc/*.gen.json

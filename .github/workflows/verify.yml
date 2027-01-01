@@ -1,0 +1,51 @@
+name: Change verification
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+# No concurrency group. GitHub counts the newest run of a commit, and with a group a push and an edit in the same second
+# can cancel exactly that run, which blocks the merge. A run takes a minute or two and reads the pull request as it is then.
+jobs:
+  policy:
+    name: issue-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify issue, owner, commits and pull request
+        if: github.event_name == 'pull_request'
+        env:
+          TRUSTED_PUSHER_IDS: ${{ vars.TRUSTED_PUSHER_IDS }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node --input-type=module -e "import {verifyEvent} from './tools/governance/pull.mjs'; await verifyEvent()"
+      - name: Verify merged identity
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/governance/merged.mjs
+  tests:
+    name: verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: npm run check
+      - name: Install locked platform dependencies
+        working-directory: platform
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run platform tests that need no game build
+        run: node tools/checks/platform.mjs
+      - name: Confirm active GitHub rules
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run audit:github
