@@ -1,0 +1,9 @@
+- X1 TITLE id 1, step 0, DONE ok: `03 00 00 00 01 00 00 00 00 05 00 00 FF`
+- X2 PASSKEY id 2, step 0, WAIT "Waiting for your passkey...": `03 00 00 00 02 00 00 00 00 04 00 00 D1 D5 DD E8 DD E2 DB 00 DA E3 E6 00 ED E3 E9 E6 00 E4 D5 E7 E7 DF D9 ED AD AD AD FF`
+- X3, the same at step 1 (refresh): byte 8 is `01`; the rest is identical to X2.
+- X4 id 2, step 1, CONFIRM DEFAULT_NO "This trainer has no key and will\pbe lost. Switch anyway?": `03 00 00 00 02 00 00 00 01 02 00 01 CE DC DD E7 00 E8 E6 D5 DD E2 D9 E6 00 DC D5 E7 00 E2 E3 00 DF D9 ED 00 D5 E2 D8 00 EB DD E0 E0 FB D6 D9 00 E0 E3 E7 E8 AD 00 CD EB DD E8 D7 DC 00 D5 E2 ED EB D5 ED AC FF`
+- X5 id 2, step 3 (CONFIRM 1→2, YES 2→3), DONE ok+CLOSE: `03 00 00 00 02 00 00 00 03 05 00 02 FF`; reply `03 00 00 00 02 00 00 00 04 05 00 00`
+- X6 LINK_CODE id 3, step 0, INPUT "Type the code from your other\ndevice: ····-····" (· is AF): `03 00 00 00 03 00 00 00 00 03 00 00 CE ED E4 D9 00 E8 DC D9 00 D7 E3 D8 D9 00 DA E6 E3 E1 00 ED E3 E9 E6 00 E3 E8 DC D9 E6 FE D8 D9 EA DD D7 D9 F0 00 AF AF AF AF AE AF AF AF AF FF`
+- X7 id 3, step 1, INPUT refresh "…device: ····-·": `03 00 00 00 03 00 00 00 01 03 00 00 CE ED E4 D9 00 E8 DC D9 00 D7 E3 D8 D9 00 DA E6 E3 E1 00 ED E3 E9 E6 00 E3 E8 DC D9 E6 FE D8 D9 EA DD D7 D9 F0 00 AF AF AF AF AE AF FF`
+- X8 LINK_CODE id 4 (device A), step 1, MESSAGE "Your code: 4F7K-92QX\nIt works for 5 minutes.": `03 00 00 00 04 00 00 00 01 01 00 00 D3 E3 E9 E6 00 D7 E3 D8 D9 F0 00 A5 C0 A8 C5 AE AA A3 CB D2 FE C3 E8 00 EB E3 E6 DF E7 00 DA E3 E6 00 A6 00 E1 DD E2 E9 E8 D9 E7 AD FF`
+- X9 LOG_OUT id 5, step 0, DONE ok+RESET: `03 00 00 00 05 00 00 00 00 05 00 04 FF`

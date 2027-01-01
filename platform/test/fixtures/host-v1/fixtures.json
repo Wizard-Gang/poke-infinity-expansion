@@ -1,0 +1,14 @@
+{
+  "header.bin": {
+    "bytes": 24,
+    "sha256": "c4ead5eb77057a8f50434e7223ca2304943e1f357dce8623a08534b70639fe60"
+  },
+  "ping.bin": {
+    "bytes": 8,
+    "sha256": "64ed86b909d6d0502b64b28db0ea1272ffb358e20e9b1d88b63ccb07fa900cf5"
+  },
+  "reply.bin": {
+    "bytes": 16,
+    "sha256": "f920b72f9aa3230528c3a421077c74db6251bfabf0fe4a7b689b61c29482ec30"
+  }
+}

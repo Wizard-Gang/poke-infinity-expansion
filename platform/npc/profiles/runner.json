@@ -1,0 +1,13 @@
+{
+  "name": "AgentR",
+  "runs": "runner",
+  "slot": "agent-r",
+  "purpose": "Full-ROM sparring partner on a browser console (npm run npcs): accepts invites, picks random moves, and challenges agents every 2 minutes, so it hosts battles in its own ROM too.",
+  "ai": {
+    "battle": "random",
+    "invites": "accept",
+    "challenge": { "mode": "duel", "every_s": 120, "targets": "agents" },
+    "think_ms": 1500
+  },
+  "speed": 1
+}

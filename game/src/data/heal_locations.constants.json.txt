@@ -1,0 +1,22 @@
+#ifndef GUARD_CONSTANTS_HEAL_LOCATIONS_H
+#define GUARD_CONSTANTS_HEAL_LOCATIONS_H
+
+#include "constants/global.h"
+
+{{ doNotModifyHeader }}
+
+enum {
+    HEAL_LOCATION_NONE,
+## for heal_location in heal_locations
+{% if existsIn(heal_location, "only_in") %}
+#if {{ heal_location.only_in }}
+{% endif %}
+    {{ heal_location.id }},
+{% if existsIn(heal_location, "only_in") %}
+#endif
+{% endif %}
+## endfor
+    NUM_HEAL_LOCATIONS
+};
+
+#endif // GUARD_CONSTANTS_HEAL_LOCATIONS_H

@@ -1,0 +1,52 @@
+name: Agent coordination
+on:
+  workflow_run:
+    workflows: [Live issue validation, Change verification, Game checks]
+    types: [completed]
+  repository_dispatch:
+    types: [agent-claim]
+
+permissions:
+  contents: read
+  actions: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  observe:
+    if: vars.MIGRATION_READY == 'true' && github.event_name == 'workflow_run' && github.repository == 'Wizard-Gang/poke-infinity-expansion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: agent-observe
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Identify one action from current GitHub records
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/coordination/dispatch.mjs
+  claim:
+    if: vars.MIGRATION_READY == 'true' && github.event_name == 'repository_dispatch' && github.repository == 'Wizard-Gang/poke-infinity-expansion' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: agent-claim
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the caller and claim one eligible issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/coordination/dispatch.mjs

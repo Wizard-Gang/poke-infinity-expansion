@@ -1,0 +1,35 @@
+{
+  "name": "pokeinfinity-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "stage": "node scripts/stage.js",
+    "pin": "node scripts/pin.js",
+    "check:live": "node scripts/check-live.js",
+    "check:matches": "node scripts/local.js matches",
+    "check:host": "node scripts/build.js --check-host",
+    "check:login": "node scripts/local.js login",
+    "check:cartridges": "node scripts/local.js cartridges",
+    "check:story": "node scripts/local.js story",
+    "check:release": "node scripts/release.js",
+    "dev": "node scripts/local.js dev",
+    "npcs": "node scripts/local.js npcs",
+    "trainers": "node scripts/trainers.js",
+    "test": "node scripts/local.js test"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "5.3.1",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "@thenick775/mgba-wasm": "2.7.1"
+  },
+  "devDependencies": {
+    "@levischuck/tiny-cbor": "0.2.13",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "playwright-core": "1.66.0",
+    "wrangler": "4.173.1",
+    "ws": "8.23.1"
+  }
+}

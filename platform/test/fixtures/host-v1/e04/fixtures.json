@@ -1,0 +1,3048 @@
+{
+  "binding": {
+    "revision": null,
+    "romSha256": "9073ed08466e306c3966c297be8672ec4e03e153a70f938c2f4db937923e6841",
+    "saveSchema": 0,
+    "rulesDigest": "0xc77372a0"
+  },
+  "stageStatus": {
+    "0": "OK, staged",
+    "4": "invalid payload, staged team unchanged"
+  },
+  "rosterSource": "test/plaza_roster_cases.h",
+  "roster": [
+    {
+      "case": "preset_atlas",
+      "file": "roster_preset_atlas.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "NONE",
+      "index": 0,
+      "value": "0",
+      "valueId": 0,
+      "stageStatus": 0
+    },
+    {
+      "case": "same_rental_in_every_slot",
+      "file": "roster_same_rental_in_every_slot.bin",
+      "preset": 0,
+      "slot": "ROSTER_ALL",
+      "field": "COPY",
+      "index": 0,
+      "value": "0",
+      "valueId": 0,
+      "stageStatus": 0
+    },
+    {
+      "case": "same_item_in_two_slots",
+      "file": "roster_same_item_in_two_slots.bin",
+      "preset": 0,
+      "slot": "1",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_LEFTOVERS",
+      "valueId": 472,
+      "stageStatus": 0
+    },
+    {
+      "case": "no_item",
+      "file": "roster_no_item.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_NONE",
+      "valueId": 0,
+      "stageStatus": 0
+    },
+    {
+      "case": "mega_stone_of_another_species",
+      "file": "roster_mega_stone_of_another_species.bin",
+      "preset": 0,
+      "slot": "3",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_LOPUNNITE",
+      "valueId": 332,
+      "stageStatus": 0
+    },
+    {
+      "case": "z_crystal_on_nova_lead",
+      "file": "roster_z_crystal_on_nova_lead.bin",
+      "preset": 1,
+      "slot": "1",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_WATERIUM_Z",
+      "valueId": 359,
+      "stageStatus": 0
+    },
+    {
+      "case": "first_ability",
+      "file": "roster_first_ability.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ABILITY",
+      "index": 0,
+      "value": "0",
+      "valueId": 0,
+      "stageStatus": 0
+    },
+    {
+      "case": "ev_total_at_limit",
+      "file": "roster_ev_total_at_limit.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "EV",
+      "index": 0,
+      "value": "2",
+      "valueId": 2,
+      "stageStatus": 0
+    },
+    {
+      "case": "iv_zero",
+      "file": "roster_iv_zero.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "IV",
+      "index": 1,
+      "value": "0",
+      "valueId": 0,
+      "stageStatus": 0
+    },
+    {
+      "case": "last_nature",
+      "file": "roster_last_nature.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "NATURE",
+      "index": 0,
+      "value": "24",
+      "valueId": 24,
+      "stageStatus": 0
+    },
+    {
+      "case": "level_up_move",
+      "file": "roster_level_up_move.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "MOVE",
+      "index": 3,
+      "value": "MOVE_HIGH_JUMP_KICK",
+      "valueId": 136,
+      "stageStatus": 0
+    },
+    {
+      "case": "duplicate_moves",
+      "file": "roster_duplicate_moves.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "MOVE",
+      "index": 1,
+      "value": "MOVE_FAKE_OUT",
+      "valueId": 252,
+      "stageStatus": 4
+    },
+    {
+      "case": "empty_move",
+      "file": "roster_empty_move.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "MOVE",
+      "index": 3,
+      "value": "MOVE_NONE",
+      "valueId": 0,
+      "stageStatus": 4
+    },
+    {
+      "case": "unlearnable_move",
+      "file": "roster_unlearnable_move.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "MOVE",
+      "index": 3,
+      "value": "MOVE_SPORE",
+      "valueId": 147,
+      "stageStatus": 4
+    },
+    {
+      "case": "move_out_of_range",
+      "file": "roster_move_out_of_range.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "MOVE",
+      "index": 3,
+      "value": "MOVES_COUNT",
+      "valueId": 848,
+      "stageStatus": 4
+    },
+    {
+      "case": "moves_of_another_rental",
+      "file": "roster_moves_of_another_rental.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "SET",
+      "index": 0,
+      "value": "2",
+      "valueId": 2,
+      "stageStatus": 4
+    },
+    {
+      "case": "unknown_rental",
+      "file": "roster_unknown_rental.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "SET",
+      "index": 0,
+      "value": "255",
+      "valueId": 255,
+      "stageStatus": 4
+    },
+    {
+      "case": "unsupported_ability",
+      "file": "roster_unsupported_ability.bin",
+      "preset": 0,
+      "slot": "2",
+      "field": "ABILITY",
+      "index": 0,
+      "value": "1",
+      "valueId": 1,
+      "stageStatus": 4
+    },
+    {
+      "case": "ability_slot_out_of_range",
+      "file": "roster_ability_slot_out_of_range.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ABILITY",
+      "index": 0,
+      "value": "3",
+      "valueId": 3,
+      "stageStatus": 4
+    },
+    {
+      "case": "unsold_item",
+      "file": "roster_unsold_item.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_POTION",
+      "valueId": 28,
+      "stageStatus": 4
+    },
+    {
+      "case": "key_item",
+      "file": "roster_key_item.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_MACH_BIKE",
+      "valueId": 707,
+      "stageStatus": 4
+    },
+    {
+      "case": "e_reader_berry",
+      "file": "roster_e_reader_berry.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEM_ENIGMA_BERRY_E_READER",
+      "valueId": 581,
+      "stageStatus": 4
+    },
+    {
+      "case": "item_out_of_range",
+      "file": "roster_item_out_of_range.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "ITEM",
+      "index": 0,
+      "value": "ITEMS_COUNT",
+      "valueId": 874,
+      "stageStatus": 4
+    },
+    {
+      "case": "ev_over_stat_limit",
+      "file": "roster_ev_over_stat_limit.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "EV",
+      "index": 1,
+      "value": "253",
+      "valueId": 253,
+      "stageStatus": 4
+    },
+    {
+      "case": "ev_over_total",
+      "file": "roster_ev_over_total.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "EV",
+      "index": 0,
+      "value": "4",
+      "valueId": 4,
+      "stageStatus": 4
+    },
+    {
+      "case": "iv_over_limit",
+      "file": "roster_iv_over_limit.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "IV",
+      "index": 0,
+      "value": "32",
+      "valueId": 32,
+      "stageStatus": 4
+    },
+    {
+      "case": "nature_out_of_range",
+      "file": "roster_nature_out_of_range.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "NATURE",
+      "index": 0,
+      "value": "25",
+      "valueId": 25,
+      "stageStatus": 4
+    },
+    {
+      "case": "reserved_set",
+      "file": "roster_reserved_set.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "RESERVED",
+      "index": 0,
+      "value": "1",
+      "valueId": 1,
+      "stageStatus": 4
+    },
+    {
+      "case": "rental_padding_set",
+      "file": "roster_rental_padding_set.bin",
+      "preset": 0,
+      "slot": "5",
+      "field": "PAD",
+      "index": 1,
+      "value": "1",
+      "valueId": 1,
+      "stageStatus": 4
+    },
+    {
+      "case": "team_padding_set",
+      "file": "roster_team_padding_set.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "TEAM_PAD",
+      "index": 0,
+      "value": "1",
+      "valueId": 1,
+      "stageStatus": 4
+    },
+    {
+      "case": "unterminated_name",
+      "file": "roster_unterminated_name.bin",
+      "preset": 0,
+      "slot": "0",
+      "field": "NAME_FILL",
+      "index": 0,
+      "value": "CHAR_A",
+      "valueId": 187,
+      "stageStatus": 4
+    }
+  ],
+  "save": {
+    "file": "plaza_save_edited.bin",
+    "schema": 0,
+    "layout": {
+      "PlazaSave": {
+        "size": 1264,
+        "current": 0,
+        "slots": [
+          180,
+          360,
+          540,
+          720,
+          900,
+          1080
+        ],
+        "active": 1260,
+        "dirty": 1261,
+        "pad": [
+          1262,
+          1263
+        ]
+      },
+      "RentalTeam": "same bytes as the v1 transport record in schema 0"
+    },
+    "contents": {
+      "current": "team_custom.bin",
+      "slots": [
+        "team_custom.bin",
+        "Nova",
+        "Orion",
+        "Apex",
+        "Zenith",
+        "Vanguard"
+      ],
+      "active": 1,
+      "dirty": 1
+    },
+    "note": "test/plaza_catalog.c builds this save, writes it to flash, reloads it and checks this FNV-1a"
+  },
+  "snapshots": {
+    "source": "test/plaza_exhibition_cases.h",
+    "staged": "preset 0 (Atlas) through HOST_CMD_STAGE_TEAM",
+    "session": [
+      {
+        "case": "lobby_ready",
+        "x": 15,
+        "y": 19,
+        "plazaActive": 0,
+        "plazaDirty": 0,
+        "checkInCount": 0,
+        "partyCount": 2,
+        "inBattle": 0,
+        "staged": 1,
+        "file": "session_lobby_ready.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ],
+        "checkIn": []
+      },
+      {
+        "case": "start",
+        "x": 15,
+        "y": 16,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 1,
+        "file": "session_start.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_LOPUNNY",
+            "level": 100,
+            "item": "ITEM_LOPUNNITE",
+            "rental": 0
+          },
+          {
+            "species": "SPECIES_PRIMARINA",
+            "level": 100,
+            "item": "ITEM_ASSAULT_VEST",
+            "rental": 2
+          },
+          {
+            "species": "SPECIES_ROTOM_HEAT",
+            "level": 100,
+            "item": "ITEM_SITRUS_BERRY",
+            "rental": 5
+          },
+          {
+            "species": "SPECIES_CORVIKNIGHT",
+            "level": 100,
+            "item": "ITEM_LEFTOVERS",
+            "rental": 3
+          },
+          {
+            "species": "SPECIES_RILLABOOM",
+            "level": 100,
+            "item": "ITEM_CHOICE_BAND",
+            "rental": 14
+          },
+          {
+            "species": "SPECIES_GLIMMORA",
+            "level": 100,
+            "item": "ITEM_FOCUS_SASH",
+            "rental": 15
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "battle",
+        "x": 15,
+        "y": 16,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 1,
+        "staged": 1,
+        "file": "session_battle.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_LOPUNNY",
+            "level": 100,
+            "item": "ITEM_LOPUNNITE",
+            "rental": 0
+          },
+          {
+            "species": "SPECIES_PRIMARINA",
+            "level": 100,
+            "item": "ITEM_ASSAULT_VEST",
+            "rental": 2
+          },
+          {
+            "species": "SPECIES_ROTOM_HEAT",
+            "level": 100,
+            "item": "ITEM_SITRUS_BERRY",
+            "rental": 5
+          },
+          {
+            "species": "SPECIES_CORVIKNIGHT",
+            "level": 100,
+            "item": "ITEM_LEFTOVERS",
+            "rental": 3
+          },
+          {
+            "species": "SPECIES_RILLABOOM",
+            "level": 100,
+            "item": "ITEM_CHOICE_BAND",
+            "rental": 14
+          },
+          {
+            "species": "SPECIES_GLIMMORA",
+            "level": 100,
+            "item": "ITEM_FOCUS_SASH",
+            "rental": 15
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "finish",
+        "x": 15,
+        "y": 19,
+        "plazaActive": 0,
+        "plazaDirty": 0,
+        "checkInCount": 0,
+        "partyCount": 2,
+        "inBattle": 0,
+        "staged": 1,
+        "file": "session_finish.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ],
+        "checkIn": []
+      },
+      {
+        "case": "abort_resume",
+        "x": 15,
+        "y": 16,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 0,
+        "file": "session_abort_resume.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_LOPUNNY",
+            "level": 100,
+            "item": "ITEM_LOPUNNITE",
+            "rental": 0
+          },
+          {
+            "species": "SPECIES_PRIMARINA",
+            "level": 100,
+            "item": "ITEM_ASSAULT_VEST",
+            "rental": 2
+          },
+          {
+            "species": "SPECIES_ROTOM_HEAT",
+            "level": 100,
+            "item": "ITEM_SITRUS_BERRY",
+            "rental": 5
+          },
+          {
+            "species": "SPECIES_CORVIKNIGHT",
+            "level": 100,
+            "item": "ITEM_LEFTOVERS",
+            "rental": 3
+          },
+          {
+            "species": "SPECIES_RILLABOOM",
+            "level": 100,
+            "item": "ITEM_CHOICE_BAND",
+            "rental": 14
+          },
+          {
+            "species": "SPECIES_GLIMMORA",
+            "level": 100,
+            "item": "ITEM_FOCUS_SASH",
+            "rental": 15
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "abort_return",
+        "x": 15,
+        "y": 19,
+        "plazaActive": 0,
+        "plazaDirty": 0,
+        "checkInCount": 0,
+        "partyCount": 2,
+        "inBattle": 0,
+        "staged": 0,
+        "file": "session_abort_return.bin",
+        "seq": 2,
+        "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+        "mapGroup": 1,
+        "mapNum": 5,
+        "party": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ],
+        "checkIn": []
+      }
+    ],
+    "appearance": [
+      {
+        "case": "original_male",
+        "look": 255,
+        "storyGender": 0,
+        "alternate": 0,
+        "file": "appearance_original_male.bin",
+        "seq": 2,
+        "trainerLook": 0,
+        "graphicsId": 0,
+        "graphics": "OBJ_EVENT_GFX_BRENDAN_NORMAL",
+        "lookIndex": 0,
+        "frontPic": 1,
+        "frontPicKey": "TRAINER_PIC_BRENDAN",
+        "appearanceGender": 0,
+        "name": "Brendan"
+      },
+      {
+        "case": "original_alternate",
+        "look": 255,
+        "storyGender": 0,
+        "alternate": 1,
+        "file": "appearance_original_alternate.bin",
+        "seq": 2,
+        "trainerLook": 0,
+        "graphicsId": 89,
+        "graphics": "OBJ_EVENT_GFX_MAY_NORMAL",
+        "lookIndex": 1,
+        "frontPic": 2,
+        "frontPicKey": "TRAINER_PIC_MAY",
+        "appearanceGender": 1,
+        "name": "May"
+      },
+      {
+        "case": "stylist_steven",
+        "look": 7,
+        "storyGender": 0,
+        "alternate": 0,
+        "file": "appearance_stylist_steven.bin",
+        "seq": 2,
+        "trainerLook": 135,
+        "graphicsId": 134,
+        "graphics": "OBJ_EVENT_GFX_STEVEN",
+        "lookIndex": 7,
+        "frontPic": 8,
+        "frontPicKey": "TRAINER_PIC_STEVEN",
+        "appearanceGender": 0,
+        "name": "Steven"
+      }
+    ],
+    "note": "seq is any stable even value; a reset clears the staged team"
+  },
+  "match": {
+    "source": "test/plaza_match_cases.h",
+    "start": "E03 start row: Atlas staged and checked in at (15, 16)",
+    "sides": {
+      "0": "host (Atlas, preset 0)",
+      "1": "guest (Nova, preset 1)"
+    },
+    "commands": {
+      "LINEUP": 32,
+      "START": 33,
+      "FINISH": 34,
+      "ABORT": 35
+    },
+    "status": {
+      "0": "OK",
+      "3": "bad state, nothing changed",
+      "4": "invalid payload, nothing changed",
+      "5": "stale build or match id, nothing changed"
+    },
+    "modes": {
+      "1": "duel",
+      "2": "co-op",
+      "3": "Plaza"
+    },
+    "capability": 128,
+    "steps": [
+      {
+        "case": "start_unstaged",
+        "seq": 1,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_unstaged.bin",
+        "replyFile": "reply_start_unstaged.bin"
+      },
+      {
+        "case": "lineup_repeated_pick",
+        "seq": 2,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            3,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_lineup_repeated_pick.bin",
+        "replyFile": "reply_lineup_repeated_pick.bin"
+      },
+      {
+        "case": "lineup_pick_range",
+        "seq": 3,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            6
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_lineup_pick_range.bin",
+        "replyFile": "reply_lineup_pick_range.bin"
+      },
+      {
+        "case": "lineup_ban_range",
+        "seq": 4,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 1,
+          "ban": 6,
+          "picks": [
+            1,
+            2,
+            5
+          ],
+          "preset": 1,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_lineup_ban_range.bin",
+        "replyFile": "reply_lineup_ban_range.bin"
+      },
+      {
+        "case": "lineup_side_range",
+        "seq": 5,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 2,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_lineup_side_range.bin",
+        "replyFile": "reply_lineup_side_range.bin"
+      },
+      {
+        "case": "lineup_atlas",
+        "seq": 6,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          1,
+          3,
+          0,
+          15,
+          4,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_atlas.bin",
+        "replyFile": "reply_lineup_atlas.bin"
+      },
+      {
+        "case": "lineup_nova_bans_pick",
+        "seq": 7,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 1,
+          "ban": 3,
+          "picks": [
+            1,
+            2,
+            5
+          ],
+          "preset": 1,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          1,
+          3,
+          7,
+          9,
+          5,
+          3,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_nova_bans_pick.bin",
+        "replyFile": "reply_lineup_nova_bans_pick.bin"
+      },
+      {
+        "case": "start_banned_pick",
+        "seq": 8,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_banned_pick.bin",
+        "replyFile": "reply_start_banned_pick.bin"
+      },
+      {
+        "case": "lineup_nova",
+        "seq": 9,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 1,
+          "ban": 2,
+          "picks": [
+            1,
+            2,
+            5
+          ],
+          "preset": 1,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          1,
+          3,
+          7,
+          9,
+          5,
+          2,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_nova.bin",
+        "replyFile": "reply_lineup_nova.bin"
+      },
+      {
+        "case": "lineup_orion_local",
+        "seq": 10,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 2,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          3,
+          8,
+          12,
+          10,
+          4,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_orion_local.bin",
+        "replyFile": "reply_lineup_orion_local.bin"
+      },
+      {
+        "case": "start_stale_build",
+        "seq": 11,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 5,
+        "statusMeaning": "stale build or match id, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_stale_build.bin",
+        "replyFile": "reply_start_stale_build.bin"
+      },
+      {
+        "case": "lineup_atlas_again",
+        "seq": 12,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          3,
+          3,
+          0,
+          15,
+          4,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_atlas_again.bin",
+        "replyFile": "reply_lineup_atlas_again.bin"
+      },
+      {
+        "case": "start_mode_range",
+        "seq": 13,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "mode": 4,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_mode_range.bin",
+        "replyFile": "reply_start_mode_range.bin"
+      },
+      {
+        "case": "start_zero_id",
+        "seq": 14,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 0,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 4,
+        "statusMeaning": "invalid payload, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_zero_id.bin",
+        "replyFile": "reply_start_zero_id.bin"
+      },
+      {
+        "case": "start_plaza",
+        "seq": 15,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 12,
+        "reply": [
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          3,
+          3,
+          7,
+          0,
+          0
+        ],
+        "file": "cmd_start_plaza.bin",
+        "replyFile": "reply_start_plaza.bin"
+      },
+      {
+        "case": "lineup_during_match",
+        "seq": 16,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_lineup_during_match.bin",
+        "replyFile": "reply_lineup_during_match.bin"
+      },
+      {
+        "case": "start_during_match",
+        "seq": 17,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 2,
+          "mode": 3,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_start_during_match.bin",
+        "replyFile": "reply_start_during_match.bin"
+      },
+      {
+        "case": "finish_in_battle",
+        "seq": 18,
+        "command": "FINISH",
+        "id": 34,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "outcome": 1
+        },
+        "inBattle": 1,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_finish_in_battle.bin",
+        "replyFile": "reply_finish_in_battle.bin"
+      },
+      {
+        "case": "abort_in_battle",
+        "seq": 19,
+        "command": "ABORT",
+        "id": 35,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "reason": 1
+        },
+        "inBattle": 1,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_abort_in_battle.bin",
+        "replyFile": "reply_abort_in_battle.bin"
+      },
+      {
+        "case": "finish_stale_id",
+        "seq": 20,
+        "command": "FINISH",
+        "id": 34,
+        "len": 8,
+        "fields": {
+          "matchId": 2,
+          "outcome": 1
+        },
+        "inBattle": 0,
+        "status": 5,
+        "statusMeaning": "stale build or match id, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_finish_stale_id.bin",
+        "replyFile": "reply_finish_stale_id.bin"
+      },
+      {
+        "case": "finish_match",
+        "seq": 21,
+        "command": "FINISH",
+        "id": 34,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "outcome": 1
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          6,
+          2,
+          0
+        ],
+        "file": "cmd_finish_match.bin",
+        "replyFile": "reply_finish_match.bin"
+      },
+      {
+        "case": "finish_repeated",
+        "seq": 22,
+        "command": "FINISH",
+        "id": 34,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "outcome": 1
+        },
+        "inBattle": 0,
+        "status": 3,
+        "statusMeaning": "bad state, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_finish_repeated.bin",
+        "replyFile": "reply_finish_repeated.bin"
+      },
+      {
+        "case": "abort_idle",
+        "seq": 23,
+        "command": "ABORT",
+        "id": 35,
+        "len": 8,
+        "fields": {
+          "matchId": 1,
+          "reason": 1
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          2,
+          1
+        ],
+        "file": "cmd_abort_idle.bin",
+        "replyFile": "reply_abort_idle.bin"
+      },
+      {
+        "case": "lineup_atlas_rematch",
+        "seq": 24,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 0,
+          "ban": 4,
+          "picks": [
+            3,
+            0,
+            5
+          ],
+          "preset": 0,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          1,
+          3,
+          0,
+          15,
+          4,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_atlas_rematch.bin",
+        "replyFile": "reply_lineup_atlas_rematch.bin"
+      },
+      {
+        "case": "lineup_nova_rematch",
+        "seq": 25,
+        "command": "LINEUP",
+        "id": 32,
+        "len": 188,
+        "fields": {
+          "side": 1,
+          "ban": 2,
+          "picks": [
+            1,
+            2,
+            5
+          ],
+          "preset": 1,
+          "team": "preset with the empty name 0xFF + 9 zero bytes"
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          1,
+          3,
+          7,
+          9,
+          5,
+          2,
+          0,
+          0
+        ],
+        "file": "cmd_lineup_nova_rematch.bin",
+        "replyFile": "reply_lineup_nova_rematch.bin"
+      },
+      {
+        "case": "start_duel",
+        "seq": 26,
+        "command": "START",
+        "id": 33,
+        "len": 8,
+        "fields": {
+          "matchId": 2,
+          "mode": 1,
+          "localSide": 0
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 12,
+        "reply": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          3,
+          3,
+          7,
+          0,
+          0
+        ],
+        "file": "cmd_start_duel.bin",
+        "replyFile": "reply_start_duel.bin"
+      },
+      {
+        "case": "abort_stale_id",
+        "seq": 27,
+        "command": "ABORT",
+        "id": 35,
+        "len": 8,
+        "fields": {
+          "matchId": 3,
+          "reason": 2
+        },
+        "inBattle": 0,
+        "status": 5,
+        "statusMeaning": "stale build or match id, nothing changed",
+        "replyLen": 0,
+        "reply": [],
+        "file": "cmd_abort_stale_id.bin",
+        "replyFile": "reply_abort_stale_id.bin"
+      },
+      {
+        "case": "abort_match",
+        "seq": 28,
+        "command": "ABORT",
+        "id": 35,
+        "len": 8,
+        "fields": {
+          "matchId": 2,
+          "reason": 2
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          6,
+          2,
+          2
+        ],
+        "file": "cmd_abort_match.bin",
+        "replyFile": "reply_abort_match.bin"
+      },
+      {
+        "case": "abort_repeated",
+        "seq": 29,
+        "command": "ABORT",
+        "id": 35,
+        "len": 8,
+        "fields": {
+          "matchId": 2,
+          "reason": 2
+        },
+        "inBattle": 0,
+        "status": 0,
+        "statusMeaning": "OK",
+        "replyLen": 8,
+        "reply": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          2,
+          2
+        ],
+        "file": "cmd_abort_repeated.bin",
+        "replyFile": "reply_abort_repeated.bin"
+      }
+    ],
+    "session": [
+      {
+        "case": "ready",
+        "after": 1,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 0,
+        "mode": 0,
+        "localSide": 0,
+        "stagedMask": 0,
+        "matchId": 0,
+        "opponentCount": 0,
+        "file": "match_ready.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "start_unstaged",
+        "party": [
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 2,
+            "species": "SPECIES_PRIMARINA",
+            "item": "ITEM_ASSAULT_VEST",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          },
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 14,
+            "species": "SPECIES_RILLABOOM",
+            "item": "ITEM_CHOICE_BAND",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "staged",
+        "after": 12,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 1,
+        "mode": 0,
+        "localSide": 0,
+        "stagedMask": 3,
+        "matchId": 0,
+        "opponentCount": 0,
+        "file": "match_staged.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "lineup_atlas_again",
+        "party": [
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 2,
+            "species": "SPECIES_PRIMARINA",
+            "item": "ITEM_ASSAULT_VEST",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          },
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 14,
+            "species": "SPECIES_RILLABOOM",
+            "item": "ITEM_CHOICE_BAND",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "start",
+        "after": 15,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 3,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 2,
+        "mode": 3,
+        "localSide": 0,
+        "stagedMask": 3,
+        "matchId": 1,
+        "opponentCount": 3,
+        "file": "match_start.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "start_plaza",
+        "party": [
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [
+          {
+            "rental": 7,
+            "species": "SPECIES_SAMUROTT_HISUI",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          },
+          {
+            "rental": 9,
+            "species": "SPECIES_CLEFABLE",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "battle",
+        "after": 19,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 3,
+        "inBattle": 1,
+        "staged": 1,
+        "exhibition": 2,
+        "mode": 3,
+        "localSide": 0,
+        "stagedMask": 3,
+        "matchId": 1,
+        "opponentCount": 3,
+        "file": "match_battle.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "abort_in_battle",
+        "party": [
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [
+          {
+            "rental": 7,
+            "species": "SPECIES_SAMUROTT_HISUI",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          },
+          {
+            "rental": 9,
+            "species": "SPECIES_CLEFABLE",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "finish",
+        "after": 21,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 0,
+        "mode": 0,
+        "localSide": 0,
+        "stagedMask": 0,
+        "matchId": 0,
+        "opponentCount": 0,
+        "file": "match_finish.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "finish_match",
+        "party": [
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 2,
+            "species": "SPECIES_PRIMARINA",
+            "item": "ITEM_ASSAULT_VEST",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          },
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 14,
+            "species": "SPECIES_RILLABOOM",
+            "item": "ITEM_CHOICE_BAND",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "duel",
+        "after": 26,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 3,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 2,
+        "mode": 1,
+        "localSide": 0,
+        "stagedMask": 3,
+        "matchId": 2,
+        "opponentCount": 3,
+        "file": "match_duel.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "start_duel",
+        "party": [
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [
+          {
+            "rental": 7,
+            "species": "SPECIES_SAMUROTT_HISUI",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          },
+          {
+            "rental": 9,
+            "species": "SPECIES_CLEFABLE",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          }
+        ],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "case": "abort",
+        "after": 28,
+        "plazaActive": 1,
+        "plazaDirty": 0,
+        "checkInCount": 2,
+        "partyCount": 6,
+        "inBattle": 0,
+        "staged": 1,
+        "exhibition": 0,
+        "mode": 0,
+        "localSide": 0,
+        "stagedMask": 0,
+        "matchId": 0,
+        "opponentCount": 0,
+        "file": "match_abort.bin",
+        "seq": 2,
+        "x": 15,
+        "y": 16,
+        "afterStep": "abort_match",
+        "party": [
+          {
+            "rental": 0,
+            "species": "SPECIES_LOPUNNY",
+            "item": "ITEM_LOPUNNITE",
+            "level": 100
+          },
+          {
+            "rental": 2,
+            "species": "SPECIES_PRIMARINA",
+            "item": "ITEM_ASSAULT_VEST",
+            "level": 100
+          },
+          {
+            "rental": 5,
+            "species": "SPECIES_ROTOM_HEAT",
+            "item": "ITEM_SITRUS_BERRY",
+            "level": 100
+          },
+          {
+            "rental": 3,
+            "species": "SPECIES_CORVIKNIGHT",
+            "item": "ITEM_LEFTOVERS",
+            "level": 100
+          },
+          {
+            "rental": 14,
+            "species": "SPECIES_RILLABOOM",
+            "item": "ITEM_CHOICE_BAND",
+            "level": 100
+          },
+          {
+            "rental": 15,
+            "species": "SPECIES_GLIMMORA",
+            "item": "ITEM_FOCUS_SASH",
+            "level": 100
+          }
+        ],
+        "opponents": [],
+        "checkIn": [
+          {
+            "species": "SPECIES_ZIGZAGOON",
+            "level": 5
+          },
+          {
+            "species": "SPECIES_WURMPLE",
+            "level": 5
+          }
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "case": "cancel_before_start",
+        "test": "Plaza match recovery: cancelling or resetting before START clears the lineups",
+        "from": "two lineups staged",
+        "action": "ABORT matchId 0",
+        "reply": "OK, restored 0",
+        "after": "lineups cleared; START gives 3; six rentals and two originals unchanged"
+      },
+      {
+        "case": "reset_before_start",
+        "test": "Plaza match recovery: cancelling or resetting before START clears the lineups",
+        "from": "two lineups staged",
+        "action": "reset",
+        "after": "nothing staged; the host resends nothing older than the boot"
+      },
+      {
+        "case": "leave_court_staged",
+        "test": "Plaza match recovery: cancelling or resetting before START clears the lineups",
+        "from": "a lineup staged",
+        "action": "walk to a lobby row",
+        "after": "lineup cleared, then the E03 abort_return checkout"
+      },
+      {
+        "case": "save_reset_court",
+        "test": "Plaza match recovery: a save during a match keeps the six rentals for either reset row",
+        "from": "match active, saved",
+        "action": "reset on a court row",
+        "after": "abort_resume: six rentals and two originals on the court; the save never held the temporary party"
+      },
+      {
+        "case": "save_reset_lobby",
+        "test": "Plaza match recovery: a save during a match keeps the six rentals for either reset row",
+        "from": "match active, saved",
+        "action": "reset on a lobby row",
+        "after": "abort_return: both originals, box empty"
+      },
+      {
+        "case": "warp_lobby",
+        "test": "Plaza match recovery: leaving the court mid-match restores the rentals, then the originals",
+        "from": "match active",
+        "action": "unexpected warp to a lobby row",
+        "after": "six rentals restored, then checkout: both originals, box empty, no opponents; FINISH 3, ABORT OK"
+      },
+      {
+        "case": "warp_off_map",
+        "test": "Plaza match recovery: leaving the court mid-match restores the rentals, then the originals",
+        "from": "match active",
+        "action": "unexpected warp to another map",
+        "after": "as warp_lobby"
+      },
+      {
+        "case": "damaged_snapshot",
+        "test": "Plaza match recovery: a damaged snapshot rebuilds the checked-in build",
+        "from": "match active, pre-match copy damaged",
+        "action": "FINISH",
+        "after": "OK; the six Atlas rentals rebuilt from the checked-in build; saves keep the live party"
+      },
+      {
+        "case": "damaged_box",
+        "test": "Plaza match commands need the exhibition capability, a check-in, the court and a safe box",
+        "from": "lineups staged, box checksum damaged",
+        "action": "START",
+        "after": "3; the party and box are unchanged and checkout refuses until the box is safe"
+      },
+      {
+        "case": "full_storage",
+        "test": "Plaza match with full storage leaks no rental to the PC",
+        "from": "all 14 boxes full",
+        "action": "match, FINISH, match, ABORT, checkout",
+        "after": "boxes byte-identical; CopyMonToPC refuses during the match"
+      },
+      {
+        "case": "party_sizes",
+        "test": "Plaza match keeps every original party size through finish, abort and checkout",
+        "from": "1 to 6 originals",
+        "action": "match, FINISH, match, ABORT, checkout",
+        "after": "originals byte-identical"
+      },
+      {
+        "case": "inventory",
+        "test": "Plaza match puts back the bag, money and battle options",
+        "from": "bag, money and options changed during the match",
+        "action": "FINISH or ABORT",
+        "after": "all restored"
+      }
+    ],
+    "guest": {
+      "start": "Nova (preset 1) staged and checked in at (15, 16), in a run of its own",
+      "localSide": 1,
+      "steps": [
+        {
+          "case": "guest_lineup_atlas",
+          "seq": 1,
+          "command": "LINEUP",
+          "id": 32,
+          "len": 188,
+          "fields": {
+            "side": 0,
+            "ban": 4,
+            "picks": [
+              3,
+              0,
+              5
+            ],
+            "preset": 0,
+            "team": "preset with the empty name 0xFF + 9 zero bytes"
+          },
+          "inBattle": 0,
+          "status": 0,
+          "statusMeaning": "OK",
+          "replyLen": 8,
+          "reply": [
+            0,
+            1,
+            3,
+            0,
+            15,
+            4,
+            0,
+            0
+          ],
+          "file": "cmd_guest_lineup_atlas.bin",
+          "replyFile": "reply_guest_lineup_atlas.bin"
+        },
+        {
+          "case": "guest_lineup_nova",
+          "seq": 2,
+          "command": "LINEUP",
+          "id": 32,
+          "len": 188,
+          "fields": {
+            "side": 1,
+            "ban": 2,
+            "picks": [
+              1,
+              2,
+              5
+            ],
+            "preset": 1,
+            "team": "preset with the empty name 0xFF + 9 zero bytes"
+          },
+          "inBattle": 0,
+          "status": 0,
+          "statusMeaning": "OK",
+          "replyLen": 8,
+          "reply": [
+            1,
+            3,
+            7,
+            9,
+            5,
+            2,
+            0,
+            0
+          ],
+          "file": "cmd_guest_lineup_nova.bin",
+          "replyFile": "reply_guest_lineup_nova.bin"
+        },
+        {
+          "case": "guest_start_wrong_side",
+          "seq": 3,
+          "command": "START",
+          "id": 33,
+          "len": 8,
+          "fields": {
+            "matchId": 3,
+            "mode": 1,
+            "localSide": 0
+          },
+          "inBattle": 0,
+          "status": 5,
+          "statusMeaning": "stale build or match id, nothing changed",
+          "replyLen": 0,
+          "reply": [],
+          "file": "cmd_guest_start_wrong_side.bin",
+          "replyFile": "reply_guest_start_wrong_side.bin"
+        },
+        {
+          "case": "guest_start_duel",
+          "seq": 4,
+          "command": "START",
+          "id": 33,
+          "len": 8,
+          "fields": {
+            "matchId": 3,
+            "mode": 1,
+            "localSide": 1
+          },
+          "inBattle": 0,
+          "status": 0,
+          "statusMeaning": "OK",
+          "replyLen": 12,
+          "reply": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            3,
+            7,
+            3,
+            0,
+            0
+          ],
+          "file": "cmd_guest_start_duel.bin",
+          "replyFile": "reply_guest_start_duel.bin"
+        },
+        {
+          "case": "guest_finish_local_won",
+          "seq": 5,
+          "command": "FINISH",
+          "id": 34,
+          "len": 8,
+          "fields": {
+            "matchId": 3,
+            "outcome": 2
+          },
+          "inBattle": 0,
+          "status": 0,
+          "statusMeaning": "OK",
+          "replyLen": 8,
+          "reply": [
+            3,
+            0,
+            0,
+            0,
+            2,
+            6,
+            2,
+            0
+          ],
+          "file": "cmd_guest_finish_local_won.bin",
+          "replyFile": "reply_guest_finish_local_won.bin"
+        }
+      ],
+      "session": [
+        {
+          "case": "guest_staged",
+          "after": 2,
+          "plazaActive": 1,
+          "plazaDirty": 0,
+          "checkInCount": 2,
+          "partyCount": 6,
+          "inBattle": 0,
+          "staged": 1,
+          "exhibition": 1,
+          "mode": 0,
+          "localSide": 0,
+          "stagedMask": 3,
+          "matchId": 0,
+          "opponentCount": 0,
+          "file": "match_guest_staged.bin",
+          "seq": 2,
+          "x": 15,
+          "y": 16,
+          "afterStep": "guest_lineup_nova",
+          "party": [
+            {
+              "rental": 6,
+              "species": "SPECIES_DELPHOX",
+              "item": "ITEM_DELPHOXITE",
+              "level": 100
+            },
+            {
+              "rental": 7,
+              "species": "SPECIES_SAMUROTT_HISUI",
+              "item": "ITEM_FOCUS_SASH",
+              "level": 100
+            },
+            {
+              "rental": 9,
+              "species": "SPECIES_CLEFABLE",
+              "item": "ITEM_LEFTOVERS",
+              "level": 100
+            },
+            {
+              "rental": 10,
+              "species": "SPECIES_EXCADRILL",
+              "item": "ITEM_AIR_BALLOON",
+              "level": 100
+            },
+            {
+              "rental": 4,
+              "species": "SPECIES_AEGISLASH_SHIELD",
+              "item": "ITEM_WEAKNESS_POLICY",
+              "level": 100
+            },
+            {
+              "rental": 5,
+              "species": "SPECIES_ROTOM_HEAT",
+              "item": "ITEM_SITRUS_BERRY",
+              "level": 100
+            }
+          ],
+          "opponents": [],
+          "checkIn": [
+            {
+              "species": "SPECIES_ZIGZAGOON",
+              "level": 5
+            },
+            {
+              "species": "SPECIES_WURMPLE",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "case": "guest_start",
+          "after": 4,
+          "plazaActive": 1,
+          "plazaDirty": 0,
+          "checkInCount": 2,
+          "partyCount": 3,
+          "inBattle": 0,
+          "staged": 1,
+          "exhibition": 2,
+          "mode": 1,
+          "localSide": 1,
+          "stagedMask": 3,
+          "matchId": 3,
+          "opponentCount": 3,
+          "file": "match_guest_start.bin",
+          "seq": 2,
+          "x": 15,
+          "y": 16,
+          "afterStep": "guest_start_duel",
+          "party": [
+            {
+              "rental": 7,
+              "species": "SPECIES_SAMUROTT_HISUI",
+              "item": "ITEM_FOCUS_SASH",
+              "level": 100
+            },
+            {
+              "rental": 9,
+              "species": "SPECIES_CLEFABLE",
+              "item": "ITEM_LEFTOVERS",
+              "level": 100
+            },
+            {
+              "rental": 5,
+              "species": "SPECIES_ROTOM_HEAT",
+              "item": "ITEM_SITRUS_BERRY",
+              "level": 100
+            }
+          ],
+          "opponents": [
+            {
+              "rental": 3,
+              "species": "SPECIES_CORVIKNIGHT",
+              "item": "ITEM_LEFTOVERS",
+              "level": 100
+            },
+            {
+              "rental": 0,
+              "species": "SPECIES_LOPUNNY",
+              "item": "ITEM_LOPUNNITE",
+              "level": 100
+            },
+            {
+              "rental": 15,
+              "species": "SPECIES_GLIMMORA",
+              "item": "ITEM_FOCUS_SASH",
+              "level": 100
+            }
+          ],
+          "checkIn": [
+            {
+              "species": "SPECIES_ZIGZAGOON",
+              "level": 5
+            },
+            {
+              "species": "SPECIES_WURMPLE",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "case": "guest_finish",
+          "after": 5,
+          "plazaActive": 1,
+          "plazaDirty": 0,
+          "checkInCount": 2,
+          "partyCount": 6,
+          "inBattle": 0,
+          "staged": 1,
+          "exhibition": 0,
+          "mode": 0,
+          "localSide": 0,
+          "stagedMask": 0,
+          "matchId": 0,
+          "opponentCount": 0,
+          "file": "match_guest_finish.bin",
+          "seq": 2,
+          "x": 15,
+          "y": 16,
+          "afterStep": "guest_finish_local_won",
+          "party": [
+            {
+              "rental": 6,
+              "species": "SPECIES_DELPHOX",
+              "item": "ITEM_DELPHOXITE",
+              "level": 100
+            },
+            {
+              "rental": 7,
+              "species": "SPECIES_SAMUROTT_HISUI",
+              "item": "ITEM_FOCUS_SASH",
+              "level": 100
+            },
+            {
+              "rental": 9,
+              "species": "SPECIES_CLEFABLE",
+              "item": "ITEM_LEFTOVERS",
+              "level": 100
+            },
+            {
+              "rental": 10,
+              "species": "SPECIES_EXCADRILL",
+              "item": "ITEM_AIR_BALLOON",
+              "level": 100
+            },
+            {
+              "rental": 4,
+              "species": "SPECIES_AEGISLASH_SHIELD",
+              "item": "ITEM_WEAKNESS_POLICY",
+              "level": 100
+            },
+            {
+              "rental": 5,
+              "species": "SPECIES_ROTOM_HEAT",
+              "item": "ITEM_SITRUS_BERRY",
+              "level": 100
+            }
+          ],
+          "opponents": [],
+          "checkIn": [
+            {
+              "species": "SPECIES_ZIGZAGOON",
+              "level": 5
+            },
+            {
+              "species": "SPECIES_WURMPLE",
+              "level": 5
+            }
+          ]
+        }
+      ],
+      "note": "START leads are [local lead, other lead]; FINISH outcome stays absolute"
+    },
+    "note": "steps use seq 1..n after one reset; session seq is any stable even value"
+  },
+  "digests": {
+    "roster_preset_atlas.bin": {
+      "bytes": 180,
+      "sha256": "b3fed656c04f113ed692b3746338613977d9185f6e731fa54882e89fed5fb8ae",
+      "fnv1a": "0xea19b5c5"
+    },
+    "roster_same_rental_in_every_slot.bin": {
+      "bytes": 180,
+      "sha256": "4489edfffbc86e6be1e2e77563e451691cc5bb1f4f48d84f732f141cac72ad40",
+      "fnv1a": "0xb4c6cc27"
+    },
+    "roster_same_item_in_two_slots.bin": {
+      "bytes": 180,
+      "sha256": "c49d9086b2c4e618dd552fe4558fbee98996be949c95973e0af75b4d0fe05e9e",
+      "fnv1a": "0xc6d03202"
+    },
+    "roster_no_item.bin": {
+      "bytes": 180,
+      "sha256": "8c95c83eb3546a0d96f76d0d49c6210bd1403116d65d6919c2aa3ca571d6111b",
+      "fnv1a": "0x19a0d31a"
+    },
+    "roster_mega_stone_of_another_species.bin": {
+      "bytes": 180,
+      "sha256": "3940479b56593041af6b3dc208a3894fdea199369342322d7833ba1700849bd7",
+      "fnv1a": "0x44ed58c9"
+    },
+    "roster_z_crystal_on_nova_lead.bin": {
+      "bytes": 180,
+      "sha256": "6953a67f533f64303892511a9a9edff2b0fc13bf2b36b6e6fe2a8cb40f6494b2",
+      "fnv1a": "0xbdce3c92"
+    },
+    "roster_first_ability.bin": {
+      "bytes": 180,
+      "sha256": "bad30901d88548d8a3041616869c5f6e35646ec3c1bbffcd5ceb05d0afa83ee5",
+      "fnv1a": "0x13db23f7"
+    },
+    "roster_ev_total_at_limit.bin": {
+      "bytes": 180,
+      "sha256": "89903f09a54aedda924329c5db63c9ea04dc064062c835fd5ceef464b71c85ee",
+      "fnv1a": "0xcdb3995b"
+    },
+    "roster_iv_zero.bin": {
+      "bytes": 180,
+      "sha256": "d0f55cd9c64f104a9f3dbc56fad02af6354c18d937d704aa519a25542dd59e4e",
+      "fnv1a": "0x342abfca"
+    },
+    "roster_last_nature.bin": {
+      "bytes": 180,
+      "sha256": "bb599d7a8572ffb033af192233f3c29585cf156387ebdfe73c8cc28633b5e1b4",
+      "fnv1a": "0x86e0958e"
+    },
+    "roster_level_up_move.bin": {
+      "bytes": 180,
+      "sha256": "63f223fbf219d0bbde71fab29d6c1a68c0e456eaa47c183e9cab3ddcd3decff1",
+      "fnv1a": "0x67a2c145"
+    },
+    "roster_duplicate_moves.bin": {
+      "bytes": 180,
+      "sha256": "8c7740e8e94fabc2e51b69075ea212e88f2ed8400fcafde075bb7df50291fa91",
+      "fnv1a": "0xb978abd9"
+    },
+    "roster_empty_move.bin": {
+      "bytes": 180,
+      "sha256": "1303b30de7f1e2dca25206cdbe1f2ea40d788986f03f1c634e11761fdaad1dbc",
+      "fnv1a": "0x97714c6d"
+    },
+    "roster_unlearnable_move.bin": {
+      "bytes": 180,
+      "sha256": "e056044e463066fb323c3f0ea72356b9aaf63aee6232660c2a2b4066f38debe8",
+      "fnv1a": "0x0700511a"
+    },
+    "roster_move_out_of_range.bin": {
+      "bytes": 180,
+      "sha256": "75411e83bba40f405eaf1ba7722da409398ebf0e6b3f78eb0d5cbce097c564a6",
+      "fnv1a": "0x49319328"
+    },
+    "roster_moves_of_another_rental.bin": {
+      "bytes": 180,
+      "sha256": "8413f7c9f2ca22adfd3e0a6d6ef69a6671e16f9f72d1c3d2e46cc73eb5730cba",
+      "fnv1a": "0xee667d0b"
+    },
+    "roster_unknown_rental.bin": {
+      "bytes": 180,
+      "sha256": "44a35b418d78fcbc6e967389c61d839737e4f01ee9deb51d1adbadf85bf1b710",
+      "fnv1a": "0x06914e16"
+    },
+    "roster_unsupported_ability.bin": {
+      "bytes": 180,
+      "sha256": "9e83fc8665556da8884bdbcaf5fac302ea4de760728b695d80a6136a2e1eedb2",
+      "fnv1a": "0xb4351c58"
+    },
+    "roster_ability_slot_out_of_range.bin": {
+      "bytes": 180,
+      "sha256": "59994d539b5851d501f38b91c6b151bcbabd7cb00e7b9ce937e14400c264e6d5",
+      "fnv1a": "0x231226f0"
+    },
+    "roster_unsold_item.bin": {
+      "bytes": 180,
+      "sha256": "1136febe728628a865dc8c7a5affccde4c03df0abae7b936e7f71cd1f26fe4d9",
+      "fnv1a": "0x1afc2f96"
+    },
+    "roster_key_item.bin": {
+      "bytes": 180,
+      "sha256": "f87f204f514451b26e4eafbfc568d61c8f4b6cdabfcb837c1c2bf8ad9e8bc4f3",
+      "fnv1a": "0x6c38e9ab"
+    },
+    "roster_e_reader_berry.bin": {
+      "bytes": 180,
+      "sha256": "0f0c3f040726dbd427be83f12d09ec2748f98cf5130cb204925c27ba4e6e3db2",
+      "fnv1a": "0x7031d19d"
+    },
+    "roster_item_out_of_range.bin": {
+      "bytes": 180,
+      "sha256": "664fe94cc563d2cde2e2342b3fc4d8437c6989a72b32dd6a0d09fbd9f3a7143d",
+      "fnv1a": "0xc458b6d9"
+    },
+    "roster_ev_over_stat_limit.bin": {
+      "bytes": 180,
+      "sha256": "2feef9c2cd7046f2400201c555853a5c9cc41843f77aae183e606fb9bf5f1849",
+      "fnv1a": "0xeed26518"
+    },
+    "roster_ev_over_total.bin": {
+      "bytes": 180,
+      "sha256": "53f9b3d68f81936068410f360e936bb8160f583b86c9479db99cb4d9d2a7588c",
+      "fnv1a": "0xe5644c29"
+    },
+    "roster_iv_over_limit.bin": {
+      "bytes": 180,
+      "sha256": "660ad6fcc6884d883a51369e9f92b0ed0b7c3c4177a23e384f1489e500b0cabe",
+      "fnv1a": "0xb3361778"
+    },
+    "roster_nature_out_of_range.bin": {
+      "bytes": 180,
+      "sha256": "5c4acabba99313845020950a6f4714e5e3a1c0e855a07a139bb1d54ddb5baa94",
+      "fnv1a": "0xb137b2b1"
+    },
+    "roster_reserved_set.bin": {
+      "bytes": 180,
+      "sha256": "25d5eacce48c68a9a11b18ba563434a414700b5f90c69176e41a55b3920f92a6",
+      "fnv1a": "0x615d492e"
+    },
+    "roster_rental_padding_set.bin": {
+      "bytes": 180,
+      "sha256": "486838b0ecdf2772114d570dd4fcf050c505fa4d7712348e16dec36df3829a0f",
+      "fnv1a": "0x1b36f132"
+    },
+    "roster_team_padding_set.bin": {
+      "bytes": 180,
+      "sha256": "a36833adce6f8eac2807ea775df552af23ed4764ae70e2a1c082457390e64f19",
+      "fnv1a": "0xc4173b5c"
+    },
+    "roster_unterminated_name.bin": {
+      "bytes": 180,
+      "sha256": "922b2751298addb918575dcbbdfb5bc2a2fe99bea0d304da8865b818ff8f8879",
+      "fnv1a": "0x89c3abe1"
+    },
+    "team_custom.bin": {
+      "bytes": 180,
+      "sha256": "01169e26f479fd2094068e4bfa485c7d787c8dfcb0e635f7bb631bf069b9fb27",
+      "fnv1a": "0xa517eaaf"
+    },
+    "plaza_save_edited.bin": {
+      "bytes": 1264,
+      "sha256": "a2002fe9c03b27cd2bc127018e5f086215aa0be1ed935805b36d75663e5951b5",
+      "fnv1a": "0xd77066a8"
+    },
+    "session_lobby_ready.bin": {
+      "bytes": 128,
+      "sha256": "7a0b9fcecbe82e09662f2a1cce3f6f57ee35c6fce19cbc8cef547325d6b08d3d",
+      "fnv1a": "0x74312500"
+    },
+    "session_start.bin": {
+      "bytes": 128,
+      "sha256": "f54538be016083c9ca89bf173a1436590a5204f9ebc7e555864d3fc3eb4c1361",
+      "fnv1a": "0x0838c224"
+    },
+    "session_battle.bin": {
+      "bytes": 128,
+      "sha256": "1faa74c78d6910f6975d1353745be3050ebbf940a2a099236b44b45f01319678",
+      "fnv1a": "0x2ef77ba1"
+    },
+    "session_finish.bin": {
+      "bytes": 128,
+      "sha256": "7a0b9fcecbe82e09662f2a1cce3f6f57ee35c6fce19cbc8cef547325d6b08d3d",
+      "fnv1a": "0x74312500"
+    },
+    "session_abort_resume.bin": {
+      "bytes": 128,
+      "sha256": "d769517f08a01aa1fa870437bc063ac5a9cb22e02aac77b302f2793edf85b228",
+      "fnv1a": "0x7efafef7"
+    },
+    "session_abort_return.bin": {
+      "bytes": 128,
+      "sha256": "b744151a9bb813171b8f9dfac08f7fac2518ac5017a68d6ef3f87fd7e8120c10",
+      "fnv1a": "0xeaf361d3"
+    },
+    "appearance_original_male.bin": {
+      "bytes": 64,
+      "sha256": "1d8a7c998062f9a00955785aca81a5726e6a76945b9f369492d89ab33f4d3105",
+      "fnv1a": "0xb45f440e"
+    },
+    "appearance_original_alternate.bin": {
+      "bytes": 64,
+      "sha256": "fd273ecfdd63a869144661cff1a6d0aef93262bba0934eb9e697165fdbe876c9",
+      "fnv1a": "0x57a1f8a4"
+    },
+    "appearance_stylist_steven.bin": {
+      "bytes": 64,
+      "sha256": "e95367a7eeced1d361b56ec4f2c83a3c3027a6874d5bb639834fe96e58815504",
+      "fnv1a": "0x8ad205b9"
+    },
+    "cmd_start_unstaged.bin": {
+      "bytes": 256,
+      "sha256": "9b8152a133f2fa10f0d4196fd73fafcbcad704544e13afd045a554477b266716",
+      "fnv1a": "0xfc7b4d1f"
+    },
+    "reply_start_unstaged.bin": {
+      "bytes": 160,
+      "sha256": "e191fb31c66c6edcff2bd7dbc62266509b1f428863378eb6331e2644cf99dbad",
+      "fnv1a": "0x54e78b1e"
+    },
+    "cmd_lineup_repeated_pick.bin": {
+      "bytes": 256,
+      "sha256": "614a77b2e4b4b2af7c6eb283b658540e20bf498ac8726c295b6005945c888ab2",
+      "fnv1a": "0x1efd044d"
+    },
+    "reply_lineup_repeated_pick.bin": {
+      "bytes": 160,
+      "sha256": "3baed28e213b5d39a6468dde50e806f34dc6395170bf08c26424bae25771fa79",
+      "fnv1a": "0xd4ecea03"
+    },
+    "cmd_lineup_pick_range.bin": {
+      "bytes": 256,
+      "sha256": "07df7c8f2f483086c5e55eb70ef408f6855b81400a98c5ac9ce3149e8b6dd2e9",
+      "fnv1a": "0x58c098ce"
+    },
+    "reply_lineup_pick_range.bin": {
+      "bytes": 160,
+      "sha256": "d53f231f2cb452aa4eb02ab4f5091322638ab13a61467b635b0fc85e25c9f62b",
+      "fnv1a": "0xfed60382"
+    },
+    "cmd_lineup_ban_range.bin": {
+      "bytes": 256,
+      "sha256": "f664ff65086cf7a9c2919053d714c0c106b994c5146ca85f3bcabbac037a538a",
+      "fnv1a": "0xe2f693c5"
+    },
+    "reply_lineup_ban_range.bin": {
+      "bytes": 160,
+      "sha256": "136db71aa8bc5ec81c2620ec5462f4a70b8edfaedd421bb6fcdd5f39ebbe3abe",
+      "fnv1a": "0x83164585"
+    },
+    "cmd_lineup_side_range.bin": {
+      "bytes": 256,
+      "sha256": "16c08522037136cb7230d6400ff958b715aae585d50041c099a47e5ada5d011b",
+      "fnv1a": "0xce3ccb51"
+    },
+    "reply_lineup_side_range.bin": {
+      "bytes": 160,
+      "sha256": "de932eceecb96a942f1fceaf8e16a1edaa765d7fac494ebf96e1457f1791037e",
+      "fnv1a": "0xacff5f04"
+    },
+    "cmd_lineup_atlas.bin": {
+      "bytes": 256,
+      "sha256": "d7de9a99d5f64b6f911ac3f73dabc7000766133b275e6a7bdd0552eb4e902f00",
+      "fnv1a": "0xa4c2f98c"
+    },
+    "reply_lineup_atlas.bin": {
+      "bytes": 160,
+      "sha256": "6f001a6b03ec5f6f7f5c64d4ba1d0fecc41da3f617e2e11193ffe2f0c17bf71b",
+      "fnv1a": "0x3c530ae8"
+    },
+    "cmd_lineup_nova_bans_pick.bin": {
+      "bytes": 256,
+      "sha256": "7f04f8bc00be0b690476351c1b5149429470ac5e4f30d32926dc13c749dba7a0",
+      "fnv1a": "0x35685501"
+    },
+    "reply_lineup_nova_bans_pick.bin": {
+      "bytes": 160,
+      "sha256": "84d414a060d649e0e8651249693a0c79a8f2c44251da9a859b6d3aa4cb4a6e1c",
+      "fnv1a": "0x085b6096"
+    },
+    "cmd_start_banned_pick.bin": {
+      "bytes": 256,
+      "sha256": "b960588c7224a0e5483205f0a3ca458ae289dd89e360a98015337ef6cfd91a4b",
+      "fnv1a": "0x1ae49d66"
+    },
+    "reply_start_banned_pick.bin": {
+      "bytes": 160,
+      "sha256": "5145e7ea7f854c71db665e6d0b02d7b2097f3b2d7ae8bdc15554701eee28c18c",
+      "fnv1a": "0x283c5cd8"
+    },
+    "cmd_lineup_nova.bin": {
+      "bytes": 256,
+      "sha256": "65088615ac37e2bfa082f0f3157d0af9b664782436c56748b899e668f8ea79da",
+      "fnv1a": "0x6d829a78"
+    },
+    "reply_lineup_nova.bin": {
+      "bytes": 160,
+      "sha256": "e9d24e6c1af4496428177ba0915898526ff9e77eb26514ed0a88cf4289506a42",
+      "fnv1a": "0xf324890f"
+    },
+    "cmd_lineup_orion_local.bin": {
+      "bytes": 256,
+      "sha256": "9c0becf04e711ef712c47a523716f8f4194f938a24a6fad1a22ffa67cfc05472",
+      "fnv1a": "0x7a4778de"
+    },
+    "reply_lineup_orion_local.bin": {
+      "bytes": 160,
+      "sha256": "ea6505abc55f57f3e94f03c37067e111473181db5282e8ebbcf64a98a57ecf6d",
+      "fnv1a": "0x87a6bdb0"
+    },
+    "cmd_start_stale_build.bin": {
+      "bytes": 256,
+      "sha256": "2aef162b0c5e84f1816f7de10582929492d73afa349227c05ca080e88a0b40a3",
+      "fnv1a": "0x10b0ea35"
+    },
+    "reply_start_stale_build.bin": {
+      "bytes": 160,
+      "sha256": "1d9e77822ee9a2299ddfbcca6e7cd8e693e82b1266b4291fad333d542fa8f9b2",
+      "fnv1a": "0x5fe57332"
+    },
+    "cmd_lineup_atlas_again.bin": {
+      "bytes": 256,
+      "sha256": "af3df04a131d1337e2093642bb825d8618c7b9b29f0ec82440b193c1e6b64f5b",
+      "fnv1a": "0xcd924b92"
+    },
+    "reply_lineup_atlas_again.bin": {
+      "bytes": 160,
+      "sha256": "15b99c58651075a5075357efab90864dacb30c685ad8579bf6982293101d3719",
+      "fnv1a": "0xb5af9408"
+    },
+    "cmd_start_mode_range.bin": {
+      "bytes": 256,
+      "sha256": "64d2e8ad99ea3269365ae0017a87d975ca2f04466c8cb9db8db19b6eadb09b11",
+      "fnv1a": "0x8ea18e84"
+    },
+    "reply_start_mode_range.bin": {
+      "bytes": 160,
+      "sha256": "fcc61c721e124347ad4639b79666d207a5d5a8c0262378ec009671b4841a6922",
+      "fnv1a": "0x3e74a37d"
+    },
+    "cmd_start_zero_id.bin": {
+      "bytes": 256,
+      "sha256": "098301c949509b17bc46a7cf9a738389e7f943164ea23c77eb21f536130d4151",
+      "fnv1a": "0x017a36a1"
+    },
+    "reply_start_zero_id.bin": {
+      "bytes": 160,
+      "sha256": "db43bae7a4f7ae19c98a1f9d3d69e6c3b69c5f3b44158411a99db83c4a5d4222",
+      "fnv1a": "0xcfb919de"
+    },
+    "cmd_start_plaza.bin": {
+      "bytes": 256,
+      "sha256": "4c3525212ac7dd8f8b9beecbb8a7bc9b25203479d5a5b992b0d52597544d63d6",
+      "fnv1a": "0xcd525a31"
+    },
+    "reply_start_plaza.bin": {
+      "bytes": 160,
+      "sha256": "c1e5cb74fbc0140129e592aefc26217aad5a04bca3613d7d9f55ed79ab2f4dbd",
+      "fnv1a": "0x04555415"
+    },
+    "cmd_lineup_during_match.bin": {
+      "bytes": 256,
+      "sha256": "79e83d2bb380b9c35a1d12deb9090000576a2e9ee277f75d20af68a745e59d83",
+      "fnv1a": "0x4222a3a6"
+    },
+    "reply_lineup_during_match.bin": {
+      "bytes": 160,
+      "sha256": "c22d88a8e4b0a8fc8dd07292c78b85a41eb0e0c6afca23c0966d82092f506804",
+      "fnv1a": "0x7c2aacfe"
+    },
+    "cmd_start_during_match.bin": {
+      "bytes": 256,
+      "sha256": "0013a3c0dcd3c085f11d7fcf043bf91c4c15c156435359b50296dfe6c41e2fa5",
+      "fnv1a": "0x2f78daec"
+    },
+    "reply_start_during_match.bin": {
+      "bytes": 160,
+      "sha256": "b1d600b11cf71d44aca294182a51c16e1dd4448d34d7a08394ae1abf888784ed",
+      "fnv1a": "0xb655f32e"
+    },
+    "cmd_finish_in_battle.bin": {
+      "bytes": 256,
+      "sha256": "79d07801fd0ab61dde5c4ce3c6186f598a507db96046c461517cea95f5267a4d",
+      "fnv1a": "0x3fb6fdbd"
+    },
+    "reply_finish_in_battle.bin": {
+      "bytes": 160,
+      "sha256": "7155879221e9881d854a4f7ffd9745269414c8bc1da1f9dd53c588a4835f40d1",
+      "fnv1a": "0x9660755e"
+    },
+    "cmd_abort_in_battle.bin": {
+      "bytes": 256,
+      "sha256": "70b42bb872ecb1c4cd7a2304b7ebcb44a5495d15bc0c69b2f6730998b575bc6f",
+      "fnv1a": "0x18e7d36d"
+    },
+    "reply_abort_in_battle.bin": {
+      "bytes": 160,
+      "sha256": "153aa711de1269428a4b2f097c6083317505792c7d985977a73c7e894266d669",
+      "fnv1a": "0x7183830e"
+    },
+    "cmd_finish_stale_id.bin": {
+      "bytes": 256,
+      "sha256": "59cf7464063b1977c8885f3161ba1b5ef6506018744b3ec31f8db6046b878046",
+      "fnv1a": "0x1105deb8"
+    },
+    "reply_finish_stale_id.bin": {
+      "bytes": 160,
+      "sha256": "336571c586d1640cf152d69b92b131191cb172fda6e402e1d0ec3f9480fd5548",
+      "fnv1a": "0x4616dd6e"
+    },
+    "cmd_finish_match.bin": {
+      "bytes": 256,
+      "sha256": "f64b4b1ab2c2d890fc6dddfdb4d9c981243d817b68aab4d1cb1c8edc6c7ae9e9",
+      "fnv1a": "0x9777b62a"
+    },
+    "reply_finish_match.bin": {
+      "bytes": 160,
+      "sha256": "55454e879a71c69e213fd4ed78a868731b0eb6e2358e47367a927ede99f96731",
+      "fnv1a": "0xbb80c6fa"
+    },
+    "cmd_finish_repeated.bin": {
+      "bytes": 256,
+      "sha256": "5ee4b88e50c9cb8cdb9b09d83e63d356921256b9aaa705cd4f37cd53b6495067",
+      "fnv1a": "0xfc586db9"
+    },
+    "reply_finish_repeated.bin": {
+      "bytes": 160,
+      "sha256": "357300d2ebb5b24b17c7265aca3067628275d8ebaf69e381f1d8b99141fa271a",
+      "fnv1a": "0x3e04db5a"
+    },
+    "cmd_abort_idle.bin": {
+      "bytes": 256,
+      "sha256": "864816acd48a368024facbbb5ec305d76c1d0a4b741b407c72a054513ee07232",
+      "fnv1a": "0xd5894369"
+    },
+    "reply_abort_idle.bin": {
+      "bytes": 160,
+      "sha256": "d502f83cceca169c70b6b28b423e71becf6827245d35c8a042bdfec332657677",
+      "fnv1a": "0x2d076aaa"
+    },
+    "cmd_lineup_atlas_rematch.bin": {
+      "bytes": 256,
+      "sha256": "278de45be0379efb3253a96918a1676d526cb90513570d44f6ee4f23e2380b41",
+      "fnv1a": "0x454583be"
+    },
+    "reply_lineup_atlas_rematch.bin": {
+      "bytes": 160,
+      "sha256": "86950e91f8663cb808cee07c4354603b9c98bf05d503d90f093aef24efb67ed9",
+      "fnv1a": "0x54f56b3a"
+    },
+    "cmd_lineup_nova_rematch.bin": {
+      "bytes": 256,
+      "sha256": "d7b47257d764b98347e00e1fc88e989d314860016c8e4fbb8ae8dff7e4b11531",
+      "fnv1a": "0xf5e83128"
+    },
+    "reply_lineup_nova_rematch.bin": {
+      "bytes": 160,
+      "sha256": "3af47710caed431d5d99cbf3ac74fdc9c6954ba32a47c1c86b9ed6a8acf61e4d",
+      "fnv1a": "0x5492f11f"
+    },
+    "cmd_start_duel.bin": {
+      "bytes": 256,
+      "sha256": "4a9f8844e08c3e41692cd7a63960993200c8c3f9985668f8053b34f5852ae498",
+      "fnv1a": "0xd5f00ad5"
+    },
+    "reply_start_duel.bin": {
+      "bytes": 160,
+      "sha256": "6029047ade2b3cf93e4bb5c5e8ce20b4a613f6c9d29e41ec13f40d0b795cd010",
+      "fnv1a": "0xa13930d9"
+    },
+    "cmd_abort_stale_id.bin": {
+      "bytes": 256,
+      "sha256": "7eae074b6a2f34205c0c2c046b983152c5eafe058ee59062adad900603064492",
+      "fnv1a": "0xb2198354"
+    },
+    "reply_abort_stale_id.bin": {
+      "bytes": 160,
+      "sha256": "3c000fa8dd0802310fb7d782d956ab4d039e495dae2002f1a7b51c7ce64be6a5",
+      "fnv1a": "0xffd7ba60"
+    },
+    "cmd_abort_match.bin": {
+      "bytes": 256,
+      "sha256": "052d246d9f6f2cf8a2e6e035d8417aee950728823c1fb1e88bc7984a87ab3442",
+      "fnv1a": "0x738a6f42"
+    },
+    "reply_abort_match.bin": {
+      "bytes": 160,
+      "sha256": "61e6420bbbb2c53602bd2558f9f7b05570059148419bbe3a7717144cec65d728",
+      "fnv1a": "0xa60d757f"
+    },
+    "cmd_abort_repeated.bin": {
+      "bytes": 256,
+      "sha256": "e2ceb24e373b50d4e94d048847bc8ddbe599e11628f73c1837dd87356de09681",
+      "fnv1a": "0x1cea17f3"
+    },
+    "reply_abort_repeated.bin": {
+      "bytes": 160,
+      "sha256": "1eb5d0a77ca47498a98387bb29d4170720ec8d54a395f150fe0b071fb7534640",
+      "fnv1a": "0x91df10dd"
+    },
+    "match_ready.bin": {
+      "bytes": 128,
+      "sha256": "f54538be016083c9ca89bf173a1436590a5204f9ebc7e555864d3fc3eb4c1361",
+      "fnv1a": "0x0838c224"
+    },
+    "match_staged.bin": {
+      "bytes": 128,
+      "sha256": "c0e5bddb8e1e520e881022ce6967a399c34e2926ceee5011f61db59d7024aa71",
+      "fnv1a": "0xdc0350fc"
+    },
+    "match_start.bin": {
+      "bytes": 128,
+      "sha256": "9e0b6ee923e7174be89003118f4525c416bcd80e0a29f35b0d4fa6018ee36b89",
+      "fnv1a": "0xedc2c11b"
+    },
+    "match_battle.bin": {
+      "bytes": 128,
+      "sha256": "bcff5d81e2f073aebce34b141457bb8e7f93536f6e25c78d5cee9fb061e3f723",
+      "fnv1a": "0x3ce8ab0e"
+    },
+    "match_finish.bin": {
+      "bytes": 128,
+      "sha256": "f54538be016083c9ca89bf173a1436590a5204f9ebc7e555864d3fc3eb4c1361",
+      "fnv1a": "0x0838c224"
+    },
+    "match_duel.bin": {
+      "bytes": 128,
+      "sha256": "a64f9ccb020968bd4007684e1f7b9a4bbb13ed5d6737aff6581cb368c068a9c0",
+      "fnv1a": "0x79031752"
+    },
+    "match_abort.bin": {
+      "bytes": 128,
+      "sha256": "f54538be016083c9ca89bf173a1436590a5204f9ebc7e555864d3fc3eb4c1361",
+      "fnv1a": "0x0838c224"
+    },
+    "cmd_guest_lineup_atlas.bin": {
+      "bytes": 256,
+      "sha256": "2ecbdb401c57f104f39f29b970d795d4f6fe76213f151b0d4561a89eb85af592",
+      "fnv1a": "0x5e104ba3"
+    },
+    "reply_guest_lineup_atlas.bin": {
+      "bytes": 160,
+      "sha256": "010f4e61fdbc81784d72c3a7ba5da701afa7a33c840e2e7597f9901c2051104a",
+      "fnv1a": "0x7793b01f"
+    },
+    "cmd_guest_lineup_nova.bin": {
+      "bytes": 256,
+      "sha256": "09b89b93dfa3e1c6b7a45d84250ceeed61fd7fe992fbef61b5e8ab9f56875a00",
+      "fnv1a": "0xb644efab"
+    },
+    "reply_guest_lineup_nova.bin": {
+      "bytes": 160,
+      "sha256": "bc95146d5003c55f7f145bfc67f4b8ba37d9f5a24b0dfb76cc3147593f63d9f5",
+      "fnv1a": "0x8274e86c"
+    },
+    "cmd_guest_start_wrong_side.bin": {
+      "bytes": 256,
+      "sha256": "5a9862183d491570a62a2b39907d9ba6caf57f1208041e76b1fc28e8e74cee5c",
+      "fnv1a": "0x2a656d7d"
+    },
+    "reply_guest_start_wrong_side.bin": {
+      "bytes": 160,
+      "sha256": "b3f944a8236cf36050956d43f8b101b2322d3d705f38c722ed0c3fab3480dd0c",
+      "fnv1a": "0xaf2e3f2a"
+    },
+    "cmd_guest_start_duel.bin": {
+      "bytes": 256,
+      "sha256": "9f22613bda0fd78b78528fd33b03c32e62719831a451fa6bdeb3546274a79d2a",
+      "fnv1a": "0x4db9d095"
+    },
+    "reply_guest_start_duel.bin": {
+      "bytes": 160,
+      "sha256": "5746cc3e8e64540b279b2dc40c2b145295a56aedb8a44bd6856fbd907a9eb2f6",
+      "fnv1a": "0x3760a829"
+    },
+    "cmd_guest_finish_local_won.bin": {
+      "bytes": 256,
+      "sha256": "c70b81a59f034969276931eabfeba387fc55024a4f1bced0963c5fffbe678c2c",
+      "fnv1a": "0x7936cacb"
+    },
+    "reply_guest_finish_local_won.bin": {
+      "bytes": 160,
+      "sha256": "21cbacf000b3eaccf546a15a9e39b4b59e49fafd211924485516bcdfe363c0cb",
+      "fnv1a": "0x2a5f054f"
+    },
+    "match_guest_staged.bin": {
+      "bytes": 128,
+      "sha256": "c0e5bddb8e1e520e881022ce6967a399c34e2926ceee5011f61db59d7024aa71",
+      "fnv1a": "0xdc0350fc"
+    },
+    "match_guest_start.bin": {
+      "bytes": 128,
+      "sha256": "79a737fbbe1227e34fb9ed8b7cfe4fa6a5e01d1260a5272733e2a62478941077",
+      "fnv1a": "0xcd26b7e2"
+    },
+    "match_guest_finish.bin": {
+      "bytes": 128,
+      "sha256": "f54538be016083c9ca89bf173a1436590a5204f9ebc7e555864d3fc3eb4c1361",
+      "fnv1a": "0x0838c224"
+    },
+    "header.bin": {
+      "bytes": 24,
+      "sha256": "439e120b2049e56c8251ed660de9a30de792b452e899259f557ee7beb0d33a0a",
+      "fnv1a": "0xc895defd"
+    }
+  }
+}
