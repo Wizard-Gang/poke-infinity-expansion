@@ -1,0 +1,31 @@
+name: Game checks
+on:
+  # Not on `edited`: a new description does not change the games.
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: games-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  games:
+    name: games
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check contracts, disposable saves and game test runners
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/game-contracts.tap"
+          node --test --test-reporter=tap tests/games.test.mjs tests/contracts.test.mjs tests/services.test.mjs | tee "$report"
+          grep -Eq '^# tests [1-9][0-9]*$' "$report"
+          grep -qx '# skipped 0' "$report"
+          grep -qx '# todo 0' "$report"

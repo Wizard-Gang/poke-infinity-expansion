@@ -1,0 +1,28 @@
+{
+  "name": "AgentC",
+  "runs": "world",
+  "purpose": "Battle Plaza regular with a random rental team. Lingers in the east. Accepts singles challenges.",
+  "arena": true,
+  "ai": {
+    "invites": "accept",
+    "roam": {
+      "route": [
+        [27, 7],
+        [27, 9],
+        [21, 9],
+        [21, 7]
+      ],
+      "pause": [4, 12]
+    },
+    "think_ms": 900
+  },
+  "spot": {
+    "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+    "x": 27,
+    "y": 7,
+    "gender": 1,
+    "graphicsId": 231,
+    "facing": 1,
+    "place": "Battle Plaza"
+  }
+}

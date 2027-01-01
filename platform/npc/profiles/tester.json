@@ -1,0 +1,7 @@
+{
+  "name": "AgentA",
+  "runs": "mcp",
+  "slot": "agent-a",
+  "purpose": "LLM tester: play as a new player would, try shared battles against the NPCs, and log each bug to .agents/findings.md (date, origin, steps, expected and actual).",
+  "speed": 4
+}

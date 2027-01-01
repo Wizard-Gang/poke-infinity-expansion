@@ -1,0 +1,48 @@
+# E07 native protocol examples, from 'make check TESTS="Host platform"' on 05251ab2c9 plus uncommitted tests (test/host_platform.c). Early export: not the final stage.
+# Engine replies. session68 = session bytes 68-79 after the command. State columns: MESSAGE CONFIRM INPUT WAIT DONE-ok DONE-canceled DONE-failed; S opens a screen (step+1), R refreshes, D closes (step+1), 3/5 the status. Rows 0-7: HOST_TURN, MESSAGE, CONFIRM, INPUT, WAIT, WAIT after B, CLOSED, CLOSING.
+e07 X1 status=0 payload=030000000100000000050000ff
+e07 X1 reply=030000000100000001040000
+e07 X1 session68=030000000100000001010400
+e07 X2 status=0 payload=030000000200000000040000d1d5dde8dde2db00dae3e600ede3e9e600e4d5e7e7dfd9edadadadff
+e07 X2 reply=030000000200000001030000
+e07 X2 session68=030000000200000002010300
+e07 X3 status=0 payload=030000000200000001040000d1d5dde8dde2db00dae3e600ede3e9e600e4d5e7e7dfd9edadadadff
+e07 X3 reply=030000000200000001030000
+e07 X3 session68=030000000200000002010300
+e07 X4 status=0 payload=030000000200000001020001cedcdde700e8e6d5dde2d9e600dcd5e700e2e300dfd9ed00d5e2d800ebdde0e0fbd6d900e0e3e7e8ad00cdebdde8d7dc00d5e2edebd5edacff
+e07 X4 reply=030000000200000002020000
+e07 X4 session68=030000000200000002020200
+e07 X5 status=0 payload=030000000200000003050002ff
+e07 X5 reply=030000000200000004050000
+e07 X5 session68=030000000200000002040501
+e07 X2 again status=0 payload=030000000200000000040000d1d5dde8dde2db00dae3e600ede3e9e600e4d5e7e7dfd9edadadadff
+e07 X2 again reply=030000000200000001030000
+e07 X2 again session68=030000000200000002010300
+e07 WAIT+B late ok status=3 payload=030000000200000002050002ff
+e07 WAIT+B late ok reply=
+e07 WAIT+B late ok session68=030000000200000002020302
+e07 WAIT+B canceled status=0 payload=030000000200000002050100ff
+e07 WAIT+B canceled reply=030000000200000003040000
+e07 WAIT+B canceled session68=030000000200000002030402
+e07 X6 status=0 payload=030000000300000000030000ceede4d900e8dcd900d7e3d8d900dae6e3e100ede3e9e600e3e8dcd9e6fed8d9eaddd7d9f000afafafafaeafafafafff
+e07 X6 reply=030000000300000001020000
+e07 X6 session68=030000000300000003010200
+e07 X7 status=0 payload=030000000300000001030000ceede4d900e8dcd900d7e3d8d900dae6e3e100ede3e9e600e3e8dcd9e6fed8d9eaddd7d9f000afafafafaeafff
+e07 X7 reply=030000000300000001020000
+e07 X7 session68=030000000300000003010200
+e07 X8 status=0 payload=030000000400000001010000d3e3e9e600d7e3d8d9f000a5c0a8c5aeaaa3cbd2fec3e800ebe3e6dfe700dae3e600a600e1dde2e9e8d9e7adff
+e07 X8 reply=030000000400000002020000
+e07 X8 session68=030000000400000003020200
+e07 X9 status=0 payload=030000000500000000050004ff
+e07 X9 reply=030000000500000001040000
+e07 X9 session68=030000000500000004010400
+e07 IDENTITY empty reply=00000000ffffffffffffffff00000000
+e07 IDENTITY saved reply=78563412bbdbd9e2e8bbffff01010100
+e07 state row 0: SSSSDDD
+e07 state row 1: 33333DD
+e07 state row 2: 33333DD
+e07 state row 3: 33R33DD
+e07 state row 4: SSSRDDD
+e07 state row 5: 333R3DD
+e07 state row 6: 5555555
+e07 state row 7: 3333333

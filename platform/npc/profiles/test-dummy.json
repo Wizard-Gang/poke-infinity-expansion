@@ -1,0 +1,16 @@
+{
+  "name": "AgentD",
+  "runs": "world",
+  "enabled": false,
+  "local": true,
+  "purpose": "Local test fixture: walks two tiles in Littleroot, always picks the first move, and challenges any ready trainer every 15 s. Never spawns on wizardgang.ai.",
+  "ai": {
+    "battle": "first",
+    "invites": "accept",
+    "challenge": { "mode": "duel", "every_s": 15, "targets": "all" },
+    "patrol": [[19, 18], [20, 18]],
+    "think_ms": 1000
+  },
+  "team": [{ "species": "WURMPLE", "level": 3, "moves": ["TACKLE", "STRING_SHOT"] }],
+  "spot": { "map": 9, "x": 19, "y": 18, "gender": 0, "facing": 1, "place": "LITTLEROOT TOWN" }
+}

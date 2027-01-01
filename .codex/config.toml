@@ -1,0 +1,4 @@
+# Codex reads this folder only after the project is trusted. Approve the hook once with /hooks.
+[mcp_servers.pokeinfinity]
+command = "sh"
+args = ["-c", "exec node \"$(git rev-parse --show-toplevel)/platform/scripts/mcp.js\""]
