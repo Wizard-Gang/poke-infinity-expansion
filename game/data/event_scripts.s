@@ -1149,6 +1149,22 @@ gStdScripts_End::
 	.include "data/maps/CherrygroveCity_House1/scripts.inc"
 	.include "data/maps/CherrygroveCity_House2/scripts.inc"
 	.include "data/maps/CherrygroveCity_House3/scripts.inc"
+	.include "data/maps/Route30/scripts.inc"
+	.include "data/maps/Route31/scripts.inc"
+	.include "data/maps/VioletCityNorth/scripts.inc"
+	.include "data/maps/VioletCitySouth/scripts.inc"
+	.include "data/maps/Route30_House/scripts.inc"
+	.include "data/maps/Route30_MrPokemonsHouse/scripts.inc"
+	.include "data/maps/Route31_Gate/scripts.inc"
+	.include "data/maps/VioletCity_Gym/scripts.inc"
+	.include "data/maps/VioletCity_House1/scripts.inc"
+	.include "data/maps/VioletCity_House2/scripts.inc"
+	.include "data/maps/VioletCity_Mart/scripts.inc"
+	.include "data/maps/VioletCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/VioletCity_TrainerSchool/scripts.inc"
+	.include "data/maps/SproutTower_1F/scripts.inc"
+	.include "data/maps/SproutTower_2F/scripts.inc"
+	.include "data/maps/SproutTower_3F/scripts.inc"
 
 .endif
 
