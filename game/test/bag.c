@@ -3,6 +3,8 @@
 #include "event_data.h"
 #include "item.h"
 #include "item_menu.h"
+#include "malloc.h"
+#include "plaza.h"
 #include "pokemon.h"
 #include "string_util.h"
 #include "test/overworld_script.h"
@@ -86,7 +88,7 @@ TEST("TMs keep their number, name, move and pocket in every game")
         EXPECT_EQ(GetItemTMHMMoveId(item), sTmMoves[i]);
         EXPECT_EQ(GetItemPocket(item), POCKET_TM_HM);
         EXPECT_EQ(StringCompare(GetItemName(item), name), 0);
-        for (u32 j = i + 1; j <= NUM_ALL_MACHINES; j++)
+        for (u32 j = i + 1; j < NUM_ALL_MACHINES; j++)
             EXPECT_NE(GetTMHMMoveId(j + 1), sTmMoves[i]);
     }
 }
@@ -98,6 +100,40 @@ TEST("TMs end at TM95")
         EXPECT_EQ(GetItemTMHMIndex(item), 0);
         EXPECT_EQ(GetItemTMHMMoveId(item), MOVE_NONE);
     }
+}
+
+// Unown learns one TM and none after TM50. Luvdisc learns these, and three HMs.
+static const u16 sLuvdiscTms[] =
+{
+    ITEM_TM_WATER_PULSE, ITEM_TM_TOXIC, ITEM_TM_HAIL, ITEM_TM_HIDDEN_POWER, ITEM_TM_ICE_BEAM,
+    ITEM_TM_BLIZZARD, ITEM_TM_PROTECT, ITEM_TM_RAIN_DANCE, ITEM_TM_SAFEGUARD, ITEM_TM_FRUSTRATION,
+    ITEM_TM_RETURN, ITEM_TM_DOUBLE_TEAM, ITEM_TM_FACADE, ITEM_TM_SECRET_POWER, ITEM_TM_REST,
+    ITEM_TM_ATTRACT, ITEM_TM_BRINE, ITEM_TM_ENDURE, ITEM_TM_PSYCH_UP, ITEM_TM_CAPTIVATE,
+    ITEM_TM_SLEEP_TALK, ITEM_TM_NATURAL_GIFT, ITEM_TM_SWAGGER, ITEM_TM_SUBSTITUTE, ITEM_TM_WHIRLPOOL,
+};
+
+TEST("TMs at the Plaza counter are those that a party member can learn")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u16 *stock = Alloc((ITEMS_COUNT + 1) * sizeof(u16));
+    ZeroPlayerPartyMons();
+    CreateMon(&party[0], SPECIES_UNOWN, 50, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(PlazaStock(PLAZA_DESK_TMS, 0, stock), 1);
+    EXPECT_EQ(stock[0], ITEM_TM_HIDDEN_POWER);
+    EXPECT_EQ(stock[1], ITEM_NONE);
+
+    CreateMon(&party[1], SPECIES_LUVDISC, 50, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(PlazaItemSuits(&party[1], ITEM_HM_SURF));
+    EXPECT_EQ(PlazaStock(PLAZA_DESK_TMS, 0, stock), ARRAY_COUNT(sLuvdiscTms));
+    for (u32 i = 0; i < ARRAY_COUNT(sLuvdiscTms); i++)
+    {
+        bool32 offered = FALSE;
+        for (u32 j = 0; stock[j]; j++)
+            if (stock[j] == sLuvdiscTms[i])
+                offered = TRUE;
+        EXPECT(offered);
+    }
+    Free(stock);
 }
 
 TEST("Berries are sorted correctly in the bag")
