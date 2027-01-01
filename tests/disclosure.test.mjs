@@ -162,6 +162,17 @@ test('reject links even when the working copy is regular', t => {
   check(/Links and submodules/);
 });
 
+test('the two client links pass only with their exact target', t => {
+  const { git, check } = fixture(t);
+  const link = (path, target) => git(['update-index', '--add', '--cacheinfo', '120000,' + git(['hash-object', '-w', '--stdin'], target) + ',' + path]);
+  for (const path of ['.claude', '.codex']) link(path, '.agents');
+  check();
+  check(undefined, '--privacy-only');
+  link('.codex', marker);
+  check(/Links and submodules/);
+  check(/Links and submodules/, '--privacy-only');
+});
+
 test('unmerged index entries block disclosure review', t => {
   const { git, check } = fixture(t);
   const oid = git(['hash-object', '-w', '--stdin'], 'clean');

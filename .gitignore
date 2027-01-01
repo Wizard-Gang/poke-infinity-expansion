@@ -20,6 +20,7 @@
 *.zip
 *.tar*
 .DS_Store
-# Written by .agents/connect.sh or by a client. The shared sources are in .agents/clients/.
-/.claude/
-/.codex/
+# Claude Code writes these through the .claude link.
+/.agents/settings.local.json
+/.agents/worktrees/
+/.agents/agent-memory-local/

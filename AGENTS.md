@@ -7,16 +7,10 @@ Every agent starts here, whichever client runs it. This page is the short path. 
 ## First start in a worktree
 
 1. Confirm the repository `Wizard-Gang/pokeinfinity-expansion`, your authenticated account, its permissions, the current main SHA and both main runs. Inspect the working tree before you change it and keep unrelated work intact.
-2. Connect your client, restart it and check the guard. No client reads hooks from `.agents/` by itself, so **without this step no guard runs**.
-
-   | Client | Reads without setup | Connect with |
-   | --- | --- | --- |
-   | Claude Code | `AGENTS.md` | `sh .agents/connect.sh claude` |
-   | Codex | `AGENTS.md`, `.agents/skills/` | `sh .agents/connect.sh codex`, then trust the project and approve `/hooks` |
-   | Any other | Check its guide | Point its shell hook at `.agents/hooks/run.sh`, or follow the limits below by hand |
-
-   Ask the client to run `ALLOW_PROD=1 true`. It does nothing, and a working guard refuses it. If it runs, treat the guard as missing and say so in your handoff.
-3. Prepare the tools with the [setup guide](docs/setup.md). In a disposable Claude cloud session, `sh .agents/hooks/session-start.sh` installs the compiler and the platform packages.
+2. Check that the guard runs. Ask your client to run `ALLOW_PROD=1 true`. It does nothing, and a working guard refuses it. If it runs, treat the guard as missing and say so in your handoff.
+   - Claude Code loads the hooks once you trust the folder. Codex needs a trusted project and one approval with `/hooks`.
+   - For any other client, point its shell hook at `.agents/hooks/run.sh`, or follow the limits below by hand.
+3. Prepare the tools with the [setup guide](docs/setup.md). A disposable Claude cloud session installs the compiler and the platform packages when it starts.
 4. Read [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md) and [governance](docs/governance.md). Read a [contract](docs/contracts/README.md) when you touch its interface, and a skill in `.agents/skills/` when the task matches its name.
 
 ## Every session
@@ -46,6 +40,7 @@ Rebuild context from current main and live GitHub records. Discard remembered as
 | --- | --- |
 | `.agents/hooks/` | The shell guard, the startup reminder and cloud setup |
 | `.agents/skills/` | Game skills for design, maps, events, rosters, species and battle |
-| `.agents/clients/` | The settings that `.agents/connect.sh` copies for each client |
+| `.agents/settings.json` | Claude Code hooks and denied commands |
+| `.agents/hooks.json`, `.agents/config.toml` | Codex hooks and the game consoles |
 
-Change agent files only here. `.claude/` and `.codex/` are ignored local copies, so never commit them. Do not add a `CLAUDE.md`, because Claude Code would read it instead of this page.
+`.claude` and `.codex` are links to `.agents`, so every client reads the same files. Edit them under `.agents/`. `CLAUDE.md` only imports this page. Keep all rules here.

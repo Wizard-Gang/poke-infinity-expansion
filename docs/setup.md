@@ -48,11 +48,11 @@ Report the commit, passed and total counts, and any skipped checks. If either th
 
 ## Agent tools
 
-[AGENTS.md](../AGENTS.md) is the entry point for every client, and `.agents/` holds the shared hooks, skills and client settings. Claude Code 2.1.281 or later and Codex read `AGENTS.md` by themselves. Codex also finds `.agents/skills/`.
+[AGENTS.md](../AGENTS.md) is the entry point for every client, and `CLAUDE.md` only imports it. `.agents/` holds the shared hooks, skills and settings. `.claude` and `.codex` are links to it, so Claude Code reads `.agents/settings.json` and Codex reads `.agents/hooks.json` and `.agents/config.toml` under the names they expect. Codex loads them once the project is trusted, and its hooks must be approved with `/hooks`. On Windows, turn on Developer Mode and `git config core.symlinks true` before you clone. Otherwise the links become text files and no hook runs.
 
-No client reads hooks from `.agents/`. Run `sh .agents/connect.sh claude` or `sh .agents/connect.sh codex` once in each worktree and restart the client. It copies the settings from `.agents/clients/` into the ignored `.claude/` or `.codex/` folder and links the skills for Claude Code. It leaves a file that differs alone and reports it. Codex also needs a trusted project and one approval with `/hooks`. Until then there is no guard, no startup reminder, no automatic cloud setup and no list of denied commands. A cloud environment can run the same command in its own setup.
+Switching a checkout from before this layout replaces its real `.claude` folder with the link. Git then deletes ignored files inside it without asking, such as `settings.local.json`. Copy them out first, and remove any worktree inside that folder with `git worktree remove`.
 
-Once connected, both clients print a local [startup reminder](../.agents/hooks/startup.sh) on startup and resume. It reads no external state. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
+Both clients run a local [startup reminder](../.agents/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
 
 Both clients also configure these tools.
 
@@ -75,7 +75,7 @@ The guard catches mistakes and does not replace permissions. It reads the text o
 | A local service or test does not start | Read the end of the logs in `platform/.runs/`. |
 | Setup of a cloud session failed | Read the end of `build/setup-toolchain.log` or `build/setup-platform.log`. |
 
-To turn the agent tools off after a fault, delete the local `.claude/settings.json` or `.codex/` copy and restart the client. Correct the source in `.agents/` or `.mcp.json` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
+To turn the agent tools off after a fault, revert `.agents/` and `.mcp.json` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
 
 ## Service and save checks
 

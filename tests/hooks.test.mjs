@@ -123,7 +123,7 @@ test('the retired platform command cannot publish even without a hook', t => {
 
 test('client settings start only files in this repository, from any folder', () => {
   const read = path => readFileSync(join(root, path), 'utf8');
-  const [claude, mcp, codex, hooks] = ['.agents/clients/claude-settings.json', '.mcp.json', '.agents/clients/codex-config.toml', '.agents/clients/codex-hooks.json'].map(read);
+  const [claude, mcp, codex, hooks] = ['.claude/settings.json', '.mcp.json', '.codex/config.toml', '.codex/hooks.json'].map(read);
   for (const text of [claude, mcp, codex, hooks]) {
     assert.doesNotMatch(text, /\/Users\/|\/home\/|\/opt\/|~\/|[0-9a-f]{32}/);
     for (const [path] of text.matchAll(/(?:\.agents|tools|platform)\/[\w./-]+/g)) assert.ok(existsSync(join(root, path)), path);
