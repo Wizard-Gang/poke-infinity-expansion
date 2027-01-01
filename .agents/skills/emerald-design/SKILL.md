@@ -5,13 +5,13 @@ description: Design or review original playable content in this fork, from a sin
 
 # Design a playable slice
 
-Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
 Start with the requested player experience. Record design decisions and acceptance checks on the issue. Carry them into the relevant implementation skills. Keep decisions proportional to the change.
 
 ## Establish what the player can do
 
-Run `python3 skills/emerald-design/scripts/inspect_map.py Route102` with the actual map name or MAP constant. Compare the approach and exit maps if pacing matters. For a new location, inspect the intended entrance and a similar existing map.
+Run `python3 ../.agents/skills/emerald-design/scripts/inspect_map.py Route102` with the actual map name or MAP constant. Compare the approach and exit maps if pacing matters. For a new location, inspect the intended entrance and a similar existing map.
 
 The report shows source registrations, shared owners, static warps, zero-based event indices, and nominal encounter weights by method. It includes maps across versions. Verify active version, script warps, visibility, collision, and progression separately. Array positions are not object local IDs. Redirect long reports to build/ and inspect the tail.
 

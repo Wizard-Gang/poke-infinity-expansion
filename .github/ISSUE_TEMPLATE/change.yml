@@ -94,7 +94,7 @@ body:
       placeholder: |
         Paths: docs/example.md
         Requires: none
-        References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/<full-commit>/CONTRIBUTING.md)
+        References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/<full-commit>/AGENTS.md)
         Baseline: Describe the reproducible gap.
         Environment: List tools and setup.
         Evidence: Describe fixtures, success, refusal and handoff.

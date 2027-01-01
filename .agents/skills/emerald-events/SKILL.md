@@ -5,7 +5,7 @@ description: Implement Emerald NPC dialogue, signs, story triggers, quest state,
 
 # Script an interaction
 
-Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
 Search by the object script label and map constant. Trace map.json → scripts.inc → shared routines in data/scripts/ and data/event_scripts.s. Check shared_events_map and shared_scripts_map independently. Read the relevant macro in `asm/macros/event.inc` before assuming it locks, returns, sets a flag, or preserves a result.
 

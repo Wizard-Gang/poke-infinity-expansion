@@ -14,6 +14,6 @@ for (const { path, bytes } of staged) {
 }
 const template = readFileSync('.github/ISSUE_TEMPLATE/change.yml', 'utf8');
 for (const t of types) requireThat(template.includes('        - ' + t + '\n'), 'Missing type in issue form');
-for (const path of ['CONTRIBUTING.md', '.github/pull_request_template.md', 'docs/contracts/README.md'])
+for (const path of ['CONTRIBUTING.md', 'AGENTS.md', '.github/pull_request_template.md', 'docs/contracts/README.md'])
   requireThat(files.includes(path), 'Missing contributor contract');
 console.log('Checked', files.length, 'tracked files,', reviewed, 'by reviewed digest');

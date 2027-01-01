@@ -32,7 +32,7 @@ function fixture(t) {
     assert.ok(!(stdout + stderr).includes(marker));
   }
   git(['init', '-q']);
-  for (const file of ['CONTRIBUTING.md', 'docs/contracts/README.md', '.github/pull_request_template.md'])
+  for (const file of ['AGENTS.md', 'CONTRIBUTING.md', 'docs/contracts/README.md', '.github/pull_request_template.md'])
     write(file, 'safe');
   write(form, readFileSync(new URL('../' + form, import.meta.url)));
   git(['add', '.']);
@@ -63,10 +63,10 @@ test('the index wins over an unstaged cleanup or an unstaged edit', t => {
 
 });
 
-test('the contributor contract stays required without any agent guide', t => {
+test('the contributor contract stays required, including the agent entry point', t => {
   const { git, check } = fixture(t);
   check();
-  for (const file of ['CONTRIBUTING.md', 'docs/contracts/README.md', '.github/pull_request_template.md']) {
+  for (const file of ['AGENTS.md', 'CONTRIBUTING.md', 'docs/contracts/README.md', '.github/pull_request_template.md']) {
     git(['rm', '-q', '--cached', '--', file]);
     check(/Missing contributor contract/);
     git(['add', '--', file]);

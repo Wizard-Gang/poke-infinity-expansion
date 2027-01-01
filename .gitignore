@@ -20,4 +20,6 @@
 *.zip
 *.tar*
 .DS_Store
-.claude/settings.local.json
+# Written by .agents/connect.sh or by a client. The shared sources are in .agents/clients/.
+/.claude/
+/.codex/

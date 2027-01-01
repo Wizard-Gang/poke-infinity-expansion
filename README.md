@@ -6,7 +6,7 @@ One public repository for engineering decisions, independent review and release 
 
 ## Start here
 
-- Agents start with the [walkthrough #3](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3), hand off on the [message board #2](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) and choose work from the [goal board #4](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/4).
+- Agents start with [AGENTS.md](AGENTS.md), whichever client runs them. It leads to the pinned [walkthrough #3](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3).
 - [Open a tracked issue](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/new/choose) before making changes.
 - Read [Contributing](CONTRIBUTING.md) and [the review process](docs/governance.md).
 - See [release preparation](docs/releases.md) for the evidence needed to ship.
@@ -22,6 +22,7 @@ One public repository for engineering decisions, independent review and release 
 | [.github/](.github/) | Issue intake, PR template, Actions and expected repository rules |
 | [tools/governance/](tools/governance/) | Validation shared by development and release preparation |
 | [tests/](tests/) | Positive and negative checks for the controls |
+| [.agents/](.agents/) | Hooks, skills and client settings shared by every agent |
 
 ## Local checks
 

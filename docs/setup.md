@@ -48,11 +48,15 @@ Report the commit, passed and total counts, and any skipped checks. If either th
 
 ## Agent tools
 
-Claude Code reads `.claude/settings.json` and `.mcp.json`. Codex reads `.codex/` once the project is trusted, and its hook must be approved with `/hooks`. Both clients run a local [startup reminder](../tools/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
+[AGENTS.md](../AGENTS.md) is the entry point for every client, and `.agents/` holds the shared hooks, skills and client settings. Claude Code 2.1.281 or later and Codex read `AGENTS.md` by themselves. Codex also finds `.agents/skills/`.
+
+No client reads hooks from `.agents/`. Run `sh .agents/connect.sh claude` or `sh .agents/connect.sh codex` once in each worktree and restart the client. It copies the settings from `.agents/clients/` into the ignored `.claude/` or `.codex/` folder and links the skills for Claude Code. It leaves a file that differs alone and reports it. Codex also needs a trusted project and one approval with `/hooks`. Until then there is no guard, no startup reminder, no automatic cloud setup and no list of denied commands. A cloud environment can run the same command in its own setup.
+
+Once connected, both clients print a local [startup reminder](../.agents/hooks/startup.sh) on startup and resume. It reads no external state. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
 
 Both clients also configure these tools.
 
-- **The guard**, `tools/hooks/run.sh`, runs before each shell command. It refuses publishing, secrets, force pushes, release tags, deleting a remote branch by push, and repository deletion. Of the `wrangler` commands it allows only local ones and read-only lists. The product owner takes those steps outside an agent session. The only exception for the publisher command is [agent reconciliation](publishing.md#one-attempt-agent-reconciliation) with an owner-issued grant and publishing disabled.
+- **The guard**, `.agents/hooks/run.sh`, runs before each shell command. It refuses publishing, secrets, force pushes, release tags, deleting a remote branch by push, and repository deletion. Of the `wrangler` commands it allows only local ones and read-only lists. The product owner takes those steps outside an agent session. The only exception for the publisher command is [agent reconciliation](publishing.md#one-attempt-agent-reconciliation) with an owner-issued grant and publishing disabled.
 - **The game consoles**, `platform/scripts/mcp.js`, let an agent play in a headless browser. Pass the address of your local service to `open`. Use only disposable agent slots.
 
 GitHub deletes a work branch when its pull request merges, so a session never has to.
@@ -71,7 +75,7 @@ The guard catches mistakes and does not replace permissions. It reads the text o
 | A local service or test does not start | Read the end of the logs in `platform/.runs/`. |
 | Setup of a cloud session failed | Read the end of `build/setup-toolchain.log` or `build/setup-platform.log`. |
 
-To turn the agent tools off after a fault, revert `.claude/settings.json`, `.mcp.json` and `.codex/` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
+To turn the agent tools off after a fault, delete the local `.claude/settings.json` or `.codex/` copy and restart the client. Correct the source in `.agents/` or `.mcp.json` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
 
 ## Service and save checks
 

@@ -5,7 +5,7 @@ description: Design and implement original species, forms, evolutions, learnsets
 
 # Build a species or family
 
-Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
 State the intended role, acquisition point, evolution timing, and what makes this choice distinct from local alternatives. Compare stats, speed, typing, abilities and available moves at acquisition and at the next major fight. For a narrow edit, follow only the affected links below.
 

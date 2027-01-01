@@ -5,9 +5,9 @@ description: Build and balance wild encounter tables, trainer parties, overworld
 
 # Build a route roster
 
-Follow [the issue lifecycle](../../../CONTRIBUTING.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
+Follow [the issue lifecycle](../../../AGENTS.md) and [setup checks](../../../docs/setup.md). Run `cd game` before the examples. Return to the top level for repository checks.
 
-Run `python3 skills/emerald-design/scripts/inspect_map.py Route102` for the target and its approaches. Compare the first usable encounter methods, common levels, nearby healing, previous trainer and next boss. Check species enablement and the moves actually available at those levels. A late fishing catch is not a counter for an early route battle.
+Run `python3 ../.agents/skills/emerald-design/scripts/inspect_map.py Route102` for the target and its approaches. Compare the first usable encounter methods, common levels, nearby healing, previous trainer and next boss. Check species enablement and the moves actually available at those levels. A late fishing catch is not a counter for an early route battle.
 
 ## Wild encounters
 
