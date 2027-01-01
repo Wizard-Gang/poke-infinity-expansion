@@ -235,12 +235,8 @@ static void PrintTitleWindowText(void)
     const u8 *region;
     if (GetCurrentRegion() == REGION_KANTO)
         region = gText_Kanto;
-#if IS_HGSS
-    else if (GetCurrentRegion() == REGION_JOHTO)
-        region = COMPOUND_STRING("JOHTO");
-#endif
     else
-        region = gText_Hoenn;
+        region = IS_HGSS ? COMPOUND_STRING("JOHTO") : gText_Hoenn;
     u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
     u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
 

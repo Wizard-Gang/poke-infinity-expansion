@@ -1,5 +1,10 @@
-// The squares of the Johto map. Caves, towers and parks without a name of their own are MAPSEC_NONE.
+// The map of a game's home region, for every place that is not in Kanto.
+// Alloc and Free keep their line number in the ROM, so region_map.c can't grow without changing every game.
+// What only Johto needs is here instead.
+#if IS_HGSS
+
 // Adapted from Pokémon Heart & Soul. See CREDITS.md.
+// Caves, towers and parks without a name of their own are MAPSEC_NONE.
 static const u8 sRegionMapSections_Johto[MAP_HEIGHT][MAP_WIDTH] = {
     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_LAKE_OF_RAGE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_ROUTE_43, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
@@ -17,3 +22,32 @@ static const u8 sRegionMapSections_Johto[MAP_HEIGHT][MAP_WIDTH] = {
     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_AZALEA_TOWN, MAPSEC_ROUTE_33, MAPSEC_ROUTE_33, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
 };
+
+static const u16 ALIGNED(4) sPokedexAreaMapJohto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_johto.pal", ".gbapal");
+static const u32 sPokedexAreaMapJohto_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_johto.png", ".8bpp.smol");
+static const u32 sPokedexAreaMapJohto_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_johto.bin", ".smolTM");
+static const u16 ALIGNED(4) sRegionMapJohto_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_johto.pal", ".gbapal");
+static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.png", ".8bpp.smol");
+static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
+
+#define REGION_MAP_HOME REGION_MAP_JOHTO
+#define HOME_REGION_MAP_SECTIONS sRegionMapSections_Johto
+#define JOHTO_REGION_MAP_INFO                                   \
+    [REGION_MAP_JOHTO] =                                        \
+    {                                                           \
+        .dexMapPalette = sPokedexAreaMapJohto_Pal,              \
+        .dexMapGfx = sPokedexAreaMapJohto_Gfx,                  \
+        .dexMapTilemap = sPokedexAreaMapJohto_Tilemap,          \
+        .dexMapPaletteSize = sizeof(sPokedexAreaMapJohto_Pal),  \
+        .regionMapPalette = sRegionMapJohto_Pal,                \
+        .regionMapGfx = sRegionMapJohto_Gfx,                    \
+        .regionMapTilemap = sRegionMapJohto_Tilemap,            \
+    },
+
+#else
+
+#define REGION_MAP_HOME REGION_MAP_HOENN
+#define HOME_REGION_MAP_SECTIONS sRegionMap_MapSectionLayout
+#define JOHTO_REGION_MAP_INFO
+
+#endif // IS_HGSS

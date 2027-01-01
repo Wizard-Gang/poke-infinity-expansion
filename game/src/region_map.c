@@ -137,11 +137,8 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii123.h"
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
-#if IS_HGSS
-#include "data/region_map/region_map_layout_johto.h"
-#endif
 #include "data/region_map/region_map_entries.h"
-
+#include "data/region_map/region_map_johto.h"
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
@@ -328,15 +325,6 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
-#if IS_HGSS
-static const u16 ALIGNED(4) sPokedexAreaMapJohto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_johto.pal", ".gbapal");
-static const u32 sPokedexAreaMapJohto_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_johto.png", ".8bpp.smol");
-static const u32 sPokedexAreaMapJohto_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_johto.bin", ".smolTM");
-static const u16 ALIGNED(4) sRegionMapJohto_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_johto.pal", ".gbapal");
-static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.png", ".8bpp.smol");
-static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
-#endif
-
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -389,20 +377,8 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
     },
-#if IS_HGSS
-    [REGION_MAP_JOHTO]    =
-    {
-        .dexMapPalette = sPokedexAreaMapJohto_Pal,
-        .dexMapGfx = sPokedexAreaMapJohto_Gfx,
-        .dexMapTilemap = sPokedexAreaMapJohto_Tilemap,
-        .dexMapPaletteSize = sizeof(sPokedexAreaMapJohto_Pal),
-        .regionMapPalette = sRegionMapJohto_Pal,
-        .regionMapGfx = sRegionMapJohto_Gfx,
-        .regionMapTilemap = sRegionMapJohto_Tilemap,
-    },
-#endif
+    JOHTO_REGION_MAP_INFO
 };
-
 static const u8 sMapHealLocations[][3] =
 {
     [MAPSEC_LITTLEROOT_TOWN] = {MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F},
@@ -1201,13 +1177,9 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
         default:
             return REGION_MAP_KANTO;
         }
-#if IS_HGSS
-    case REGION_JOHTO:
-        return REGION_MAP_JOHTO;
-#endif
-    case REGION_HOENN:
+    // Every other place is in the home region.
     default:
-        return REGION_MAP_HOENN;
+        return REGION_MAP_HOME;
     }
 }
 
@@ -1235,13 +1207,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
         default:
                 return sRegionMapSections_Kanto[y][x];
         }
-#if IS_HGSS
-    case REGION_JOHTO:
-        return sRegionMapSections_Johto[y][x];
-#endif
-    case REGION_HOENN:
+    // Every other place is in the home region.
     default:
-            return sRegionMap_MapSectionLayout[y][x];
+            return HOME_REGION_MAP_SECTIONS[y][x];
     }
 }
 
