@@ -12,6 +12,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
+| `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 
@@ -21,7 +22,7 @@ Other parts of a region already have one source. Do not copy them into the descr
 | Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
 | Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
 | Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. |
-| Wild Pokémon | The guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py` |
+| Wild Pokémon | `game/src/data/wild_encounters.json`, and the guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py`. A label that ends in `_Morning`, `_Day`, `_Evening` or `_Night` is the table for that time. A map without an evening table uses the day's, and any other missing time uses the morning's. A label without a time counts as the morning's. |
 | Trainers, flags, variables and items | [Shared identifiers](../../game/docs/contracts/id-registry.md), checked by `tools/checks/identifiers.mjs` |
 | Site profile, slot and cartridge ID | [targets.json](targets.json) and `platform/profiles` |
 

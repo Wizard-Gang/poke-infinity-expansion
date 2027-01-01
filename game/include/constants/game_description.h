@@ -15,6 +15,7 @@
     #define GAME_START_HEAL          HEAL_LOCATION_NONE // A script in this map sets it.
     #define GAME_DEX_ENDS_AT_DEOXYS  TRUE
     #define GAME_HAS_CRIES           TRUE
+    #define GAME_HAS_TIME_ENCOUNTERS FALSE
 #elif defined(HEARTGOLD)
     #define GAME_REGION              REGION_JOHTO
     #define GAME_START_MAP           MAP_NEW_BARK_TOWN_HOUSE1_2F
@@ -24,6 +25,7 @@
     #define GAME_START_HEAL          HEAL_LOCATION_NEW_BARK_TOWN
     #define GAME_DEX_ENDS_AT_DEOXYS  FALSE
     #define GAME_HAS_CRIES           FALSE // The cries take 9 MB, which Johto needs. #246 brings them back.
+    #define GAME_HAS_TIME_ENCOUNTERS TRUE
 #elif defined(PLATINUM)
     #define GAME_REGION              REGION_SINNOH
     #define GAME_START_MAP           MAP_SINNOH_TEST_ROOM // Until Sinnoh has a map.
@@ -33,6 +35,7 @@
     #define GAME_START_HEAL          HEAL_LOCATION_SINNOH_TEST_ROOM
     #define GAME_DEX_ENDS_AT_DEOXYS  FALSE
     #define GAME_HAS_CRIES           FALSE // Like HeartGold, to leave room for the maps. See #246.
+    #define GAME_HAS_TIME_ENCOUNTERS FALSE
 #elif defined(EMERALD)
     #define GAME_REGION              REGION_HOENN
     #define GAME_START_MAP           MAP_INSIDE_OF_TRUCK
@@ -42,6 +45,7 @@
     #define GAME_START_HEAL          HEAL_LOCATION_NONE // A script in this map sets it.
     #define GAME_DEX_ENDS_AT_DEOXYS  TRUE
     #define GAME_HAS_CRIES           TRUE
+    #define GAME_HAS_TIME_ENCOUNTERS FALSE
 #else
     #error "This build has no game description"
 #endif
