@@ -51,7 +51,7 @@ function fakeGitHub() {
   hub.api = async (path, method = 'GET', body) => {
     if (method === 'GET') {
       const checks = /^\/actions\/workflows\/(\w+)\.yml\/runs.*head_sha=(.*)$/.exec(path), at = checks && verified.get(checks[2]);
-      if (checks) return { workflow_runs: at ? [{ id: 4, head_sha: checks[2], event: 'push', head_branch: 'main', workflow_id: checks[1] === 'games' ? 470885371 : 470444369,
+      if (checks) return { workflow_runs: at ? [{ id: 4, head_sha: checks[2], event: 'push', head_branch: 'main', workflow_id: checks[1] === 'games' ? 476977035 : 476977037,
         status: 'completed', conclusion: 'success', updated_at: at }] : [] };
       return structuredClone(path.startsWith('/commits/') ? [pulls.get(path.split('/')[2])] : issues.get(Number(path.split('/')[2])));
     }
@@ -228,7 +228,7 @@ async function setup(t) {
 // The operator's request, the frozen commit and what the Mac queue makes of the receipt.
 async function ask(p, version) {
   const number = ++p.number, { hub } = p, actor = { id: 1 }, repo = { id: 1520818646, full_name: repository };
-  const dispatch = { id: number - 820, event: 'workflow_dispatch', workflow_id: 470782671, path: '.github/workflows/release.yml', run_attempt: 1, head_branch: 'main', head_sha: hub.history[0], created_at: day(4),
+  const dispatch = { id: number - 820, event: 'workflow_dispatch', workflow_id: 477048408, path: '.github/workflows/release.yml', run_attempt: 1, head_branch: 'main', head_sha: hub.history[0], created_at: day(4),
     actor, triggering_actor: actor, repository: repo, head_repository: repo };
   hub.issues.set(number, issueOf(number, 'RELEASE', version, 'open'));
   const frozen = await freeze({ actor: 1, issue: await hub.api('/issues/' + number), history: hub.history, live: p.live, tags: p.tags, attempts: await readAttempts(hub), get: hub.api, list: hub.list,

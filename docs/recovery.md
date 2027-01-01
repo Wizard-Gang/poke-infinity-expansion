@@ -64,4 +64,4 @@ A slot that the earlier version does not offer is no refusal. Its saves stay sto
 
 Going back changes code, not data. Accounts and saves stay as the live version left them.
 
-The Emerald-only version from before this repository has no sealed package, so `planRollback` refuses it. Going back to it needs its own rehearsed steps before the first release.
+v1.0.0 was released before this repository began and has no record here, so a rollback to it is refused. Going back to it needs its own rehearsed steps before the first release from this repository.
