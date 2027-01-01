@@ -3,7 +3,7 @@ import { isReference } from '../governance/acceptance.mjs';
 import { PolicyError, idFor, inspectIssue, requireThat, sections } from '../governance/policy.mjs';
 import { findRecord, reconcile, renderRecord } from '../governance/record.mjs';
 
-export const repository = 'Wizard-Gang/poke-infinity-expansion';
+export const repository = 'Wizard-Gang/pokeinfinity-expansion';
 const order = (a, b) => a.rank - b.rank || a.issue - b.issue;
 const labels = (issue, prefix) => issue.labels.map(l => l.name).filter(s => s.startsWith(prefix + ':'));
 export const stage = issue => labels(issue, 'status').join().slice(7);
@@ -18,7 +18,7 @@ export function scope(issue) {
     requireThat(lines.length === 1 && sections('### Cell\n' + value)('Cell', 0),
       'Complete the cloud reference package before dispatch');
     if (key === 'References') {
-      const link = /^\[[^\[\]]+\]\(https:\/\/github\.com\/Wizard-Gang\/poke-infinity-expansion\/blob\/[a-f0-9]{40}\/([\w./-]+)\)$/;
+      const link = /^\[[^\[\]]+\]\(https:\/\/github\.com\/Wizard-Gang\/pokeinfinity-expansion\/blob\/[a-f0-9]{40}\/([\w./-]+)\)$/;
       for (const token of value.split(/\s+/)) {
         const path = link.exec(token)?.[1];
         requireThat(path && path.split('/').every(s => s && s !== '.' && s !== '..'),
