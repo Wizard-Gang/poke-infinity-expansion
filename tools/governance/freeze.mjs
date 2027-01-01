@@ -7,11 +7,11 @@ export const repository = 'Wizard-Gang/pokeinfinity-expansion';
 // The accounts whose approval counts for a High risk change, by GitHub account ID, because a name can change hands.
 // GitHub's own label for a reviewer depends on who asks: a private member of the organization looks like any contributor.
 export const reviewers = new Set([133987671, 268703024]);
-const gates = [['verify.yml', 470444369], ['games.yml', 470885371]];
+const gates = [['verify.yml', 476977037], ['games.yml', 476977035]];
 
 export function authorize(run, issue, actor) {
   requireThat(run.event === 'workflow_dispatch' && run.head_branch === 'main' &&
-    run.workflow_id === 470782671 && run.path === '.github/workflows/release.yml' && run.run_attempt === 1 &&
+    run.workflow_id === 477048408 && run.path === '.github/workflows/release.yml' && run.run_attempt === 1 &&
     run.repository.id === 1520818646 && run.repository.full_name === repository && run.head_repository.id === run.repository.id &&
     run.actor.id === actor && run.triggering_actor.id === actor &&
     Number.isSafeInteger(actor) && actor > 0, 'Invalid dispatch');

@@ -16,15 +16,16 @@ function validate(request, actor) {
     /^[a-z\d-]+$/i.test(actor.login) && typeof request?.request === 'string' &&
     /^[a-f0-9]{32}$/.test(request.request) && typeof request.content === 'string' &&
     /^[a-f0-9]{16}$/.test(request.content) && typeof request.base === 'string' &&
-    /^[a-f0-9]{40}$/.test(request.base), 'Invalid claim request');
+    /^[a-f0-9]{40}$/.test(request.base) && typeof request.handle === 'string' &&
+    /^[a-z\d]{1,20}$/.test(request.handle), 'Invalid claim request');
   return idFor(request.issue).toLowerCase() + '-work';
 }
 
 // A request identifies an attempt, never a credential or permission. Only the
-// original actor may retry. The board is a pointer, never proof of ownership.
+// original actor may retry, with the same handle. The handle is a label for readers. The board is a pointer, never proof of ownership.
 async function inspect(request, actor, gh) {
   const branch = validate(request, actor);
-  const { issue: number, base, content } = request;
+  const { issue: number, base, content, handle } = request;
   const path = '/issues/' + number;
   const access = await gh.api('/collaborators/' + actor.login + '/permission');
   requireThat(access.user.id === actor.id && ['write', 'admin', 'maintain'].includes(access.permission),
@@ -39,8 +40,9 @@ async function inspect(request, actor, gh) {
   const { record, comment } = controls(issue, comments);
   requireThat(content === record.content, 'Changed requirements');
   const plan = await eligible(gh, view, issue, comments);
-  const key = createHash('sha256').update([actor.id, number, base, content, request.request].join('/')).digest('hex');
+  const key = createHash('sha256').update([actor.id, handle, number, base, content, request.request].join('/')).digest('hex');
   const intent = '<!-- agent-claim:v1 ' + key + ' -->\n' +
+    handle + '-' + actor.login + ' claimed it\n\n' +
     'Claim request for `' + branch + '` at `' + base + '`. Paths `' + plan.paths.join('`, `') +
     '`. Dependencies ' + (plan.needs.map(n => '#' + n).join(', ') || 'none') + '. Verify the assignment and #2 before editing.';
   const extras = comments.filter(c => c.id !== comment.id);
@@ -150,7 +152,7 @@ async function run() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(() => {
-    console.error('No verified action. Recheck live main, issue controls, claim, dependencies and #2. See docs/coordination.md.');
+    console.error('No verified action. Recheck live main, issue controls, claim, dependencies and #2. Follow the walkthrough #3.');
     process.exitCode = 1;
   });
 }

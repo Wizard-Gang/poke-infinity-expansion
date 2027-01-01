@@ -11,7 +11,7 @@ Start with the requested player experience. Record design decisions and acceptan
 
 ## Establish what the player can do
 
-Run `python3 skills/emerald-design/scripts/inspect_map.py Route102` with the actual map name or MAP constant. Compare the approach and exit maps if pacing matters. For a new location, inspect the intended entrance and a similar existing map.
+Run `python3 ../.agents/skills/emerald-design/scripts/inspect_map.py Route102` with the actual map name or MAP constant. Compare the approach and exit maps if pacing matters. For a new location, inspect the intended entrance and a similar existing map.
 
 The report shows source registrations, shared owners, static warps, zero-based event indices, and nominal encounter weights by method. It includes maps across versions. Verify active version, script warps, visibility, collision, and progression separately. Array positions are not object local IDs. Redirect long reports to build/ and inspect the tail.
 

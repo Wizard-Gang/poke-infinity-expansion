@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { importRoots, manifestName, parseManifest, validatePath, checkProse, requireThat, types, PolicyError } from './policy.mjs';
+import { clientLinkTarget, isClientLink } from './tree.mjs';
 
 // The strict local command accepts an unusual file only by the exact path and digest
 // in a staged review manifest, as the tree check does. The additional CI pass
@@ -22,11 +23,11 @@ function entries() {
     const [mode, oid, stage] = item.slice(0, tab).split(' ');
     const path = item.slice(tab + 1);
     requireThat(stage === '0', 'Resolve unmerged index entries');
-    requireThat(['100644', '100755'].includes(mode), 'Links and submodules require separate review');
+    requireThat(['100644', '100755'].includes(mode) || isClientLink(path, mode), 'Links and submodules require separate review');
     requireThat(!/[\x00-\x1f\x7f]/.test(path), 'Unexpected control character in path');
     try { validatePath(path); } catch { throw Error('Restricted artifact or private path'); }
     requireThat(!/(?:^|\/)(?:\.ssh|\.aws|\.npmrc|\.netrc|\.git-credentials|\.docker|\.kube)(?:\/|$)|\.(?:p8|sqlite3?|gz|xz|bz2|rar)$/i.test(path), 'Restricted configuration or archive path');
-    return { path, oid, index };
+    return { path, mode, oid, index };
   });
   const paths = new Set(files.map(file => file.path));
   requireThat(required.every(path => paths.has(path)), 'Missing contributor contract');
@@ -46,7 +47,11 @@ function reviewedDigests(files) {
   return reviewed;
 }
 
-function inspect(path, bytes, digest) {
+function inspect(path, bytes, digest, mode) {
+  if (isClientLink(path, mode)) {
+    requireThat(bytes.toString() === clientLinkTarget, 'Links and submodules require separate review');
+    return;
+  }
   requireThat(!/-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|(?:AKIA|ASIA)[A-Z0-9]{16}/.test(bytes.toString('latin1')), 'Possible secret');
   if (privacyOnly && path !== template && !path.startsWith('.github/workflows/')) return;
   // The credential scan above has no exception. The manifests were parsed in full already.
@@ -86,7 +91,7 @@ function checkIndex(files, reviewed) {
       const end = data.indexOf(10, cursor);
       requireThat(end >= cursor && data.toString('ascii', cursor, end) === sizes[file.index], 'Unexpected Git object');
       cursor = end + 1;
-      inspect(file.path, data.subarray(cursor, cursor + file.size), reviewed.get(file.path));
+      inspect(file.path, data.subarray(cursor, cursor + file.size), reviewed.get(file.path), file.mode);
       cursor += file.size;
       requireThat(data[cursor++] === 10, 'Incomplete Git object');
     }

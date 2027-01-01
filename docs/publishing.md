@@ -78,7 +78,7 @@ A release that is live but failed its verification leaves its attempt open, and 
 
 ### After the first release
 
-The Emerald-only version from before this repository has no sealed package. The command refuses it, and the attempt record can't describe it. A forward fix is the normal answer to a fault in the first release.
+v1.0.0 was released before this repository began, so the records here do not show it and the command refuses it. A forward fix is the normal answer to a fault in the first release.
 
 If the site can't be used and a fix would take too long, the product owner can go back by hand:
 
@@ -87,9 +87,9 @@ If the site can't be used and a fix would take too long, the product owner can g
 3. Wait until nobody is online.
 4. On the provider's dashboard, open the deployments of the service. Choose the version that was live before the first release, as saved with the attempt on the Mac, and roll back to it. The provider keeps only recent versions and may delete one after 30 days.
 5. Compare every served file with the destination that the first release's report saved. Note the result on the incident.
-6. Prepare the fix as the next release, with the first release as its previous live record. The publisher accepts the earlier version as live only under the name that the closed attempt on the Mac saved, and only while the first release is the only one that was ever verified. After the fix is live, going back to the Emerald-only version again leaves no release possible, so go back to a recorded release or fix forward. So keep the publisher's private folder. The record of the fix names the earlier version as its previous one and lists every change since the empty base.
+6. Prepare the fix as the next release, with the first release as its previous live record. The publisher accepts the earlier version as live only under the name that the closed attempt on the Mac saved, and only while the first release is the only one that was ever verified. After the fix is live, going back to v1.0.0 again leaves no release possible, so go back to a recorded release or fix forward. So keep the publisher's private folder. The record of the fix names the earlier version as its previous one and lists every change since the empty base.
 
-Accounts stay. Emerald saves from before the release load again, because the first release uses a new Emerald slot. Progress made after the release, in Emerald or FireRed, stays stored but can't be loaded until a later release offers those slots again. Rehearse these steps before the first release.
+Accounts stay. Compare the save slots of both versions first. Progress in a slot that v1.0.0 does not offer stays stored but can't be loaded until a later release offers that slot again. Rehearse these steps before the first release.
 
 ## One-attempt agent reconciliation
 

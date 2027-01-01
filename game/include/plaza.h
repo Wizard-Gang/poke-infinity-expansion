@@ -80,6 +80,8 @@ enum TrainerPicID PlazaPic(u32 look);
 // The rules PlazaValid applies, one at a time, for the catalog digest test.
 u32 PlazaItemCounter(u32 item);
 bool32 PlazaLegalMove(u32 set, u32 move);
+// What a counter sells, without its menu.
+u32 PlazaStock(u32 counter, u32 group, u16 *items);
 #endif
 
 #if PLAZA_EXPORTS

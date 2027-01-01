@@ -20,7 +20,7 @@ class Queue(unittest.TestCase):
         repo = dict(full_name=watch.REPO, id=watch.REPO_ID)
         self.run = dict(id=11, run_attempt=1, event='workflow_dispatch', head_branch='main',
                         head_sha=self.tip, repository=repo, head_repository=repo,
-                        status='completed', conclusion='success', workflow_id=470782671,
+                        status='completed', conclusion='success', workflow_id=477048408,
                         path=watch.WORKFLOW, actor=dict(id=9), triggering_actor=dict(id=9),
                         created_at='2026-02-02T00:00:00Z')
         self.issue = dict(number=5, state='open', title='[ID-00005] [RELEASE] v1.0.0',

@@ -90,7 +90,7 @@ body:
     id: controls
     attributes:
       label: Controls
-      description: Include safeguards and compatibility constraints. For autonomous pickup follow docs/coordination.md and replace every example.
+      description: Include safeguards and compatibility constraints. For autonomous pickup follow step 3 of the [walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and replace every example.
       placeholder: |
         Paths: docs/example.md
         Requires: none
