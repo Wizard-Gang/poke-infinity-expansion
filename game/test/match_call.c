@@ -1,15 +1,29 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "bg.h"
 #include "clock.h"
+#include "dma3.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "m4a.h"
 #include "load_save.h"
+#include "main.h"
 #include "malloc.h"
 #include "match_call.h"
+#include "menu.h"
+#include "overworld.h"
 #include "rtc.h"
 #include "save.h"
+#include "script.h"
+#include "sprite.h"
 #include "string_util.h"
+#include "task.h"
+#include "text.h"
 #include "test/test.h"
 #include "constants/characters.h"
+#include "constants/event_objects.h"
+#include "constants/map_types.h"
 #include "constants/trainers.h"
 
 // Two made-up regions. Their contacts, flags and cooldowns differ.
@@ -235,4 +249,116 @@ TEST("Match call does nothing in a region without a phone")
         EXPECT(!UpdateRandomTrainerRematches(&sNoPhone, 1, 1));
     EXPECT_EQ(gContactProfile.callers == 0, IS_FRLG);
     EXPECT_EQ(gContactProfile.count == 0, IS_FRLG);
+}
+
+// Runs the phone for some frames. The keys are new in the first one.
+static void Phone(u32 frames, u32 keys)
+{
+    for (; frames != 0; frames--, keys = 0)
+    {
+        gMain.newKeys = gMain.heldKeys = keys;
+        RunTasks();
+        gMain.newKeys = gMain.heldKeys = 0;
+        ClearDma3Requests();
+        m4aMPlayAllStop(); // No sound runs here, and the phone waits for its own to end
+    }
+}
+
+static bool32 WalkUntilCall(void)
+{
+    for (u32 step = 0; step < 20; step++)
+    {
+        if (TryStartMatchCall())
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("Match call is declined with B and answered with A, and a scripted one is always answered")
+{
+    static const struct BgTemplate bg = {.bg = 0, .mapBaseIndex = 31};
+    static const u8 message[] = _("Hello.");
+    struct SaveBlock1 *backup;
+    struct MapHeader map = gMapHeader;
+    u32 key = B_BUTTON, next, contact;
+    bool32 scripted = FALSE, answered;
+#if !IS_FRLG // Nobody calls in Kanto, which has no phone
+    PARAMETRIZE { key = B_BUTTON; scripted = FALSE; }
+    PARAMETRIZE { key = A_BUTTON; scripted = FALSE; }
+#endif
+    PARAMETRIZE { key = B_BUTTON; scripted = TRUE; }
+
+    ASSUME(gFlashMemoryPresent);
+    answered = scripted || key == A_BUTTON;
+    backup = Alloc(sizeof(*backup));
+    *backup = *gSaveBlock1Ptr;
+    Save_ResetSaveCounters();
+    Reset();
+    ResetTasks();
+    ResetBgsAndClearDma3BusyFlags(FALSE);
+    InitBgsFromTemplates(0, &bg, 1);
+    SetDefaultFontsPointer();
+    InitStandardTextBoxWindows();
+    DeactivateAllTextPrinters();
+    ResetSpriteData();
+    memset(gObjectEvents, 0, sizeof(gObjectEvents));
+    gObjectEvents[0].active = TRUE;
+    gObjectEvents[0].localId = LOCALID_PLAYER;
+    gPlayerAvatar.objectEventId = 0;
+    gMapHeader.mapType = MAP_TYPE_ROUTE;
+    ScriptContext_Init();
+    RtcCalcLocalTimeOffset(1, 0, 0, 0);
+
+    if (scripted)
+    {
+        StringCopy(gStringVar4, message);
+        StartMatchCallFromScript(gStringVar4);
+    }
+    else
+    {
+        FlagSet(FLAG_HAS_MATCH_CALL);
+        // This pair wants a rematch on the player's route. The test build has no party or name for other trainers.
+        EXPECT(ContactRegister(&gContactProfile, TRAINER_AMY_AND_LIV_1));
+        contact = ContactFind(&gContactProfile, TRAINER_AMY_AND_LIV_1);
+        gMapHeader.regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(gContactProfile.contacts[contact].mapGroup, gContactProfile.contacts[contact].mapNum)->regionMapSectionId;
+        gSaveBlock1Ptr->trainerRematches[contact] = 1;
+        gSaveBlock1Ptr->calls.waiting = contact + 1;
+        LockPlayerFieldControls();
+        EXPECT(!WalkUntilCall()); // A script has the controls
+        UnlockPlayerFieldControls();
+        EXPECT(WalkUntilCall());
+        EXPECT(ArePlayerFieldControlsLocked());
+        StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("JAKE")); // The messages name the player
+        gStringVar4[0] = EOS;
+    }
+
+    Phone(300, 0);
+    EXPECT(IsMatchCallTaskActive()); // It rings until a button is pressed
+    Phone(300, key);
+    EXPECT_EQ(IsMatchCallTaskActive(), answered); // A message waits for a button, a declined call is over
+    EXPECT_EQ(gStringVar4[0] != EOS, answered);
+    for (u32 i = 0; i < 100 && IsMatchCallTaskActive(); i++)
+        Phone(30, A_BUTTON);
+    EXPECT(!IsMatchCallTaskActive());
+    EXPECT(!ArePlayerFieldControlsLocked());
+
+    if (!scripted)
+    {
+        // Both ways the call is over, and the next one waits for the cooldown, also after a reload
+        EXPECT_EQ(gSaveBlock1Ptr->calls.waiting, 0);
+        EXPECT(!WalkUntilCall());
+        next = gSaveBlock1Ptr->calls.next;
+        ContactRegister(&sEast, 20);
+        Reload();
+        EXPECT_EQ(gSaveBlock1Ptr->calls.next, next);
+        EXPECT_EQ(gSaveBlock1Ptr->calls.waiting, 0);
+        EXPECT_EQ(ContactCall(&sEast, &gSaveBlock1Ptr->calls, next - 1, 0, TRUE), CONTACT_NONE);
+        EXPECT_EQ(ContactCall(&sEast, &gSaveBlock1Ptr->calls, next, 0, TRUE), 1);
+    }
+    memset(gObjectEvents, 0, sizeof(gObjectEvents));
+    ResetTasks();
+    FreeAllOverworldWindowBuffers();
+    gMapHeader = map;
+    *gSaveBlock1Ptr = *backup;
+    Free(backup);
 }

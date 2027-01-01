@@ -1,7 +1,7 @@
 {
   "id": "emerald",
-  "saveId": "emerald-v7",
-  "saveSchema": 6,
+  "saveId": "emerald-v8",
+  "saveSchema": 7,
   "title": "Emerald",
   "world": "Hoenn",
   "adapter": "emerald",

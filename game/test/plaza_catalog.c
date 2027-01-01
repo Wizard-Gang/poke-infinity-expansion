@@ -406,7 +406,7 @@ TEST("Plaza roster fixtures stage exactly as the catalog rules predict")
 
 TEST("Plaza save schema 0 keeps the E01 layout")
 {
-    EXPECT_EQ(SAVE_SCHEMA, 6);
+    EXPECT_EQ(SAVE_SCHEMA, 7);
     EXPECT_EQ(sizeof(struct Rental), 28);
     EXPECT_EQ(offsetof(struct Rental, reserved), 25);
     EXPECT_EQ(sizeof(struct RentalTeam), 180);

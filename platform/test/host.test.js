@@ -355,7 +355,7 @@ function storyCheckout(t) {
     writeFileSync(name + '.manifest.json', readFileSync(name + '.json', 'utf8').replace('REVISION', revision));
     if (name === 'pokeemerald-host') writeFileSync(name + '.catalog.json', '{}');
   `);
-  const { layouts: [saveLayoutSha256], schema } = JSON.parse(readFileSync('profiles/saves/gen1-frlg-v2.json'));
+  const { layouts: [saveLayoutSha256], schema } = JSON.parse(readFileSync('profiles/saves/gen1-frlg-v3.json'));
   const pins = {}, roms = {};
   for (const [i, artifact] of ['pokefirered-host', 'pokeemerald-host'].entries()) {
     const { manifest, rom } = sample(7935);
@@ -367,7 +367,7 @@ function storyCheckout(t) {
     roms[artifact] = rom;
     pins[artifact] = { revision, romSha256: sha(rom), manifestSha256: sha(text(revision)), save: {} };
     writeFileSync(join(root, 'profiles', artifact + '.json'), JSON.stringify({
-      id: 'gen1-frlg', saveId: 'gen1-frlg-v2', saveSchema: schema.value, title: 'FireRed and LeafGreen', world: 'Kanto', adapter: 'emerald',
+      id: 'gen1-frlg', saveId: 'gen1-frlg-v3', saveSchema: schema.value, title: 'FireRed and LeafGreen', world: 'Kanto', adapter: 'emerald',
       artifact, handoff: artifact,
     }));
   }
@@ -409,7 +409,7 @@ test('a story cartridge is built from game/ at this commit, and packaged without
   assert.deepEqual(gunzipSync(readFileSync(join(root, 'dist/game.gz'))), roms[story]);
   assert.deepEqual([build.hash, build.revision], [sha(roms[story]), first]);
   assert.ok(build.code.startsWith(first));
-  assert.deepEqual([build.title, build.world, build.saveSchema, build.trainers], ['FireRed and LeafGreen', 'Kanto', 6, []]);
+  assert.deepEqual([build.title, build.world, build.saveSchema, build.trainers], ['FireRed and LeafGreen', 'Kanto', 7, []]);
   assert.ok(!('plaza' in build) && !('catalogHash' in build));
   assert.equal(readFileSync(join(root, 'plaza.gen.json'), 'utf8'), 'null\n');
   assert.equal(readFileSync(join(root, 'world.gen.json'), 'utf8'), '[]\n');

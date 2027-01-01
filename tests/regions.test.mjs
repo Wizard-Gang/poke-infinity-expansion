@@ -61,7 +61,7 @@ test('this repository describes every engine target', () => {
   assert.deepEqual(Object.keys(games), ['emerald', 'firered', 'heartgold', 'platinum']);
   assert.deepEqual(repository.targets.heartgold.defines, ['EMERALD', 'HEARTGOLD']);
   assert.deepEqual(repository.targets.platinum.defines, ['EMERALD', 'PLATINUM']);
-  assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v7', 'gen1-frlg-v2', undefined, undefined]);
+  assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v8', 'gen1-frlg-v3', undefined, undefined]);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_CRIES), ['TRUE', 'TRUE', 'FALSE', 'FALSE']);
   assert.throws(() => readTargets('BUILD_NAME ?= one\nifeq (one, $(or $(BUILD), $(MAKECMDGOALS)))\n    BUILD_NAME := one\n'), /repeated build target one/);
   assert.deepEqual(readMapSets('nothing'), {});

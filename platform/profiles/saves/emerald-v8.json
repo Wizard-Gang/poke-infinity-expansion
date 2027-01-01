@@ -5,7 +5,7 @@
   "sectorSize": 4096,
   "checksumSize": 4084,
   "signature": "0x08012025",
-  "schema": { "sector": 0, "offset": 144, "value": 6 },
+  "schema": { "sector": 0, "offset": 144, "value": 7 },
   "cartridge": { "sector": 0, "offset": 146, "value": 3 },
-  "layouts": ["a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019"]
+  "layouts": ["080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579"]
 }

@@ -104,10 +104,13 @@ test('another schema is refused in the label and inside the save, and so is an u
 
 test('saves of earlier formats stay apart from the new ones', async () => {
   // Schema 4 is from before a save held its cartridge ID. In schema 5 each game had a layout of its own.
+  // Schema 6 is the shared layout before it held the calls.
   const formats = [
     ['emerald', 'emerald-v5', 4, 0, '3162119ec2b855d936c91066e54822a762cd82ae9053ed25649e10cf61f66025'],
     ['emerald', 'emerald-v6', 5, targets.emerald.cartridge, 'b666598f00fa7e0e4ca5d4a5132255749f1b47838ee3a52b616affe6edd21d13'],
     ['firered', 'gen1-frlg', 5, targets.firered.cartridge, '169a74055d633bf42a157ac640b33933bb0851ba79ef26c8b08f0ed0a482b7a2'],
+    ['emerald', 'emerald-v7', 6, targets.emerald.cartridge, 'a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019'],
+    ['firered', 'gen1-frlg-v2', 6, targets.firered.cartridge, 'a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019'],
   ];
   for (const [name, slot, saveSchema, cartridge, saveLayoutSha256] of formats) {
     const now = targets[name], { saveId } = now, earlier = { hash: 'c'.repeat(64), saveId: slot, saveSchema, saveLayoutSha256 };
@@ -147,7 +150,7 @@ const sizes = { emerald: { 1: 18112, 3: 1412 }, firered: { 1: 15880, 3: 1272 },
 const capacity = { 1: 7 * 3968, 3: 17 * 116 };
 
 test('the shared format gives every stored byte of both games one place', () => {
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   for (const name of ['emerald', 'firered', 'common']) for (const block of [1, 3]) {
     let end = 0;
     for (const { at, size } of rows.map(row => row[name]).filter(part => part?.block === block).sort((a, b) => a.at - b.at)) {
@@ -159,7 +162,7 @@ test('the shared format gives every stored byte of both games one place', () => 
   }
   for (const { field, rule, emerald, firered, common } of rows) {
     for (const old of [emerald, firered].filter(Boolean)) assert.ok(old.size <= common.size, field);
-    assert.equal(rule, !emerald ? 'New for Emerald, zeros' : emerald.size !== firered.size ? 'Larger for FireRed' : 'Same field', field);
+    assert.equal(rule, !emerald && !firered ? 'New in schema 7, zeros' : !emerald ? 'New for Emerald, zeros' : emerald.size !== firered.size ? 'Larger for FireRed' : 'Same field', field);
   }
 });
 

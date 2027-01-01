@@ -1,7 +1,7 @@
 {
   "id": "gen1-frlg",
-  "saveId": "gen1-frlg-v2",
-  "saveSchema": 6,
+  "saveId": "gen1-frlg-v3",
+  "saveSchema": 7,
   "title": "FireRed and LeafGreen",
   "world": "Kanto",
   "adapter": "emerald",
