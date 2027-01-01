@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 
 const root = resolve(import.meta.dirname, '..');
-const hook = join(root, 'tools/hooks/run.sh');
+const hook = join(root, '.agents/hooks/run.sh');
 const scratch = t => {
   const dir = mkdtempSync(join(tmpdir(), 'hooks-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -126,16 +126,16 @@ test('client settings start only files in this repository, from any folder', () 
   const [claude, mcp, codex, hooks] = ['.claude/settings.json', '.mcp.json', '.codex/config.toml', '.codex/hooks.json'].map(read);
   for (const text of [claude, mcp, codex, hooks]) {
     assert.doesNotMatch(text, /\/Users\/|\/home\/|\/opt\/|~\/|[0-9a-f]{32}/);
-    for (const [path] of text.matchAll(/(?:tools|platform)\/[\w./-]+/g)) assert.ok(existsSync(join(root, path)), path);
+    for (const [path] of text.matchAll(/(?:\.agents|tools|platform)\/[\w./-]+/g)) assert.ok(existsSync(join(root, path)), path);
   }
   assert.match(JSON.parse(mcp).mcpServers.pokeinfinity.args[0], /^\$\{CLAUDE_PROJECT_DIR:-\.\}\//);
   assert.match(codex, /git rev-parse --show-toplevel/);
-  assert.ok(JSON.parse(claude).hooks.PreToolUse[0].hooks[0].command.endsWith('tools/hooks/run.sh'));
-  assert.ok(JSON.parse(hooks).hooks.PreToolUse[0].hooks[0].command.includes('tools/hooks/run.sh'));
+  assert.ok(JSON.parse(claude).hooks.PreToolUse[0].hooks[0].command.endsWith('.agents/hooks/run.sh'));
+  assert.ok(JSON.parse(hooks).hooks.PreToolUse[0].hooks[0].command.includes('.agents/hooks/run.sh'));
 });
 
 test('session setup changes nothing on a personal machine', () => {
-  const { status, stdout, stderr } = spawnSync('/bin/sh', [join(root, 'tools/hooks/session-start.sh')], { encoding: 'utf8', env: { PATH: process.env.PATH } });
+  const { status, stdout, stderr } = spawnSync('/bin/sh', [join(root, '.agents/hooks/session-start.sh')], { encoding: 'utf8', env: { PATH: process.env.PATH } });
   assert.deepEqual([status, stdout, stderr], [0, '', '']);
 });
 

@@ -20,4 +20,7 @@
 *.zip
 *.tar*
 .DS_Store
-.claude/settings.local.json
+# Claude Code writes these through the .claude link.
+/.agents/settings.local.json
+/.agents/worktrees/
+/.agents/agent-memory-local/

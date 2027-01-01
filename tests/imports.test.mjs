@@ -30,6 +30,13 @@ test('reject symlinks and submodules, also when listed', () => {
   for (const mode of ['120000', '160000'])
     assert.throws(() => checkFiles([manifest(listed('link', 'main.c')), file('game/link', 'main.c', mode)]), /regular files/);
 });
+test('only the two client folders may be links, and only to .agents', () => {
+  assert.equal(checkFiles(['.claude', '.codex'].map(path => file(path, '.agents', '120000'))), 0);
+  for (const target of ['/etc', '../.agents', '.agents/', 'tools'])
+    assert.throws(() => checkFiles([file('.claude', target, '120000')]), /must lead to/);
+  for (const path of ['.cursor', 'game/.claude', '.claude/skills', '.agents'])
+    assert.throws(() => checkFiles([file(path, '.agents', '120000')]), /regular files/);
+});
 test('a reviewed digest never excuses a credential', () => {
   for (const secret of ['ghp_' + 'a'.repeat(36), '-----BEGIN ' + 'PRIVATE KEY-----', 'AKIA' + 'A'.repeat(16)])
     for (const bytes of [Buffer.from(secret), Buffer.from('\0' + secret)])

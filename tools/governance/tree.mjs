@@ -6,6 +6,11 @@ export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const secret = /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}/;
 const isManifest = path => importRoots.some(root => path === root + '/' + manifestName);
 
+// The only links that may be tracked. Claude Code and Codex read their own folder names, and both lead to .agents.
+const clientLinks = ['.claude', '.codex'];
+export const isClientLink = (path, mode) => mode === '120000' && clientLinks.includes(path);
+export const clientLinkTarget = '.agents';
+
 // Why a file needs its own reviewed digest, or null when the ordinary checks cover it.
 export function reviewReason(path, bytes) {
   if (bytes.length > MiB) return 'Oversized input';
@@ -27,6 +32,10 @@ export function checkFiles(files) {
   const used = new Set();
   for (const { path, mode, bytes } of files) {
     validatePath(path);
+    if (isClientLink(path, mode)) {
+      requireThat(bytes.toString() === clientLinkTarget, 'Client link must lead to ' + clientLinkTarget + ': ' + path);
+      continue;
+    }
     requireThat(['100644', '100755'].includes(mode), 'Only regular files may be tracked: ' + path);
     // Review of a digest never excuses a credential.
     requireThat(!secret.test(bytes.toString('latin1')), 'Possible secret in ' + path);
