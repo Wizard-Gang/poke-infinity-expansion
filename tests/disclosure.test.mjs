@@ -63,6 +63,17 @@ test('the index wins over an unstaged cleanup or an unstaged edit', t => {
 
 });
 
+test('the contributor contract stays required, including the agent entry point', t => {
+  const { git, check } = fixture(t);
+  check();
+  for (const file of ['AGENTS.md', 'CONTRIBUTING.md', 'docs/contracts/README.md', '.github/pull_request_template.md']) {
+    git(['rm', '-q', '--cached', '--', file]);
+    check(/Missing contributor contract/);
+    git(['add', '--', file]);
+  }
+  check();
+});
+
 test('the issue form is read from the same snapshot', t => {
   const { stage, write, check } = fixture(t);
   stage(form, marker);
@@ -149,6 +160,17 @@ test('reject links even when the working copy is regular', t => {
   git(['update-index', '--add', '--cacheinfo', '120000,' + oid + ',link']);
   write('link', 'safe');
   check(/Links and submodules/);
+});
+
+test('the two client links pass only with their exact target', t => {
+  const { git, check } = fixture(t);
+  const link = (path, target) => git(['update-index', '--add', '--cacheinfo', '120000,' + git(['hash-object', '-w', '--stdin'], target) + ',' + path]);
+  for (const path of ['.claude', '.codex']) link(path, '.agents');
+  check();
+  check(undefined, '--privacy-only');
+  link('.codex', marker);
+  check(/Links and submodules/);
+  check(/Links and submodules/, '--privacy-only');
 });
 
 test('unmerged index entries block disclosure review', t => {

@@ -561,3 +561,10 @@ void PlazaLeave(void)
 {
     gSpecialVar_Result = !PlazaBusy() && PlazaCheckOut();
 }
+
+#if TESTING
+u32 PlazaStock(u32 counter, u32 group, u16 *items)
+{
+    return Stock(counter, group, items);
+}
+#endif
