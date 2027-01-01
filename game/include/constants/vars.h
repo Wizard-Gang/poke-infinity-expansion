@@ -289,6 +289,8 @@
 #define VARS_END                                         (RESERVED_VARS_START + NUM_RESERVED_VARS - 1)
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 
+#include "constants/vars_johto.h"
+
 #endif
 
 #define SPECIAL_VARS_START            0x8000

@@ -902,6 +902,12 @@ string generate_layout_headers_text(Json layouts_data) {
     return text.str();
 }
 
+// The layouts of later regions stand last, and a game without them leaves their rows out.
+bool is_later_region_layout(const Json &layout) {
+    string layout_version = json_to_string(layout, "layout_version", true);
+    return !layout_version.empty() && layout_version != "emerald" && layout_version != "frlg";
+}
+
 string generate_layouts_table_text(Json layouts_data) {
     ostringstream text;
 
@@ -910,15 +916,22 @@ string generate_layouts_table_text(Json layouts_data) {
     text << "\t.align 2\n"
          << json_to_string(layouts_data, "layouts_table_label") << "::\n";
 
+    string skipped;
     for (auto &layout : layouts_data["layouts"].array_items()) {
         if (!std::filesystem::exists(json_to_string(layout, "border_filepath")))
             continue;
         if (!is_layout_built(layout)) {
-            text << "\t.4byte NULL\n";
+            if (is_later_region_layout(layout)) {
+                skipped += "\t.4byte NULL\n";
+            } else {
+                text << skipped << "\t.4byte NULL\n";
+                skipped.clear();
+            }
         } else {
             string layout_name = json_to_string(layout, "name", true);
             if (layout_name.empty()) layout_name = "NULL";
-            text << "\t.4byte " << layout_name << "\n";
+            text << skipped << "\t.4byte " << layout_name << "\n";
+            skipped.clear();
         }
     }
 
