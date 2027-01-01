@@ -5,7 +5,8 @@ import { fields, readDescriptions, readMapSets, readRepository, readTargets, res
 
 // Two made-up regions with one target each. Duo stands for a combined build of two games. They reserve no ID.
 const values = { GAME_REGION: 'REGION_TEST', GAME_START_MAP: 'MAP_TEST_ROOM', GAME_START_X: '-1', GAME_START_Y: '4',
-  GAME_START_IN_TRUCK: 'FALSE', GAME_START_HEAL: 'HEAL_LOCATION_TEST', GAME_DEX_ENDS_AT_DEOXYS: 'FALSE', GAME_HAS_CRIES: 'TRUE' };
+  GAME_START_IN_TRUCK: 'FALSE', GAME_START_HEAL: 'HEAL_LOCATION_TEST', GAME_DEX_ENDS_AT_DEOXYS: 'FALSE', GAME_HAS_CRIES: 'TRUE',
+  GAME_HAS_TIME_ENCOUNTERS: 'FALSE' };
 const block = (word, define, more = {}) => '#' + word + ' defined(' + define + ')\n' + Object.entries({ ...values, ...more })
   .filter(([, value]) => value !== null).map(([name, value]) => '    #define ' + name + ' ' + value + ' // Why.\n').join('');
 const header = (sun = {}, duo = {}) => block('if', 'DUO', { GAME_REGION: 'REGION_DUO', GAME_START_MAP: 'MAP_TEST_HUT', ...duo }) + block('elif', 'SUN', sun) + '#else\n    #error "None"\n#endif\n';
@@ -63,6 +64,7 @@ test('this repository describes every engine target', () => {
   assert.deepEqual(repository.targets.platinum.defines, ['EMERALD', 'PLATINUM']);
   assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v7', 'gen1-frlg-v2', undefined, undefined]);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_CRIES), ['TRUE', 'TRUE', 'FALSE', 'FALSE']);
+  assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_TIME_ENCOUNTERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.throws(() => readTargets('BUILD_NAME ?= one\nifeq (one, $(or $(BUILD), $(MAKECMDGOALS)))\n    BUILD_NAME := one\n'), /repeated build target one/);
   assert.deepEqual(readMapSets('nothing'), {});
 });
@@ -73,5 +75,6 @@ test('the engine reads the description where a new game starts', () => {
     ['overworld', ['GAME_START_IN_TRUCK']], ['pokedex', ['GAME_DEX_ENDS_AT_DEOXYS']]])
     for (const field of used) assert.match(source(file), new RegExp('\\b' + field + '\\b'), file + ' does not use ' + field);
   assert.match(readFileSync(new URL('../game/include/config/pokemon.h', import.meta.url), 'utf8'), /^#define P_CRIES_ENABLED +GAME_HAS_CRIES\b/m);
+  assert.match(readFileSync(new URL('../game/include/config/overworld.h', import.meta.url), 'utf8'), /^#define OW_TIME_OF_DAY_ENCOUNTERS +GAME_HAS_TIME_ENCOUNTERS\b/m);
   for (const file of ['new_game', 'overworld', 'pokedex']) assert.doesNotMatch(source(file), /\bIS_HGSS\b/);
 });

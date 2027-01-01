@@ -81,5 +81,5 @@ TEST("Clock schedules coalesce missed days and Sundays without replay across slo
     EXPECT_EQ(weeks, 2);
     EXPECT_EQ(reloaded, 24);
     EXPECT_EQ(second, 6);
-    EXPECT_EQ(ClockEncounter(&gClockProfile, TIME_NIGHT), TIME_OF_DAY_DEFAULT);
+    EXPECT_EQ(ClockEncounter(&gClockProfile, TIME_NIGHT), GAME_HAS_TIME_ENCOUNTERS ? TIME_NIGHT : TIME_OF_DAY_DEFAULT);
 }
