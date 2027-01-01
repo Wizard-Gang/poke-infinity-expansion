@@ -1182,11 +1182,8 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
-#if IS_HGSS
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("JOHTO region's POKéDEX"),   COMPOUND_STRING("JOHTO DEX")},
-#else
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
-#endif
+    [DEX_MODE_HOENN]    = {GAME_REGION == REGION_JOHTO ? COMPOUND_STRING("JOHTO region's POKéDEX") : COMPOUND_STRING("HOENN region's POKéDEX"),
+                           GAME_REGION == REGION_JOHTO ? COMPOUND_STRING("JOHTO DEX") : COMPOUND_STRING("HOENN DEX")},
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
     {},
 };
