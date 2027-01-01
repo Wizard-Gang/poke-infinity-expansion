@@ -39,7 +39,7 @@ function fixture() {
     async list(path) {
       if (path === '/issues?state=open') return structuredClone(issues.filter(i => i.state === 'open'));
       if (path === '/pulls?state=open') return structuredClone(pulls);
-      if (path === '/pulls/9/reviews') return structuredClone(state.reviews);
+      if (path === '/pulls/29/reviews') return structuredClone(state.reviews);
       if (path === '/branches') return structuredClone(branches);
       const match = /^\/issues\/(\d+)\/comments$/.exec(path);
       if (match) return structuredClone(notes.get(Number(match[1])));
