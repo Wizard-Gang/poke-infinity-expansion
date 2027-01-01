@@ -67,7 +67,7 @@ function checkRecords(attempts, tags) {
     requireThat(['verified', 'failed'].includes(state), 'Release attempt ' + id + ' has no final result. Settle it first');
     if (state !== 'verified') continue;
     const tag = tags.find(tag => tag.version === version);
-    requireThat(tag, 'The tag of the verified release ' + version + ' is pending. Create it before preparing another release (#27)');
+    requireThat(tag, 'The tag of the verified release ' + version + ' is pending. Create it before preparing another release. See docs/tag-safeguards.md');
     requireThat(tag.sha === commit, 'The tag ' + version + ' names another commit than its verified release');
   }
 }

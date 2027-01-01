@@ -1,4 +1,4 @@
-// Ties one publish to the RELEASE issue, to the preparation run that froze the commit (#21) and to its GitHub record (#23).
+// Ties one publish to the RELEASE issue, to the preparation run that froze the commit and to its GitHub record.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

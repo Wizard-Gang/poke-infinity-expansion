@@ -8,7 +8,7 @@ This public repository holds the full source of both supported games and the pla
 
 - The game source with the art, sound, text and maps from the original games that the build needs, and the three small programs it embeds (`game/data/mb_berry_fix.gba`, `mb_colosseum.gba` and `mb_ereader.gba`).
 - The browser client, the service source and their tests. Account identifiers, credentials and trainer saves stay out.
-- The same kinds of material from the DS games that are being ported: HeartGold and SoulSilver, Diamond, Pearl and Platinum, and Black and White. Issue #224 records the product decision. Every file must be one that a build in this repository uses.
+- The same kinds of material from the DS games that are being ported: HeartGold and SoulSilver, Diamond, Pearl and Platinum, and Black and White. This is a product decision. Every file must be one that a build in this repository uses.
 - Material adapted from the HnS fork for HeartGold and SoulSilver, under the same conditions. Credit its authors, and the sources that it credits, in the same change.
 
 Nothing from any other original game may be added without a new product decision on an issue. Original cartridge images, built ROMs and saves never belong here. Tools and settings that reach private storage of original games stay out, and so do details about private sources.

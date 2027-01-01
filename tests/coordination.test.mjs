@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { reconcile, renderRecord } from '../tools/governance/record.mjs';
 import { claim, next, verifyWriter } from '../tools/coordination/dispatch.mjs';
+import { scope } from '../tools/coordination/queue.mjs';
 
 const base = 'a'.repeat(40);
 const writer = { id: 24, login: 'writer', type: 'User' };
@@ -197,6 +198,12 @@ test('dependencies must be completed and paths must be unambiguous', async () =>
   assert.equal(await next(f.gh), null);
   f.work.state_reason = 'completed';
   assert.equal((await next(f.gh)).issue, 11);
+});
+
+test('a dependency may use every number that fits an issue ID', () => {
+  const needs = value => scope(fixture().add(11, 'docs/', 'P0', value)).needs;
+  assert.deepEqual(needs('#9999, #10000, #99999'), [9999, 10000, 99999]);
+  for (const value of ['#0', '#00042', '#100000', '42']) assert.throws(() => needs(value), /issue dependencies/);
 });
 
 test('workflow serializes requests and runs trusted code without scheduling agents', () => {

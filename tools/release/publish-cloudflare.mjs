@@ -54,7 +54,7 @@ export function cloudflare({ account, service, token, players, fetch = globalThi
       const [active, online] = await Promise.all([liveVersion(), players().catch(() => null)]);
       return { active, players: Number.isSafeInteger(online) ? online : null };
     },
-    // For the live check and the rollback plan (#25). These three only read.
+    // For the live check and the rollback plan. These three only read.
     active: async () => Promise.all((await deployed()).map(async ({ version_id: version, percentage }) => ({ version, percentage, digest: attached(await versionOf(version)).digest }))),
     service: async version => attached(await versionOf(version)).service,
     // The versions that can still be activated, newest first.
@@ -115,7 +115,7 @@ export function cloudflare({ account, service, token, players, fetch = globalThi
         // The site files are new, so their binding is not taken from the live version.
         bindings: live.map(({ name, type }) => type === 'assets' ? { name, type } : { name, type: 'inherit', version_id: destination.version }),
         assets: { jwt: completion, config: assets },
-        // The check of the live site (#25) reads both digests back.
+        // The check of the live site reads both digests back.
         annotations: { 'workers/tag': digest.slice(0, 12), 'workers/message': 'Package ' + digest + ', service ' + serviceDigest } }) });
       return id;
     },

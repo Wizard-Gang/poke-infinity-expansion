@@ -204,7 +204,7 @@ async function setup(t) {
   const [emerald] = Object.values(targets), rom = Buffer.from('old game');
   const build = { id: emerald.game, title: 'old', code: hash('old'), hash: sha256(rom), size: rom.length, saveId: 'old-slot', saveSchema: emerald.saveSchema, saveLayoutSha256: emerald.saveLayoutSha256, others: [] };
   p.old = { 'index.html': Buffer.from('old page'), 'style.css': Buffer.from('a{}'), 'game.gz': gzipSync(rom), 'build.json': Buffer.from(JSON.stringify(build)) };
-  // The earlier publisher names files by another rule, so the provider asks again for one that did not change (#137).
+  // The earlier publisher names files by another rule, so the provider asks again for one that did not change.
   const oldName = (name, bytes) => sha256('earlier ' + name + bytes).slice(0, 32);
   for (const [name, bytes] of Object.entries(p.old)) world.stored.set(oldName(name, bytes), bytes);
   world.active = p.before = world.add({ code: 'old code', message: 'Older', files: Object.fromEntries(Object.entries(p.old).map(([name, bytes]) => [name, oldName(name, bytes)])) });
@@ -263,7 +263,7 @@ async function deliver(p, version, options) {
   p.world.requests.length = p.world.bytes = 0;
   await r.approve();
   assert.equal(await r.publish(), 'live');
-  // What a finished release changes for the next one. Its tag is created by hand here (#27).
+  // What a finished release changes for the next one. Its tag is created by hand here.
   p.live = version;
   p.tags = [{ version, sha: r.frozen.sha }, ...p.tags];
   return r;

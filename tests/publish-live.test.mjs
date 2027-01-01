@@ -1,4 +1,4 @@
-// A release and the way back from it with the real live check, rollback plan (#25) and attempt record (#23). GitHub, the
+// A release and the way back from it with the real live check, rollback plan and attempt record. GitHub, the
 // provider and its site are made up, and the packages are only their lists.
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
