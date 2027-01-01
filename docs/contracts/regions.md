@@ -17,7 +17,7 @@ Other parts of a region already have one source. Do not copy them into the descr
 
 | Part | Source |
 | --- | --- |
-| Maps and layouts | `region` in each `map.json`, `layout_version` in `layouts.json` and `rom_maps` in `game/tools/mapjson/mapjson.cpp` |
+| Maps and layouts | `region` in each `map.json`, `layout_version` in `layouts.json` and `rom_maps` in `game/tools/mapjson/mapjson.cpp`. Layouts of a later region go at the end, and a game without them leaves their rows out. |
 | Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
 | Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
 | Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. |
@@ -32,6 +32,10 @@ Games of one pair or trio can share a build. HeartGold and SoulSilver are one co
 Do not add a target or an identity for a single game of a combined build. When the originals contradict each other, the issue that brings the content decides what the build does. Black and White have no decision yet.
 
 One game never loads the save of another. The cartridge ID in the save is what the engine compares, so no two targets may share one.
+
+## The HeartGold / SoulSilver build
+
+`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The first part ends in Cherrygrove City. It covers New Bark Town, Route 29, Cherrygrove City and their buildings. The ways to Routes 27, 30 and 46 stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/7) for the next parts.
 
 ## The Sinnoh build
 

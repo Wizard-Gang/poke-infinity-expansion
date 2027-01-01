@@ -77,7 +77,9 @@
     "gMapGroup_IndoorSevenIslandRoute_Frlg"
   ],
   "region_groups": [
-    "gMapGroup_SinnohTest"
+    "gMapGroup_SinnohTest",
+    "gMapGroup_JohtoTownsAndRoutes",
+    "gMapGroup_JohtoIndoorTowns"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1168,5 +1170,24 @@
   ],
   "gMapGroup_SinnohTest": [
     "SinnohTestRoom"
+  ],
+  "gMapGroup_JohtoTownsAndRoutes": [
+    "NewBarkTown",
+    "Route29",
+    "CherrygroveCity"
+  ],
+  "gMapGroup_JohtoIndoorTowns": [
+    "NewBarkTown_ElmsLab_1F",
+    "NewBarkTown_House1_1F",
+    "NewBarkTown_House2",
+    "NewBarkTown_House3_1F",
+    "NewBarkTown_ElmsLab_2F",
+    "NewBarkTown_House1_2F",
+    "NewBarkTown_House3_2F",
+    "CherrygroveCity_PokemonCenter_1F",
+    "CherrygroveCity_Mart",
+    "CherrygroveCity_House1",
+    "CherrygroveCity_House2",
+    "CherrygroveCity_House3"
   ]
 }

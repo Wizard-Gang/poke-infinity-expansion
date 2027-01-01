@@ -1,5 +1,11 @@
 {
-  "regions": [],
+  "regions": [
+    {
+      "first": "MAPSEC_NEW_BARK_TOWN",
+      "name": "JOHTO",
+      "build": "IS_HGSS"
+    }
+  ],
   "map_sections": [
     {
       "id": "MAPSEC_LITTLEROOT_TOWN",
@@ -1629,6 +1635,30 @@
       "name": "TRAINER HILL",
       "x": 8,
       "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_NEW_BARK_TOWN",
+      "name": "NEW BARK TOWN",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_29",
+      "name": "ROUTE 29",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CHERRYGROVE_CITY",
+      "name": "CHERRYGROVE CITY",
+      "x": 0,
+      "y": 0,
       "width": 1,
       "height": 1
     }

@@ -53,7 +53,7 @@ function definitions(read, target) {
     }
   });
   const files = ['flags', 'vars', 'opponents', 'opponents_frlg', 'save',
-    ...(red ? ['flags_frlg', 'vars_frlg'] : ['flags_kanto', 'flags_johto', 'vars_kanto', 'opponents_johto'])];
+    ...(red ? ['flags_frlg', 'vars_frlg'] : ['flags_kanto', 'flags_johto', 'vars_kanto', 'vars_johto', 'opponents_johto'])];
   for (const file of files) {
     let active = true, condition = null, taken = false;
     rows(read(file)).forEach((line, i) => {
@@ -64,7 +64,8 @@ function definitions(read, target) {
         condition = line;
         active = taken = line === '#if IS_FRLG' && red;
       } else if (line === '#elif IS_HGSS' && condition === '#if IS_FRLG') {
-        active = false; // No audited target is HeartGold.
+        active = !taken && target === 'heartgold';
+        taken ||= active;
       } else if (line === '#elif IS_DPPT' && condition === '#if IS_FRLG') {
         active = !taken && target === 'platinum';
         taken ||= active;
@@ -231,7 +232,7 @@ export function audit(read = header, doc = registry()) {
   const problems = [];
   graphics(read);
   const table = doc.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2, -2).split(' | '));
-  for (const target of ['emerald', 'firered', 'platinum']) {
+  for (const target of ['emerald', 'firered', 'heartgold', 'platinum']) {
     const { entries: active, lookup, defs } = declarations(read, target);
     const limits = table.filter(row => row[0] === target && row.length === fields.length + 1);
     if (limits.length !== 1) throw Error('missing or ambiguous limits for ' + target);
@@ -286,4 +287,4 @@ export function audit(read = header, doc = registry()) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  console.log('Checked ' + audit().length + ' scoped assignments for Emerald, FireRed and Platinum');
+  console.log('Checked ' + audit().length + ' scoped assignments for Emerald, FireRed, HeartGold and Platinum');
