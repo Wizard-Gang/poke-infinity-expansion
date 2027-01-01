@@ -21,7 +21,7 @@ The Sinnoh, Unova and Johto claims below are not in the base yet, except where a
 
 ## TMs
 
-TM numbers follow the order in `include/constants/tms_hms.h`. The base and Emerald / FireRed have TM01 to TM50 only.
+TM numbers follow the order in `include/constants/tms_hms.h`. Every game target has TM01 to TM95 with the same moves; only a Black / White build would differ, as listed below. The item after TM95 has no TM number.
 
 | TMs | Item IDs | Owner | Checked |
 | --- | --- | --- | --- |

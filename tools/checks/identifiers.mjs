@@ -159,7 +159,7 @@ function items(read) {
     entries.push({ target: 'shared', kind: 'item', id, name, source });
   }
   const moves = rows(read('tms_hms'));
-  for (const [kind, start, count, active] of [['TM', 582, 100, 50], ['HM', 682, 8, 8]]) {
+  for (const [kind, start, count, active] of [['TM', 582, 100, 95], ['HM', 682, 8, 8]]) {
     const at = moves.findIndex(line => line.startsWith('#define FOREACH_' + kind + '(F)'));
     const seen = new Set();
     for (let i = 1; i <= count; i++) {
