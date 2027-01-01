@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { completeRelease, liveAttempt, noteAttempt, openAttempt, readAttempts, recordGaps, repairAttempt } from '../tools/release/record.mjs';
@@ -358,3 +358,34 @@ for (const fault of ['before', 'after', 'wrong SHA', 'wrong App', 'hidden actors
     if (fault !== 'failed restore') assert.deepEqual(admin.rules, locked);
   });
 }
+
+// v1.0.0 went live before this repository existed. Only the publishing machine has its record.
+const imported = { attempt: { id: 'v1.0.0-1', version: 'v1.0.0', commit: '062117ba77d2caaf9aaf34056e483acd536c8f88',
+  digest: '2b549ae87a7972683f5a30db00cc1379fdc3bc29cfe80595b6642d34ee16ebfb' }, events: [{ name: 'authorized' }, { name: 'verified' }] };
+const keep = (dir, copy) => writeFileSync(join(dir, copy.attempt.id + '.json'), JSON.stringify(copy));
+
+test('the release from before this repository needs no GitHub record, and the next one replaces it', async t => {
+  const { gh, store, deps } = setup(t), next = { ...second, previous: { version: null, commit: imported.attempt.commit, digest: null } };
+  keep(deps.dir, imported);
+  await assert.rejects(repairAttempt('v1.0.0-1', deps), /stays on this machine only/);
+  await assert.rejects(openAttempt({ ...next, issue: 100, version: 'v1.0.0' }, deps), /Version must advance/);
+  for (const previous of [legacy, null]) await assert.rejects(openAttempt({ ...next, previous }, deps), /release before this repository/);
+  assert.equal(store.writes.length, 0);
+  await succeed(next, deps);
+  assert.deepEqual(await states(gh), ['v1.1.0-1 verified']);
+  assert.deepEqual(JSON.parse(readFileSync(join(deps.dir, 'v1.0.0-1.json'), 'utf8')), imported);
+  await succeed({ ...second, issue: 102, version: 'v1.2.0', commit: hex('f', 40), digest: hex('1'), approval: 'approval-3',
+    previous: { version: 'v1.1.0', commit: next.commit, digest: next.digest } }, deps);
+});
+
+test('no other local record passes as the release from before this repository', async t => {
+  const { attempt, events } = imported;
+  for (const copy of [{ attempt: { ...attempt, commit: hex('a', 40) }, events }, { attempt: { ...attempt, digest: hex('b') }, events },
+    { attempt: { ...attempt, id: 'v1.0.0-2' }, events }, { attempt, events: events.slice(0, 1) }]) {
+    const { store, deps } = setup(t);
+    copy.events = copy.events.map(event => ({ at: '2026-01-01T00:00:00Z', files: 0, bytes: 0, evidence: null, reason: null, ...event }));
+    keep(deps.dir, copy);
+    await assert.rejects(openAttempt({ ...second, previous: legacy }, deps), /Repair the record of v1\.0\.0-\d first/);
+    assert.equal(store.writes.length, 0);
+  }
+});
