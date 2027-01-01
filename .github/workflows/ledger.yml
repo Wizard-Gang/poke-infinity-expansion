@@ -1,0 +1,31 @@
+name: Live issue validation
+on:
+  issues:
+    types: [opened, edited, reopened, assigned, unassigned, labeled, unlabeled, closed]
+  pull_request_target:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  statuses: write
+concurrency:
+  group: record-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    name: reconcile-ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only trusted base code. Never use a PR ref, artifact or cache in this workflow.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Validate current GitHub records
+        env:
+          TRUSTED_PUSHER_IDS: ${{ vars.TRUSTED_PUSHER_IDS }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/governance/ledger.mjs

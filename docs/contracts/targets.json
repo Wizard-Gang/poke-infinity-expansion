@@ -1,0 +1,30 @@
+{
+  "interface": {
+    "major": 1,
+    "minor": 0,
+    "layoutSha256": "5a2c0dd6eecca9399d53543ef315d922fda5db0fbcfd56ec60dbb3ef0c13e8ec"
+  },
+  "size": { "warnBytes": 31457280, "rejectBytes": 32505856 },
+  "targets": {
+    "emerald": {
+      "game": "emerald",
+      "cartridge": 3,
+      "saveId": "emerald-v7",
+      "capabilities": 7935,
+      "catalog": "1.0",
+      "saveSchema": 6,
+      "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+      "tests": ["Host", "Plaza", "Save", "Avatar", "Clock", "Follower", "Badge"]
+    },
+    "firered": {
+      "game": "gen1-frlg",
+      "cartridge": 1,
+      "saveId": "gen1-frlg-v2",
+      "capabilities": 7935,
+      "catalog": null,
+      "saveSchema": 6,
+      "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
+      "tests": ["Host", "Save", "Avatar", "Clock", "Follower", "Badge"]
+    }
+  }
+}

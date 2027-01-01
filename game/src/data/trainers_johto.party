@@ -1,0 +1,4191 @@
+=== TRAINER_JOHTO_COOLTRAINER_MEGAN ===
+Name: MEGAN
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BULBASAUR
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_GROWL
+- MOVE_LEECH_SEED
+- MOVE_TAKE_DOWN
+- MOVE_RAZOR_LEAF
+
+SPECIES_IVYSAUR
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_GIGA_DRAIN
+- MOVE_LEECH_SEED
+- MOVE_POISON_POWDER
+- MOVE_PETAL_DANCE
+
+SPECIES_VENUSAUR
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_PETAL_DANCE
+- MOVE_SLEEP_POWDER
+- MOVE_DOUBLE_EDGE
+- MOVE_LEECH_SEED
+
+=== TRAINER_JOHTO_COOLTRAINER_BLAKE ===
+Name: BLAKE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MAGNETON
+Ability: ABILITY_STURDY
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDERBOLT
+- MOVE_SUPERSONIC
+- MOVE_MAGNET_BOMB
+- MOVE_SCREECH
+
+SPECIES_QUAGSIRE
+Ability: ABILITY_WATER_ABSORB
+Level: 31
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_WATER_GUN
+- MOVE_SLAM
+- MOVE_YAWN
+- MOVE_EARTHQUAKE
+
+SPECIES_EXEGGCUTE
+Level: 31
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_LEECH_SEED
+- MOVE_CONFUSION
+- MOVE_SLEEP_POWDER
+- MOVE_SOLAR_BEAM
+
+=== TRAINER_JOHTO_BIRD_KEEPER_JOSE ===
+Name: JOSE
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_FARFETCHD
+Level: 40
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_BRIAN ===
+Name: BRIAN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MAREEP
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DISCHARGE
+- MOVE_SIGNAL_BEAM
+- MOVE_COTTON_SPORE
+- MOVE_TACKLE
+
+=== TRAINER_JOHTO_PSYCHIC_ELI ===
+Name: ELI
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_STARMIE
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_EXEGGCUTE
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GIRAFARIG
+Level: 34
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_REENA ===
+Name: REENA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_GROWLITHE
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_NIDORINA
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_STARYU
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_SCOTT ===
+Name: SCOTT
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_QWILFISH
+Ability: ABILITY_SWIFT_SWIM
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_GUN
+- MOVE_REVENGE
+- MOVE_ROLLOUT
+- MOVE_POISON_STING
+
+SPECIES_QWILFISH
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_GUN
+- MOVE_REVENGE
+- MOVE_STOCKPILE
+- MOVE_SPIT_UP
+
+SPECIES_SEAKING
+Level: 34
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_FURY_ATTACK
+- MOVE_AQUA_RING
+- MOVE_FLAIL
+- MOVE_WATER_PULSE
+
+=== TRAINER_JOHTO_PSYCHIC_VERNON ===
+Name: VERNON
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_ESPEON
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_JOYCE ===
+Name: JOYCE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_PIKACHU
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_QUICK_ATTACK
+- MOVE_DOUBLE_TEAM
+- MOVE_THUNDERBOLT
+- MOVE_THUNDER_WAVE
+
+SPECIES_BLASTOISE
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_BITE
+- MOVE_AQUA_TAIL
+- MOVE_SURF
+- MOVE_RAIN_DANCE
+
+=== TRAINER_JOHTO_COOLTRAINER_GAVEN ===
+Name: GAVEN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_VICTREEBEL
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_WRAP
+- MOVE_TOXIC
+- MOVE_ACID
+- MOVE_RAZOR_LEAF
+
+SPECIES_KINGLER
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_STOMP
+- MOVE_GUILLOTINE
+- MOVE_PROTECT
+
+SPECIES_FLAREON
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SAND_ATTACK
+- MOVE_QUICK_ATTACK
+- MOVE_BITE
+- MOVE_EMBER
+
+=== TRAINER_JOHTO_COOLTRAINER_JAKE ===
+Name: JAKE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_PARASECT
+Ability: ABILITY_DRY_SKIN
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_LEECH_LIFE
+- MOVE_SPORE
+- MOVE_SLASH
+- MOVE_SWORDS_DANCE
+
+SPECIES_GOLDUCK
+Ability: ABILITY_CLOUD_NINE
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_PSYCHIC
+- MOVE_SCREECH
+- MOVE_WATER_PULSE
+- MOVE_FURY_SWIPES
+
+SPECIES_VAPOREON
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_BITE
+- MOVE_QUICK_ATTACK
+- MOVE_SAND_ATTACK
+- MOVE_SURF
+
+=== TRAINER_JOHTO_COOLTRAINER_JAMIE ===
+Name: JAMIE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_RAPIDASH
+Ability: ABILITY_FLASH_FIRE
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_STOMP
+- MOVE_FIRE_SPIN
+- MOVE_WILL_O_WISP
+- MOVE_AGILITY
+
+SPECIES_FLAAFFY
+Level: 31
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DISCHARGE
+- MOVE_COTTON_SPORE
+- MOVE_THUNDER_WAVE
+- MOVE_CHARGE
+
+=== TRAINER_JOHTO_HIKER_BAILEY ===
+Name: BAILEY
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_CAMPER_TED ===
+Name: TED
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MANKEY
+Ability: ABILITY_ANGER_POINT
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_ERIN ===
+Name: ERIN
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PONYTA
+Ability: ABILITY_FLASH_FIRE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ODDISH
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_DON ===
+Name: DON
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CATERPIE
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CATERPIE
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNGSTER_JOEY ===
+Name: JOEY
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNGSTER_MIKEY ===
+Name: MIKEY
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIDGEY
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_ERIK ===
+Name: ERIK
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MACHOP
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GRAVELER
+Ability: ABILITY_STURDY
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_RYAN ===
+Name: RYAN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_PIDGEOT
+Level: 25
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SAND_ATTACK
+- MOVE_QUICK_ATTACK
+- MOVE_WHIRLWIND
+- MOVE_WING_ATTACK
+
+SPECIES_ELECTABUZZ
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDER_PUNCH
+- MOVE_LIGHT_SCREEN
+- MOVE_SWIFT
+- MOVE_SCREECH
+
+=== TRAINER_JOHTO_HIKER_PARRY ===
+Name: PARRY
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_ONIX
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_KELLY ===
+Name: KELLY
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MARILL
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_WARTORTLE
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_WARTORTLE
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_BLACK_BELT_KENJI ===
+Name: KENJI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MACHOKE
+Level: 28
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_HIKER_TIMOTHY ===
+Name: TIMOTHY
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_DIGLETT
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_EARTH_POWER
+- MOVE_DIG
+- MOVE_SAND_ATTACK
+- MOVE_SUCKER_PUNCH
+
+SPECIES_DUGTRIO
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_EARTH_POWER
+- MOVE_DIG
+- MOVE_SAND_ATTACK
+- MOVE_SUCKER_PUNCH
+
+=== TRAINER_JOHTO_HIKER_MICHAEL ===
+Name: MICHAEL
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 25
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GRAVELER
+Ability: ABILITY_STURDY
+Level: 25
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Ability: ABILITY_STURDY
+Level: 25
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_WADE ===
+Name: WADE
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CATERPIE
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CATERPIE
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WEEDLE
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CATERPIE
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_MIKE ===
+Name: MIKE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DRAGONAIR
+Level: 38
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_PAULO ===
+Name: PAULO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DRATINI
+Level: 35
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_SEADRA
+Ability: ABILITY_SNIPER
+Level: 35
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_DRATINI
+Level: 35
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_LOLA ===
+Name: LOLA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DRATINI
+Level: 35
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_DRAGONAIR
+Level: 37
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_CODY ===
+Name: CODY
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_HORSEA
+Level: 35
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_SEADRA
+Ability: ABILITY_SNIPER
+Level: 37
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_FRAN ===
+Name: FRAN
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SEADRA
+Ability: ABILITY_SNIPER
+Level: 38
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+=== TRAINER_JOHTO_PSYCHIC_PHIL ===
+Name: PHIL
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_NATU
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_LEER
+- MOVE_NIGHT_SHADE
+- MOVE_ME_FIRST
+- MOVE_CONFUSE_RAY
+
+SPECIES_KADABRA
+Level: 29
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_DISABLE
+- MOVE_PSYBEAM
+- MOVE_REFLECT
+- MOVE_CHARGE_BEAM
+
+=== TRAINER_JOHTO_FISHERMAN_EDGAR ===
+Name: EDGAR
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_REMORAID
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_LOCK_ON
+- MOVE_PSYBEAM
+- MOVE_AURORA_BEAM
+- MOVE_BUBBLE_BEAM
+
+SPECIES_REMORAID
+Ability: ABILITY_SNIPER
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_LOCK_ON
+- MOVE_PSYBEAM
+- MOVE_AURORA_BEAM
+- MOVE_BUBBLE_BEAM
+
+=== TRAINER_JOHTO_FISHERMAN_WILTON ===
+Name: WILTON
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GOLDEEN
+Level: 26
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLDEEN
+Level: 26
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SEAKING
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_CYBIL ===
+Name: CYBIL
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MAREEP
+Level: 29
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DISCHARGE
+- MOVE_COTTON_SPORE
+- MOVE_CHARGE
+- MOVE_TACKLE
+
+SPECIES_BELLOSSOM
+Level: 29
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_MEGA_DRAIN
+- MOVE_STUN_SPORE
+- MOVE_ACID
+- MOVE_MAGICAL_LEAF
+
+=== TRAINER_JOHTO_COOLTRAINER_ALLEN ===
+Name: ALLEN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CHARMELEON
+Level: 29
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_EMBER
+- MOVE_SMOKESCREEN
+- MOVE_FIRE_FANG
+- MOVE_SCARY_FACE
+
+SPECIES_MAGNEMITE
+Level: 29
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SPARK
+- MOVE_THUNDER_WAVE
+- MOVE_SUPERSONIC
+- MOVE_METAL_SOUND
+
+=== TRAINER_JOHTO_POKEMANIAC_ZACH ===
+Name: ZACH
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_RHYHORN
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_VANCE ===
+Name: VANCE
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_HOOTHOOT
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEOTTO
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_ABE ===
+Name: ABE
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SPEAROW
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_ROD ===
+Name: ROD
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIDGEY
+Level: 7
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_PIDGEY
+Level: 7
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_SAGE_CHOW ===
+Name: CHOW
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PSYCHIC_MARK ===
+Name: MARK
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_ABRA
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_TELEPORT
+- MOVE_FLASH
+
+SPECIES_ABRA
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_TELEPORT
+- MOVE_FLASH
+
+SPECIES_KADABRA
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_TELEPORT
+- MOVE_KINESIS
+- MOVE_CONFUSION
+
+=== TRAINER_JOHTO_SCHOOL_KID_ALAN ===
+Name: ALAN
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_TANGELA
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PSYCHIC_NATHAN ===
+Name: NATHAN
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_GIRAFARIG
+Level: 26
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNGSTER_ALBERT ===
+Name: ALBERT
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZUBAT
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_LIZ ===
+Name: LIZ
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_NIDORAN_F
+Ability: ABILITY_RIVALRY
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_HENRY ===
+Name: HENRY
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_POLIWAG
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_POLIWAG
+Ability: ABILITY_DAMP
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_JUSTIN ===
+Name: JUSTIN
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAGIKARP
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_RALPH ===
+Name: RALPH
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GOLDEEN
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_CAMPER_ROLAND ===
+Name: ROLAND
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_NIDORAN_M
+Ability: ABILITY_RIVALRY
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNGSTER_GORDON ===
+Name: GORDON
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_WOOPER
+Ability: ABILITY_WATER_ABSORB
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_PETER ===
+Name: PETER
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIDGEY
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEY
+Ability: ABILITY_TANGLED_FEET
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_SPEAROW
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_KOBE ===
+Name: KOBE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DRAGONAIR
+Level: 37
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDER
+- MOVE_SURF
+- MOVE_DRAGON_RAGE
+- MOVE_IRON_TAIL
+
+=== TRAINER_JOHTO_COOLTRAINER_PIPER ===
+Name: PIPER
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_HORSEA
+Ability: ABILITY_SNIPER
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SMOKESCREEN
+- MOVE_LEER
+- MOVE_BRINE
+- MOVE_TWISTER
+
+SPECIES_HORSEA
+Ability: ABILITY_SNIPER
+Level: 33
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SMOKESCREEN
+- MOVE_LEER
+- MOVE_BRINE
+- MOVE_TWISTER
+
+SPECIES_SEADRA
+Ability: ABILITY_SNIPER
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_AGILITY
+- MOVE_LEER
+- MOVE_WATERFALL
+- MOVE_TWISTER
+
+=== TRAINER_JOHTO_TWINS_CLEA_GIL ===
+Name: CLEA & GIL
+Class: Twins Frlg
+Pic: Twins Frlg
+Gender: Female
+Music: Twins
+Double Battle: Yes
+AI: Check Bad Move
+
+SPECIES_DRATINI
+Level: 35
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_THUNDER_WAVE
+- MOVE_TWISTER
+- MOVE_THUNDERBOLT
+- MOVE_HEADBUTT
+
+SPECIES_DRATINI
+Level: 35
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_THUNDER_WAVE
+- MOVE_TWISTER
+- MOVE_SURF
+- MOVE_HEADBUTT
+
+=== TRAINER_JOHTO_SAGE_NICO ===
+Name: NICO
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAGE_EDMOND ===
+Name: EDMOND
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_KIM ===
+Name: KIM
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VULPIX
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_CAMPER_ELLIOT ===
+Name: ELLIOT
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SANDSHREW
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MARILL
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_BROOKE ===
+Name: BROOKE
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIKACHU
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_THUNDER_SHOCK
+- MOVE_GROWL
+- MOVE_QUICK_ATTACK
+- MOVE_DOUBLE_TEAM
+
+=== TRAINER_JOHTO_CAMPER_IVAN ===
+Name: IVAN
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DIGLETT
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZUBAT
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DIGLETT
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_JUGGLER_IRWIN ===
+Name: IRWIN
+Class: Juggler Frlg
+Pic: Juggler Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VOLTORB
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VOLTORB
+Ability: ABILITY_STATIC
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VOLTORB
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VOLTORB
+Ability: ABILITY_STATIC
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_ARNIE ===
+Name: ARNIE
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VENONAT
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_BRYAN ===
+Name: BRYAN
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIDGEY
+Level: 12
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEOTTO
+Level: 14
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_WALT ===
+Name: WALT
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAGMAR
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGMAR
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_TWINS_TORI_TIL ===
+Name: TORI & TIL
+Class: Twins Frlg
+Pic: Twins Frlg
+Gender: Female
+Music: Twins
+Double Battle: Yes
+AI: Check Bad Move
+
+SPECIES_MARILL
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAREEP
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PSYCHIC_GREG ===
+Name: GREG
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_DROWZEE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_HYPNOSIS
+- MOVE_DISABLE
+- MOVE_DREAM_EATER
+
+=== TRAINER_JOHTO_BEAUTY_CALLIE ===
+Name: CALLIE
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CLEFABLE
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_GROWL
+- MOVE_ENCORE
+- MOVE_DOUBLE_SLAP
+- MOVE_METRONOME
+
+SPECIES_WIGGLYTUFF
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SING
+- MOVE_DEFENSE_CURL
+- MOVE_POUND
+- MOVE_DISABLE
+
+=== TRAINER_JOHTO_BEAUTY_KASSANDRA ===
+Name: KASSANDRA
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_WIGGLYTUFF
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SING
+- MOVE_DEFENSE_CURL
+- MOVE_POUND
+- MOVE_DISABLE
+
+SPECIES_CLEFABLE
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_GROWL
+- MOVE_ENCORE
+- MOVE_DOUBLE_SLAP
+- MOVE_METRONOME
+
+=== TRAINER_JOHTO_HIKER_DANIEL ===
+Name: DANIEL
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_ONIX
+Ability: ABILITY_STURDY
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_RUSSEL ===
+Name: RUSSEL
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_BILL ===
+Name: BILL
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KOFFING
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_RAY ===
+Name: RAY
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VULPIX
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_LARRY ===
+Name: LARRY
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_SLOWPOKE
+Ability: ABILITY_OWN_TEMPO
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_ANTHONY ===
+Name: ANTHONY
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_TULLY ===
+Name: TULLY
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_QWILFISH
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_SHANE ===
+Name: SHANE
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_NIDORINA
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NIDORINO
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_BENJAMIN ===
+Name: BENJAMIN
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_DIGLETT
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DUGTRIO
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_CAMPER_SPENCER ===
+Name: SPENCER
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SANDSHREW
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SANDSLASH
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZUBAT
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_TIFFANY ===
+Name: TIFFANY
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CLEFAIRY
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_ENCORE
+- MOVE_SING
+- MOVE_DOUBLE_SLAP
+- MOVE_MINIMIZE
+
+=== TRAINER_JOHTO_POKEMANIAC_BRENT ===
+Name: BRENT
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_NIDORINA
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NIDORINO
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_BECKETT ===
+Name: BECKETT
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_SLOWBRO
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_RON ===
+Name: RON
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_NIDOKING
+Ability: ABILITY_RIVALRY
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_MARVIN ===
+Name: MARVIN
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAGIKARP
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SPLASH
+- MOVE_TACKLE
+
+SPECIES_GYARADOS
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_THRASH
+- MOVE_SURF
+
+SPECIES_MAGIKARP
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SPLASH
+- MOVE_TACKLE
+
+=== TRAINER_JOHTO_SAGE_JIN ===
+Name: JIN
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAGE_NEAL ===
+Name: NEAL
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAGE_TROY ===
+Name: TROY
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_HOOTHOOT
+Ability: ABILITY_KEEN_EYE
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_LASS_KRISE ===
+Name: KRISE
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_ODDISH
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CUBONE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_WILLIAM ===
+Name: WILLIAM
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RAICHU
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SCHOOL_KID_JACK ===
+Name: JACK
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_ODDISH
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VOLTORB
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_BEVERLY ===
+Name: BEVERLY
+Class: Pokefan
+Pic: Pokefan F
+Gender: Female
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SNUBBULL
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_PHILLIP ===
+Name: PHILLIP
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 23
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GRAVELER
+Ability: ABILITY_STURDY
+Level: 25
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_LEONARD ===
+Name: LEONARD
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_GEODUDE
+Ability: ABILITY_STURDY
+Level: 23
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 25
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_ANDREW ===
+Name: ANDREW
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MAROWAK
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAROWAK
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_CALVIN ===
+Name: CALVIN
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_KANGASKHAN
+Ability: ABILITY_SCRAPPY
+Level: 26
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_NICK ===
+Name: NICK
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CHARMANDER
+Level: 26
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_FIRE_FANG
+- MOVE_SMOKESCREEN
+- MOVE_DRAGON_RAGE
+- MOVE_SCARY_FACE
+
+SPECIES_SQUIRTLE
+Level: 26
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_WITHDRAW
+- MOVE_WATER_GUN
+- MOVE_BITE
+- MOVE_CURSE
+
+SPECIES_BULBASAUR
+Level: 26
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_LEECH_SEED
+- MOVE_POISON_POWDER
+- MOVE_SLEEP_POWDER
+- MOVE_RAZOR_LEAF
+
+=== TRAINER_JOHTO_COOLTRAINER_GWEN ===
+Name: GWEN
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_EEVEE
+Level: 26
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_FLAREON
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_VAPOREON
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_JOLTEON
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_EMMA ===
+Name: EMMA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_POLIWHIRL
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_SKIER_DIANA ===
+Name: DIANA
+Class: Skier Johto
+Pic: Cycling Triathlete F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_JYNX
+Level: 29
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_BOARDER_PATTON ===
+Name: PATTON
+Class: Boarder Johto
+Pic: Cycling Triathlete M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SWINUB
+Level: 27
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_SWINUB
+Level: 27
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_1 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 16
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 16
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 16
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 16
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_SCIENTIST_GREGG ===
+Name: GREGG
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_MAGNEMITE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGNEMITE
+Ability: ABILITY_STURDY
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGNEMITE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_ANDRE ===
+Name: ANDRE
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GYARADOS
+Level: 27
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FISHERMAN_RAYMOND ===
+Name: RAYMOND
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAGIKARP
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_ALTON ===
+Name: ALTON
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_IVYSAUR
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_CHARMELEON
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_WARTORTLE
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_LOIS ===
+Name: LOIS
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MAREEP
+Level: 25
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDER_SHOCK
+- MOVE_COTTON_SPORE
+- MOVE_THUNDER_WAVE
+- MOVE_CHARGE
+
+SPECIES_NINETALES
+Level: 25
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_FLAMETHROWER
+- MOVE_QUICK_ATTACK
+- MOVE_CONFUSE_RAY
+- MOVE_NASTY_PLOT
+
+=== TRAINER_JOHTO_LASS_CATHY ===
+Name: CATHY
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_JIGGLYPUFF
+Level: 15
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_JIGGLYPUFF
+Level: 15
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_JIGGLYPUFF
+Level: 15
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_LASS_CARRIE ===
+Name: CARRIE
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_SNUBBULL
+Level: 17
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_SCARY_FACE
+- MOVE_CHARM
+- MOVE_BITE
+- MOVE_LICK
+
+=== TRAINER_JOHTO_BEAUTY_VICTORIA ===
+Name: VICTORIA
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 9
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 13
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_BEAUTY_SAMANTHA ===
+Name: SAMANTHA
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MEOWTH
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_SCRATCH
+- MOVE_GROWL
+- MOVE_BITE
+- MOVE_PAY_DAY
+
+SPECIES_MEOWTH
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_SCRATCH
+- MOVE_GROWL
+- MOVE_BITE
+- MOVE_SLASH
+
+=== TRAINER_JOHTO_YOUNGSTER_SAMUEL ===
+Name: SAMUEL
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SANDSHREW
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SPEAROW
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SPEAROW
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_GINA ===
+Name: GINA
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_HOPPIP
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_HOPPIP
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BULBASAUR
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNGSTER_IAN ===
+Name: IAN
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MANKEY
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_FOCUS_ENERGY
+- MOVE_SCRATCH
+- MOVE_LOW_KICK
+- MOVE_LEER
+
+SPECIES_DIGLETT
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_ASTONISH
+- MOVE_GROWL
+- MOVE_SCRATCH
+- MOVE_SAND_ATTACK
+
+=== TRAINER_JOHTO_CAMPER_TODD ===
+Name: TODD
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_PSYDUCK
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_BRANDON ===
+Name: BRANDON
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SNUBBULL
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAREEP
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_RICHARD ===
+Name: RICHARD
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CHARMELEON
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_NED ===
+Name: NED
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KOFFING
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GROWLITHE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_MEDIUM_GRACE ===
+Name: GRACE
+Class: Medium Johto
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_HAUNTER
+Level: 20
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_HAUNTER
+Level: 20
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_MEDIUM_MARTHA ===
+Name: MARTHA
+Class: Medium Johto
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_GASTLY
+Level: 18
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_HAUNTER
+Level: 20
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_GASTLY
+Level: 20
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_MEDIUM_GEORGINA ===
+Name: GEORGINA
+Class: Medium Johto
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_GASTLY
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_GASTLY
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_GASTLY
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_GASTLY
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_GASTLY
+Level: 16
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_SCHOOL_KID_CHAD ===
+Name: CHAD
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_MR_MIME
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_TOBY ===
+Name: TOBY
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_DODUO
+Ability: ABILITY_EARLY_BIRD
+Level: 16
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_DODUO
+Ability: ABILITY_EARLY_BIRD
+Level: 17
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_DODUO
+Ability: ABILITY_EARLY_BIRD
+Level: 18
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_LASS_DANA ===
+Name: DANA
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Items: ITEM_MOOMOO_MILK
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_FLAAFFY
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_TACKLE
+- MOVE_GROWL
+- MOVE_THUNDER_SHOCK
+- MOVE_THUNDER_WAVE
+
+SPECIES_PSYDUCK
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_GUN
+- MOVE_TAIL_WHIP
+- MOVE_DISABLE
+- MOVE_CONFUSION
+
+=== TRAINER_JOHTO_BEAUTY_VALERIE ===
+Name: VALERIE
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_HOPPIP
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_MEGA_DRAIN
+- MOVE_TAIL_WHIP
+- MOVE_TACKLE
+- MOVE_POISON_POWDER
+
+SPECIES_SKIPLOOM
+Ability: ABILITY_LEAF_GUARD
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_MEGA_DRAIN
+- MOVE_TAIL_WHIP
+- MOVE_TACKLE
+- MOVE_STUN_SPORE
+
+=== TRAINER_JOHTO_SAILOR_HARRY ===
+Name: HARRY
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_WOOPER
+Ability: ABILITY_WATER_ABSORB
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_GUN
+- MOVE_MUD_BOMB
+- MOVE_SLAM
+- MOVE_MUD_SHOT
+
+=== TRAINER_JOHTO_BOARDER_DEANDRE ===
+Name: DEANDRE
+Class: Boarder Johto
+Pic: Cycling Triathlete M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SEEL
+Level: 25
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_DEWGONG
+Level: 26
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_SEEL
+Level: 25
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_BOARDER_GERARDO ===
+Name: GERARDO
+Class: Boarder Johto
+Pic: Cycling Triathlete M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SHELLDER
+Level: 25
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_ICE_SHARD
+- MOVE_SUPERSONIC
+- MOVE_ICICLE_SPEAR
+- MOVE_LEER
+
+SPECIES_CLOYSTER
+Level: 26
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_ICE_SHARD
+- MOVE_AURORA_BEAM
+- MOVE_SUPERSONIC
+- MOVE_TOXIC_SPIKES
+
+SPECIES_SEEL
+Level: 25
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_ICE_SHARD
+- MOVE_AQUA_RING
+- MOVE_ENCORE
+- MOVE_ICY_WIND
+
+=== TRAINER_JOHTO_SKIER_JILL ===
+Name: JILL
+Class: Skier Johto
+Pic: Cycling Triathlete F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_DEWGONG
+Level: 29
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_2 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VENONAT
+Level: 18
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_VENONAT
+Ability: ABILITY_TINTED_LENS
+Level: 18
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_3 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GOLBAT
+Level: 18
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_4 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 17
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_ZUBAT
+Level: 17
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 17
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_HARRISON ===
+Name: HARRISON
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_NIDOKING
+Ability: ABILITY_RIVALRY
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NIDOQUEEN
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SUPER_NERD_MARKUS ===
+Name: MARKUS
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_SLOWPOKE
+Ability: ABILITY_OWN_TEMPO
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_CURSE
+- MOVE_WATER_GUN
+- MOVE_GROWL
+- MOVE_STRENGTH
+
+=== TRAINER_JOHTO_SUPER_NERD_HUGH ===
+Name: HUGH
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_SEADRA
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SMOKESCREEN
+- MOVE_TWISTER
+- MOVE_SURF
+- MOVE_WATERFALL
+
+=== TRAINER_JOHTO_POKEMANIAC_DONALD ===
+Name: DONALD
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_SLOWPOKE
+Ability: ABILITY_OWN_TEMPO
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SLOWPOKE
+Ability: ABILITY_OWN_TEMPO
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SUPER_NERD_TERU ===
+Name: TERU
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_MAGNEMITE
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VOLTORB
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGNEMITE
+Ability: ABILITY_STURDY
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGNEMITE
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEMANIAC_ISSAC ===
+Name: ISSAC
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_LICKITUNG
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_LICK
+- MOVE_SUPERSONIC
+- MOVE_CUT
+
+=== TRAINER_JOHTO_SUPER_NERD_ERIC ===
+Name: ERIC
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_GRIMER
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GRIMER
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_EUGENE ===
+Name: EUGENE
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_POLIWHIRL
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RATICATE
+Ability: ABILITY_GUTS
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KRABBY
+Ability: ABILITY_SHELL_ARMOR
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_DEREK ===
+Name: DEREK
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIKACHU
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_DOUBLE_TEAM
+- MOVE_QUICK_ATTACK
+- MOVE_TAIL_WHIP
+- MOVE_THUNDER_SHOCK
+
+=== TRAINER_JOHTO_POKEFAN_RUTH ===
+Name: RUTH
+Class: Pokefan
+Pic: Pokefan F
+Gender: Female
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIKACHU
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_DOUBLE_TEAM
+- MOVE_QUICK_ATTACK
+- MOVE_TAIL_WHIP
+- MOVE_THUNDER_SHOCK
+
+=== TRAINER_JOHTO_PSYCHIC_NELSON ===
+Name: NELSON
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SLOWPOKE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_TACKLE
+- MOVE_GROWL
+- MOVE_WATER_GUN
+
+SPECIES_SLOWPOKE
+Ability: ABILITY_OWN_TEMPO
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_CURSE
+- MOVE_HEADBUTT
+- MOVE_WATER_GUN
+- MOVE_CONFUSION
+
+=== TRAINER_JOHTO_BUG_CATCHER_AL ===
+Name: AL
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CATERPIE
+Level: 12
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_WEEDLE
+Level: 12
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_BENNY ===
+Name: BENNY
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_WEEDLE
+Level: 7
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_KAKUNA
+Level: 9
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_BEEDRILL
+Level: 12
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_TWINS_AMY_MIMI ===
+Name: AMY & MIMI
+Class: Twins Frlg
+Pic: Twins Frlg
+Gender: Female
+Music: Twins
+Double Battle: Yes
+AI: Check Bad Move
+
+SPECIES_SPINARAK
+Ability: ABILITY_INSOMNIA
+Level: 10
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_LEDYBA
+Ability: ABILITY_EARLY_BIRD
+Level: 10
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_JOSH ===
+Name: JOSH
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PARAS
+Level: 13
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_5 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_6 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATTATA
+Ability: ABILITY_GUTS
+Level: 7
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_ZUBAT
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_ZUBAT
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_7 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_ZUBAT
+Level: 9
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_EKANS
+Level: 11
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_SCIENTIST_ROSS ===
+Name: ROSS
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_KOFFING
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SCIENTIST_MITCH ===
+Name: MITCH
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_DITTO
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_8 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_RATICATE
+Ability: ABILITY_GUTS
+Level: 19
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_TEAM_ROCKET_GRUNT_9 ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_EKANS
+Level: 18
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_WRAP
+- MOVE_LEER
+- MOVE_POISON_STING
+- MOVE_BITE
+
+SPECIES_GLOOM
+Level: 18
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_ABSORB
+- MOVE_SWEET_SCENT
+- MOVE_STUN_SPORE
+- MOVE_SLEEP_POWDER
+
+=== TRAINER_JOHTO_SWIMMER_M_SIMON ===
+Name: SIMON
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_TENTACOOL
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Ability: ABILITY_LIQUID_OOZE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_F_ELAINE ===
+Name: ELAINE
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_STARYU
+Ability: ABILITY_NATURAL_CURE
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_RANDALL ===
+Name: RANDALL
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SHELLDER
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SUPERSONIC
+- MOVE_ICICLE_SPEAR
+- MOVE_WITHDRAW
+- MOVE_TACKLE
+
+SPECIES_WARTORTLE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_RAPID_SPIN
+- MOVE_BITE
+- MOVE_WATER_GUN
+- MOVE_TAIL_WHIP
+
+SPECIES_SHELLDER
+Ability: ABILITY_SKILL_LINK
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SUPERSONIC
+- MOVE_ICICLE_SPEAR
+- MOVE_WITHDRAW
+- MOVE_TACKLE
+
+=== TRAINER_JOHTO_SWIMMER_F_PAULA ===
+Name: PAULA
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_STARYU
+Ability: ABILITY_NATURAL_CURE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHELLDER
+Ability: ABILITY_SKILL_LINK
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_GENTLEMAN_ALFRED ===
+Name: ALFRED
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_NOCTOWL
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_HUEY ===
+Name: HUEY
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_POLIWAG
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_POLIWHIRL
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_CHARLIE ===
+Name: CHARLIE
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SHELLDER
+Ability: ABILITY_SKILL_LINK
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACRUEL
+Ability: ABILITY_LIQUID_OOZE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_GEORGE ===
+Name: GEORGE
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_TENTACOOL
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Ability: ABILITY_LIQUID_OOZE
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_STARYU
+Ability: ABILITY_NATURAL_CURE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_REMORAID
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_BERKE ===
+Name: BERKE
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_QWILFISH
+Level: 23
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_MATTHEW ===
+Name: MATTHEW
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KRABBY
+Level: 23
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_M_RONALD ===
+Name: RONALD
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GYARADOS
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GYARADOS
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_F_KAYLEE ===
+Name: KAYLEE
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GOLDEEN
+Ability: ABILITY_WATER_VEIL
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_PULSE
+- MOVE_HORN_ATTACK
+- MOVE_SUPERSONIC
+- MOVE_PECK
+
+SPECIES_GOLDEEN
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_PULSE
+- MOVE_HORN_ATTACK
+- MOVE_SUPERSONIC
+- MOVE_PECK
+
+SPECIES_SEAKING
+Ability: ABILITY_WATER_VEIL
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_WATER_PULSE
+- MOVE_HORN_ATTACK
+- MOVE_SUPERSONIC
+- MOVE_PECK
+
+=== TRAINER_JOHTO_SWIMMER_F_SUSIE ===
+Name: SUSIE
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PSYDUCK
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SCRATCH
+- MOVE_WATER_GUN
+- MOVE_DISABLE
+- MOVE_CONFUSION
+
+SPECIES_GOLDEEN
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_FLAIL
+- MOVE_WATER_PULSE
+- MOVE_SUPERSONIC
+- MOVE_HORN_ATTACK
+
+=== TRAINER_JOHTO_SWIMMER_F_DENISE ===
+Name: DENISE
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SEEL
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_F_KARA ===
+Name: KARA
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_STARYU
+Ability: ABILITY_NATURAL_CURE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_STARMIE
+Ability: ABILITY_NATURAL_CURE
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SWIMMER_F_WENDY ===
+Name: WENDY
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_HORSEA
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_BUBBLE
+- MOVE_SMOKESCREEN
+- MOVE_LEER
+- MOVE_BUBBLE_BEAM
+
+SPECIES_HORSEA
+Ability: ABILITY_SNIPER
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_FOCUS_ENERGY
+- MOVE_SMOKESCREEN
+- MOVE_LEER
+- MOVE_BUBBLE_BEAM
+
+=== TRAINER_JOHTO_SAILOR_TERRELL ===
+Name: TERRELL
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_POLIWHIRL
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_ROBERTO ===
+Name: ROBERTO
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MACHOP
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_POLIWHIRL
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_KENT ===
+Name: KENT
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KRABBY
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_LEER
+- MOVE_VISE_GRIP
+- MOVE_HARDEN
+
+SPECIES_KRABBY
+Ability: ABILITY_SHELL_ARMOR
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_MUD_SHOT
+- MOVE_VISE_GRIP
+- MOVE_HARDEN
+
+=== TRAINER_JOHTO_BIRD_KEEPER_DENIS ===
+Name: DENIS
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SPEAROW
+Level: 18
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_FEAROW
+Level: 20
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_SPEAROW
+Level: 18
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_BIRD_KEEPER_THEO ===
+Name: THEO
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PIDGEY
+Level: 17
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEY
+Ability: ABILITY_TANGLED_FEET
+Level: 15
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEY
+Level: 19
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEY
+Ability: ABILITY_TANGLED_FEET
+Level: 15
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_PIDGEY
+Level: 15
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_JOHTO_LASS_CONNIE ===
+Name: CONNIE
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_MARILL
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_GENTLEMAN_PRESTON ===
+Name: PRESTON
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GROWLITHE
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GROWLITHE
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_NOLAND ===
+Name: NOLAND
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_BRONZOR
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Ability: ABILITY_STURDY
+Level: 42
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_COOLTRAINER_SHAYE ===
+Name: SHAYE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_JOLTEON
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DOUBLE_KICK
+- MOVE_THUNDERBOLT
+- MOVE_QUICK_ATTACK
+- MOVE_SAND_ATTACK
+
+SPECIES_TANGELA
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ANCIENT_POWER
+- MOVE_STUN_SPORE
+- MOVE_GIGA_DRAIN
+- MOVE_INGRAIN
+
+SPECIES_TAUROS
+Ability: ABILITY_ANGER_POINT
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_TAKE_DOWN
+- MOVE_ZEN_HEADBUTT
+- MOVE_PAYBACK
+- MOVE_SCARY_FACE
+
+=== TRAINER_JOHTO_COOLTRAINER_CAROL ===
+Name: CAROL
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_ELECTRODE
+Ability: ABILITY_STATIC
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDER
+- MOVE_SELF_DESTRUCT
+- MOVE_SWIFT
+- MOVE_RAIN_DANCE
+
+SPECIES_STARMIE
+Ability: ABILITY_NATURAL_CURE
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_RECOVER
+- MOVE_BRINE
+- MOVE_THUNDER
+- MOVE_PSYCHIC
+
+SPECIES_NINETALES
+Level: 43
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_NASTY_PLOT
+- MOVE_FIRE_BLAST
+- MOVE_CONFUSE_RAY
+- MOVE_WILL_O_WISP
+
+=== TRAINER_JOHTO_POKEMANIAC_MORGAN ===
+Name: MORGAN
+Class: Pokemaniac Frlg
+Pic: Pokemaniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_RHYHORN
+Ability: ABILITY_ROCK_HEAD
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RHYDON
+Ability: ABILITY_ROCK_HEAD
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_GENTLEMAN_EDWARD ===
+Name: EDWARD
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_PERSIAN
+Level: 41
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BURGLAR_COREY ===
+Name: COREY
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KOFFING
+Level: 33
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGMAR
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 33
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 38
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_COLIN ===
+Name: COLIN
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_DELIBIRD
+Ability: ABILITY_HUSTLE
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_PRESENT
+- MOVE_AERIAL_ACE
+- MOVE_AVALANCHE
+
+=== TRAINER_JOHTO_TWINS_MEG_PEG ===
+Name: MEG & PEG
+Class: Twins Frlg
+Pic: Twins Frlg
+Gender: Female
+Music: Twins
+Double Battle: Yes
+AI: Check Bad Move
+
+SPECIES_TEDDIURSA
+Ability: ABILITY_QUICK_FEET
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PHANPY
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SUPER_NERD_SHAWN ===
+Name: SHAWN
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_MAGNEMITE
+Ability: ABILITY_STURDY
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MUK @ ITEM_NUGGET
+Level: 41
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGNEMITE
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PSYCHIC_RODNEY ===
+Name: RODNEY
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CHINGLING
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_HYPNO
+Ability: ABILITY_FOREWARN
+Level: 41
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_GEORGIA ===
+Name: GEORGIA
+Class: Pokefan
+Pic: Pokefan F
+Gender: Female
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_FURRET
+Ability: ABILITY_KEEN_EYE
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SENTRET
+Ability: ABILITY_KEEN_EYE
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_POKEFAN_JEREMY ===
+Name: JEREMY
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MEOWTH
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MEOWTH
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MEOWTH
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FIREBREATHER_LYLE ===
+Name: LYLE
+Class: Firebreather Johto
+Pic: Kindler
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KOFFING
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_FLAREON
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KOFFING
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BEAUTY_CASSIE ===
+Name: CASSIE
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_VILEPLUME
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BUTTERFREE
+Level: 42
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_GUITARIST_CLYDE ===
+Name: CLYDE
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_ELECTABUZZ
+Level: 42
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BUG_CATCHER_KEN ===
+Name: KEN
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_ARIADOS
+Ability: ABILITY_INSOMNIA
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PINSIR
+Ability: ABILITY_MOLD_BREAKER
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_PICNICKER_DEBRA ===
+Name: DEBRA
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SEAKING
+Ability: ABILITY_WATER_VEIL
+Level: 41
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_JEFF ===
+Name: JEFF
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAKUHITA
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RATICATE
+Ability: ABILITY_GUTS
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_JUGGLER_FRITZ ===
+Name: FRITZ
+Class: Juggler Frlg
+Pic: Juggler Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MR_MIME
+Ability: ABILITY_FILTER
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_SUBSTITUTE
+- MOVE_PSYCHIC
+- MOVE_ENCORE
+- MOVE_DOUBLE_SLAP
+
+SPECIES_MAGMAR
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_LAVA_PLUME
+- MOVE_FIRE_PUNCH
+- MOVE_CONFUSE_RAY
+- MOVE_FEINT_ATTACK
+
+SPECIES_MACHOKE
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_FOCUS_ENERGY
+- MOVE_KARATE_CHOP
+- MOVE_SEISMIC_TOSS
+- MOVE_REVENGE
+
+=== TRAINER_JOHTO_FISHERMAN_JONAH ===
+Name: JONAH
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_SHELLDER
+Level: 33
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_OCTILLERY
+Ability: ABILITY_SNIPER
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_REMORAID
+Ability: ABILITY_SNIPER
+Level: 33
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CLOYSTER
+Level: 37
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SAILOR_GARRETT ===
+Name: GARRETT
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_KINGLER
+Level: 42
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BLACK_BELT_WAI ===
+Name: WAI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MACHOKE
+Ability: ABILITY_NO_GUARD
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MACHOKE
+Ability: ABILITY_NO_GUARD
+Level: 40
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MEDITITE
+Level: 42
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_JOHTO_SAILOR_KENNETH ===
+Name: KENNETH
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MACHOP
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_POLIWRATH
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SCHOOL_KID_NATE ===
+Name: NATE
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Prefer Baton Pass
+
+SPECIES_LEDIAN
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_EXEGGUTOR
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_SCHOOL_KID_RICKY ===
+Name: RICKY
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_AIPOM @ ITEM_HARD_STONE
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DITTO
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_TEACHER_SHIRLEY ===
+Name: SHIRLEY
+Class: Teacher Johto
+Pic: Pokemon Breeder F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CHATOT
+Ability: ABILITY_TANGLED_FEET
+Level: 43
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_JIGGLYPUFF
+Level: 43
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_BLACK_BELT_LAO ===
+Name: LAO
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_HITMONCHAN
+Ability: ABILITY_IRON_FIST
+Level: 27
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_MACH_PUNCH
+- MOVE_THUNDER_PUNCH
+- MOVE_ICE_PUNCH
+- MOVE_FIRE_PUNCH
+
+=== TRAINER_JOHTO_BLACK_BELT_NOB ===
+Name: NOB
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MACHOP
+Ability: ABILITY_NO_GUARD
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_VITAL_THROW
+- MOVE_FOCUS_ENERGY
+- MOVE_KARATE_CHOP
+- MOVE_SEISMIC_TOSS
+
+SPECIES_MACHOKE
+Ability: ABILITY_NO_GUARD
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_LEER
+- MOVE_KARATE_CHOP
+- MOVE_SEISMIC_TOSS
+- MOVE_ROCK_SLIDE
+
+=== TRAINER_JOHTO_BLACK_BELT_LUNG ===
+Name: LUNG
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_MANKEY
+Level: 23
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+
+SPECIES_MANKEY
+Ability: ABILITY_ANGER_POINT
+Level: 23
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+
+SPECIES_PRIMEAPE
+Ability: ABILITY_ANGER_POINT
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+
+=== TRAINER_JOHTO_COOL_COUPLE_THOM_KAE ===
+Name: THOM & KAE
+Class: Cool Couple Frlg
+Pic: Cool Couple Frlg
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_ELECTABUZZ
+Level: 25
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDERBOLT
+- MOVE_LIGHT_SCREEN
+- MOVE_SWIFT
+- MOVE_THUNDER_WAVE
+
+SPECIES_MAGMAR
+Level: 25
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_FLAMETHROWER
+- MOVE_CONFUSE_RAY
+- MOVE_FEINT_ATTACK
+- MOVE_PROTECT
+
+=== TRAINER_JOHTO_CAMPER_GRANT ===
+Name: GRANT
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SKIPLOOM
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MARILL
+Ability: ABILITY_HUGE_POWER
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_YOUNG_COUPLE_DUFF_EDA ===
+Name: DUFF & EDA
+Class: Young Couple Frlg
+Pic: Young Couple Frlg
+Gender: Male
+Music: Girl
+Double Battle: Yes
+AI: Check Bad Move
+
+SPECIES_ONIX
+Ability: ABILITY_STURDY
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CLOYSTER
+Ability: ABILITY_SKILL_LINK
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_HIKER_DEVIN ===
+Name: DEVIN
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Prefer Highest Damage Move
+
+SPECIES_DUNSPARCE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DUNSPARCE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DUNSPARCE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
