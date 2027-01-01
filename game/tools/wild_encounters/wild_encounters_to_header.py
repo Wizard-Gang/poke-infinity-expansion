@@ -23,11 +23,14 @@ def VersionGuard(shared_label, map_name, heartgold_kanto_maps):
     return "#ifdef EMERALD"
 
 
+# One header serves every game, so the compiler decides per game which hours exist.
+TIME_GUARD = "#if OW_TIME_OF_DAY_ENCOUNTERS"
+
+
 class Config:
     def __init__(self, config_file_name, rtc_constants_file_name, encounters_json_data):
         self.times_of_day = None
         self.mon_types = None
-        self.time_encounters = None
         self.disable_time_fallback = None
         self.time_fallback = None
 
@@ -44,8 +47,6 @@ class Config:
             for line in lines:
                 self.ParseTimeConfig(line)
         
-        if self.time_encounters == None:
-            raise Exception("OW_TIME_OF_DAY_ENCOUNTERS not defined.")
         if self.disable_time_fallback == None:
             raise Exception("OW_TIME_OF_DAY_DISABLE_FALLBACK not defined.")
         if self.time_fallback == None:
@@ -74,10 +75,6 @@ class Config:
                     self.mon_types.append(field_type)
 
     def ParseTimeConfig(self, line):
-        m = re.search(r'#define OW_TIME_OF_DAY_ENCOUNTERS\s+(\w+)', line)
-        if m:
-            self.time_encounters = m.group(1) == "TRUE"
-
         m = re.search(r'#define OW_TIME_OF_DAY_DISABLE_FALLBACK\s+(\w+)', line)
         if m:
             self.disable_time_fallback = m.group(1) == "TRUE"
@@ -164,8 +161,8 @@ class WildEncounterAssembler:
         self.WriteLine(".encounterTypes =", 2)
         self.WriteLine("{", 2)
         for time in self.config.times_of_day:
-            if not self.config.time_encounters and time != self.config.time_fallback:
-                continue
+            if time != self.config.time_fallback:
+                self.WriteLine(TIME_GUARD)
             self.WriteLine(f"[{time}] =", 3)
             self.WriteLine("{", 3)
             for mon_type in self.config.mon_types:
@@ -173,8 +170,22 @@ class WildEncounterAssembler:
                 member_name = member_name[0].lower() + member_name[1:] + "Info"
                 self.WriteLine(f".{member_name} = NULL,", 4)
             self.WriteLine("},", 3)
+            if time != self.config.time_fallback:
+                self.WriteLine("#endif")
         self.WriteLine("},", 2)
         self.WriteLine("},", 1)
+
+    def FindTable(self, encounter_data, time, mon_type):
+        """The table for an hour. An hour without one borrows it, so nothing that reads the header finds an empty map."""
+        times = [time]
+        if not self.config.disable_time_fallback:
+            if time == "TIME_EVENING": # Generation 4 has no evening tables and uses the day's.
+                times.append("TIME_DAY")
+            times.append(self.config.time_fallback)
+        for candidate in times:
+            if mon_type in encounter_data.get(candidate, {}):
+                return encounter_data[candidate][mon_type]
+        return "NULL"
 
     def WritePokemonHeaders(self, headers):
         label = headers["label"]
@@ -194,22 +205,22 @@ class WildEncounterAssembler:
             self.WriteLine(".encounterTypes =", 2)
             self.WriteLine("{", 2)
             for time in self.config.times_of_day:
-                if not self.config.time_encounters and time != self.config.time_fallback:
-                    continue
+                if time != self.config.time_fallback:
+                    self.WriteLine(TIME_GUARD)
                 self.WriteLine(f"[{time}] =", 4)
                 self.WriteLine("{", 4)
                 for mon_type in self.config.mon_types:
                     member_name = mon_type.title().replace("_", "")
                     member_name = member_name[0].lower() + member_name[1:] + "Info"
-                    value = "NULL"
-                    if time in encounter_data and mon_type in encounter_data[time]:
-                        value = encounter_data[time][mon_type]
+                    value = self.FindTable(encounter_data, time, mon_type)
                     if value != "NULL":
                         value = "&" + value
                     self.WriteLine(f".{member_name} = {value},", 5)
 
                 self.WriteLine("},", 3)
-            
+                if time != self.config.time_fallback:
+                    self.WriteLine("#endif")
+
             self.WriteLine("},", 2)
             self.WriteLine("},", 1)
             self.WriteLine(f"#endif")
@@ -256,6 +267,8 @@ class WildEncounterAssembler:
                 guard = VersionGuard(shared_label, map_encounters.get("map"), self.heartgold_kanto_maps)
                 headers["data"][shared_label]["guard"] = guard
                 self.WriteLine(guard)
+                if time != self.config.time_fallback:
+                    self.WriteLine(TIME_GUARD)
                 for mon_type in self.config.mon_types:
                     if mon_type not in map_encounters:
                         headers["data"][shared_label][mon_type] = "NULL"
@@ -268,6 +281,8 @@ class WildEncounterAssembler:
                     mon_array_name = base_label + "_" + mon_type.title().replace("_", "")
                     self.WriteMonInfos(mon_array_name, mons, encounter_rate)
                     headers["data"][shared_label][time][mon_type] = mon_array_name + "Info"
+                if time != self.config.time_fallback:
+                    self.WriteLine("#endif")
                 self.WriteLine(f"#endif")
 
             self.WritePokemonHeaders(headers)

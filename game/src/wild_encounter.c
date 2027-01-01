@@ -500,7 +500,8 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
     if (!gClockProfile.encounters)
         return timeOfDay;
 
-    if (InBattlePike() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    // A map without wild Pokémon has no header to read. The setting keeps the other games' ROMs the same.
+    if ((OW_TIME_OF_DAY_ENCOUNTERS && headerId == HEADER_NONE) || InBattlePike() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
         return OW_TIME_OF_DAY_FALLBACK;
 
     switch (area)
