@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pattern='^(prepare|noop) [1-9][0-9]{0,3} ([0-9a-f]{40}) [0-9a-f]{64} (live-[0-9a-f]{16}|v[0-9]+\.[0-9]+\.[0-9]+)$'
+          pattern='^(prepare|noop) [1-9][0-9]{0,4} ([0-9a-f]{40}) [0-9a-f]{64} (live-[0-9a-f]{16}|v[0-9]+\.[0-9]+\.[0-9]+)$'
           [[ "$RECEIPT" =~ $pattern ]]
           printf 'action=%s\nsha=%s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6

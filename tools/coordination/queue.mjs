@@ -35,7 +35,7 @@ export function scope(issue) {
   requireThat(paths.every(path => /^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[\w.-]+(?:\/[\w.-]+)*\/?$/.test(path)),
     'Expected literal relative paths');
   if (dependencies.join() === 'none') return { paths, needs: [] };
-  requireThat(dependencies.every(item => /^#[1-9]\d{0,3}$/.test(item)), 'Expected issue dependencies');
+  requireThat(dependencies.every(item => /^#[1-9]\d{0,4}$/.test(item)), 'Expected issue dependencies');
   return { paths, needs: dependencies.map(s => Number(s.slice(1))) };
 }
 

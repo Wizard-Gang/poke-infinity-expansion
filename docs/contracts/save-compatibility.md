@@ -1,6 +1,6 @@
 # One save format for every game
 
-The decision from #167 on how Emerald, FireRed / LeafGreen and later targets come to share one save format. It describes schema 6, which every target writes since #168. [Saves and identity](saves.md) describes the slots and when a save is accepted.
+This page records how Emerald, FireRed / LeafGreen and later targets come to share one save format. It describes schema 6, which every target writes. [Saves and identity](saves.md) describes the slots and when a save is accepted.
 
 `tests/contracts.test.mjs` checks the mapping table below against the schema 5 sizes and the recorded layout, and the identity rules with synthetic saves.
 
@@ -59,7 +59,7 @@ This part is the same in both schemas. Numbers are little endian.
 | 4088 | 4 | Signature `0x08012025` |
 | 4092 | 4 | Save counter, equal in all 17 sectors |
 
-A special sector keeps its own checksum. The schema is at offset 144 of SaveBlock2 and the cartridge ID at 146. The avatar ID at 148 stays 0 until #169 gives it a meaning.
+A special sector keeps its own checksum. The schema is at offset 144 of SaveBlock2 and the cartridge ID at 146. The avatar ID at 148 stays 0 until a later change gives it a meaning.
 
 ### Mapping
 
@@ -124,6 +124,6 @@ This is why the cartridge ID, and not the layout, decides who may load a save.
 
 ## Evidence and limits
 
-Compiled with GCC 13.3.1, Emerald, FireRed and HeartGold all give 18172, 3884 and 1412 bytes and the digest `a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019`. #167 found this with a scratch copy of the headers and #168 with the real change. A different digest means that the layout differs from this page.
+Compiled with GCC 13.3.1, Emerald, FireRed and HeartGold all give 18172, 3884 and 1412 bytes and the digest `a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019`. A scratch copy of the headers and the real change both gave these values. A different digest means that the layout differs from this page.
 
 No real save was used. This page authorizes no purge of live data. That belongs to the release or rollback that needs it.
