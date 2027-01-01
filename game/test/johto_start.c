@@ -15,6 +15,7 @@
 #include "test/test.h"
 
 // Run with BUILD=heartgold. The other games have none of these maps.
+#if IS_HGSS
 
 static const struct MapHeader *MapIn(const struct MapHeader *map, u32 direction)
 {
@@ -35,7 +36,6 @@ static bool32 IsLocation(struct WarpData *warp, u32 map, s32 x, s32 y)
 
 TEST("A new Johto game starts in the bedroom in New Bark Town with no story behind it")
 {
-    ASSUME(IS_HGSS);
     NewGameInitData();
 
     EXPECT(IsLocation(&gSaveBlock1Ptr->location, MAP_NEW_BARK_TOWN_HOUSE1_2F, 5, 7));
@@ -54,7 +54,6 @@ TEST("New Bark Town, Route 29 and Cherrygrove City join, and the later routes st
 {
     const struct MapHeader *town, *route, *city;
 
-    ASSUME(IS_HGSS);
     town = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_NEW_BARK_TOWN), MAP_NUM(MAP_NEW_BARK_TOWN));
     route = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_ROUTE29), MAP_NUM(MAP_ROUTE29));
     city = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_CHERRYGROVE_CITY), MAP_NUM(MAP_CHERRYGROVE_CITY));
@@ -76,7 +75,6 @@ TEST("A save in Cherrygrove City loads with the same place, party and progress")
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
     u32 personality;
 
-    ASSUME(IS_HGSS);
     ASSUME(gFlashMemoryPresent);
     backup = Alloc(sizeof(*backup));
     *backup = *gSaveBlock1Ptr;
@@ -124,3 +122,5 @@ TEST("A save in Cherrygrove City loads with the same place, party and progress")
     *gSaveBlock1Ptr = *backup;
     Free(backup);
 }
+
+#endif // IS_HGSS
