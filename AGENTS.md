@@ -2,7 +2,7 @@
 
 > Migration in progress. Keep dispatch, release preparation and publication paused until the new workflow IDs and release records are verified.
 
-Read the [walkthrough #3](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/3) and latest handoffs on [board #2](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/2), then choose work from the [goal board #4](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/4). Keep all three, and the goals under #4, unassigned and open. Work from trusted main in `Wizard-Gang/poke-infinity-expansion`. Verify your authenticated account, permissions, working tree, main SHA and both main runs. Read [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md), [governance](docs/governance.md), [setup](docs/setup.md), the live issue and affected [contracts](docs/contracts/README.md). Check the active hooks and tools before relying on them.
+Read the [walkthrough #3](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and latest handoffs on [board #2](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2), then choose work from the [goal board #4](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/4). Keep all three, and the goals under #4, unassigned and open. Work from trusted main in `Wizard-Gang/pokeinfinity-expansion`. Verify your authenticated account, permissions, working tree, main SHA and both main runs. Read [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md), [governance](docs/governance.md), [setup](docs/setup.md), the live issue and affected [contracts](docs/contracts/README.md). Check the active hooks and tools before relying on them.
 
 ## One action through handoff
 

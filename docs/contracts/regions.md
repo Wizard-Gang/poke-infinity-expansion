@@ -11,7 +11,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_START_IN_TRUCK` | Whether the moving truck scene plays first |
 | `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
-| `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/22) brings them back. |
+| `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 
@@ -35,12 +35,12 @@ One game never loads the save of another. The cartridge ID in the save is what t
 
 ## The HeartGold / SoulSilver build
 
-`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/7) for the next parts.
+`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
 
 Some things differ from HeartGold and SoulSilver for now:
 
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
-- Falkner and the Elder don't give TM51 and TM70. [#19](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/19) numbers the TMs.
+- Falkner and the Elder don't give TM51 and TM70. [#19](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/19) numbers the TMs.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.

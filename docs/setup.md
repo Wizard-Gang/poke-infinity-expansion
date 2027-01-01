@@ -48,7 +48,7 @@ Report the commit, passed and total counts, and any skipped checks. If either th
 
 ## Agent tools
 
-Claude Code reads `.claude/settings.json` and `.mcp.json`. Codex reads `.codex/` once the project is trusted, and its hook must be approved with `/hooks`. Both clients run a local [startup reminder](../tools/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
+Claude Code reads `.claude/settings.json` and `.mcp.json`. Codex reads `.codex/` once the project is trusted, and its hook must be approved with `/hooks`. Both clients run a local [startup reminder](../tools/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
 
 Both clients also configure these tools.
 

@@ -3,7 +3,7 @@ import { liveAttempt } from '../release/record.mjs';
 import { mergedTitle, releaseNotes, requireThat, sections, subject, validateIssue, versionPattern } from './policy.mjs';
 
 export const base = '6694804778164af50bf6ac7722c0af03a1655240';
-export const repository = 'Wizard-Gang/poke-infinity-expansion';
+export const repository = 'Wizard-Gang/pokeinfinity-expansion';
 // The accounts whose approval counts for a High risk change, by GitHub account ID, because a name can change hands.
 // GitHub's own label for a reviewer depends on who asks: a private member of the organization looks like any contributor.
 export const reviewers = new Set([133987671, 268703024]);

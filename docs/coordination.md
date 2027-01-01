@@ -1,12 +1,12 @@
 # Headless coordination
 
-Start with [#3](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/3) and [#2](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/2). Use trusted main and the authenticated writer account. Keep requests, branch work and reviews in separate sessions. A fresh session under the author account cannot approve the PR.
+Start with [#3](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [#2](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2). Use trusted main and the authenticated writer account. Keep requests, branch work and reviews in separate sessions. A fresh session under the author account cannot approve the PR.
 
 ## Find one action
 
 After intake, verification or game checks finish, the read-only **Agent coordination** observer recomputes one suggestion from GitHub. It checks out the default-branch revision of the event, ignores the triggering branch and artifacts, and never assigns or posts. An empty queue produces no message. No timer or worker service is installed.
 
-For a session-specific read, supply the existing GitHub client environment with `GITHUB_REPOSITORY=Wizard-Gang/poke-infinity-expansion` and an authenticated user token in `GITHUB_TOKEN`. Never print the token or pass it to proposed code.
+For a session-specific read, supply the existing GitHub client environment with `GITHUB_REPOSITORY=Wizard-Gang/pokeinfinity-expansion` and an authenticated user token in `GITHUB_TOKEN`. Never print the token or pass it to proposed code.
 
 ```sh
 node tools/coordination/dispatch.mjs next
@@ -29,13 +29,13 @@ Record the analysis in the normal issue fields. Include one Acceptance line per 
 ```text
 Paths: docs/guide.md, tests/example.test.mjs
 Requires: none
-References: [guide](https://github.com/Wizard-Gang/poke-infinity-expansion/blob/<full-commit>/AGENTS.md)
+References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/<full-commit>/AGENTS.md)
 Baseline: The queue accepts a claim without source context.
 Environment: Node 22 or later, Git and locked platform packages per docs/setup.md.
 Evidence: Replay offline queue fixtures, verify rejection without writes and report counts on the PR and #2.
 ```
 
-Read #2, the goal on the [goal board #4](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/4) that holds the issue, then priority within eligible work. Start from GitHub alone. Put one or more pinned Markdown links to repository files on the References line, separated by spaces. The queue checks structure without fetching links or executing issue text. A writer must independently verify each source against current main, confirm prerequisite evidence and identify missing tools before editing. Explain any prior findings, new fixtures to create, reproducible checks, expected results, failure cases, rollback and next role. Keep unverified checks pending. Reconcile incomplete packages on the issue. Use #3 manually for interrupted claims that predate this requirement.
+Read #2, the goal on the [goal board #4](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/4) that holds the issue, then priority within eligible work. Start from GitHub alone. Put one or more pinned Markdown links to repository files on the References line, separated by spaces. The queue checks structure without fetching links or executing issue text. A writer must independently verify each source against current main, confirm prerequisite evidence and identify missing tools before editing. Explain any prior findings, new fixtures to create, reproducible checks, expected results, failure cases, rollback and next role. Keep unverified checks pending. Reconcile incomplete packages on the issue. Use #3 manually for interrupted claims that predate this requirement.
 
 List literal repository paths or directories, without globs. Use comma-separated issue references such as `#12, #34` for completed prerequisites. Verify dependency decisions and main evidence separately. Use manual coordination under #3 for merge-only conditions, discussion, unknown scopes, existing branches or claim conflicts. Never infer that a writer has gone away.
 
