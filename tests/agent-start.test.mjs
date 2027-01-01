@@ -16,7 +16,7 @@ test('AGENTS.md is the only entry point and both client folders are links to .ag
   assert.deepEqual(tracked.filter(path => /(?:^|\/)(?:\.claude|\.codex)(?:\/|$)|(?:^|\/)(?:AGENTS|CLAUDE)(?:\.\w+)?\.md$/i.test(path)),
     ['.claude', '.codex', 'AGENTS.md', 'CLAUDE.md']);
   for (const path of ['.claude', '.codex']) assert.equal(readlinkSync(join(root, path)), '.agents');
-  assert.equal(read('CLAUDE.md'), '@AGENTS.md\n');
+  assert.equal(read('CLAUDE.md'), '@./AGENTS.md\n');
   const body = read('AGENTS.md');
   assert.match(body, /issues\/3[^]*issues\/2[^]*issues\/4/);
   assert.match(body, /independent review/i);
