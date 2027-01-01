@@ -1,0 +1,34 @@
+{
+  "name": "AgentF",
+  "runs": "world",
+  "purpose": "Battle Plaza regular with a random rental team. Wanders the southeast by the gate and sometimes challenges a trainer nearby. Accepts singles challenges.",
+  "arena": true,
+  "ai": {
+    "invites": "accept",
+    "roam": {
+      "route": [
+        [18, 12],
+        [18, 15],
+        [20, 15],
+        [20, 12]
+      ],
+      "pause": [3, 9]
+    },
+    "think_ms": 900,
+    "challenge": {
+      "mode": "arena",
+      "every_s": 210,
+      "targets": "players",
+      "near": 5
+    }
+  },
+  "spot": {
+    "map": "MAP_LITTLEROOT_TOWN_TEST_AREA",
+    "x": 18,
+    "y": 12,
+    "gender": 1,
+    "graphicsId": 134,
+    "facing": 1,
+    "place": "Battle Plaza"
+  }
+}

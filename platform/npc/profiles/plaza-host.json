@@ -1,0 +1,15 @@
+{
+  "name": "AgentG",
+  "runs": "runner",
+  "enabled": false,
+  "slot": "plaza-host",
+  "save": 1,
+  "purpose": "Battles AgentB on the Plaza court again and again, so there is always a match to watch. Its game runs the battle and plays both sides over the link, on a headless console with a synthetic trainer. Run it by name: npm run npcs -- plaza-host --origin URL, or npm run dev -- --battles.",
+  "ai": {
+    "battle": "game",
+    "invites": "decline",
+    "challenge": { "mode": "arena", "every_s": 10, "rival": "AgentB" },
+    "think_ms": 900
+  },
+  "speed": 1
+}

@@ -1,0 +1,9 @@
+{
+  "name": "AgentS",
+  "runs": "world",
+  "enabled": false,
+  "purpose": "Sparring partner in Littleroot: always there, accepts every duel or team-up and picks random moves. Players and agents test shared battles against it without a second trainer.",
+  "ai": { "battle": "random", "invites": "accept", "think_ms": 1500 },
+  "team": [{ "species": "ZIGZAGOON", "level": 5, "moves": ["TACKLE", "GROWL", "TAIL_WHIP"] }],
+  "spot": { "map": 9, "x": 17, "y": 18, "gender": 0, "facing": 1, "place": "LITTLEROOT TOWN" }
+}

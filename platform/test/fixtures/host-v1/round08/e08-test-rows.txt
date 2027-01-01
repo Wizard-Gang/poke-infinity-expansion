@@ -1,0 +1,18 @@
+Rows changed from e07-check-1-results.tsv (6229 rows) to e08-check-1-results.tsv (6235 rows). All are PASS.
+RETIRED -> REPLACEMENT (the EV editor is gone; rentals are never eggs, and the Training desk has no draft)
+  Test area EV training can be reset and repeated with immediate stat changes
+    -> Test area training desk applies EVs and IVs at once, and Reset member restores the set
+  Test area EV training rejects invalid spreads and eggs atomically
+    -> Test area rental spreads reject 511 EVs, 253 in a stat and an IV of 32
+  Test area EV editor discards drafts, applies spreads and resets on demand
+    -> Test area training desk stops at 252 in a stat and 510 in total
+RENAMED
+  Plaza battle co-op stays E04 under caps 219 until Sync 05 (provisional)
+    -> Plaza battle co-op from START has no native battle: no prompts, and FINISH ends it
+ADDED (test/host_field.c)
+  Host field commands check length, capability, payload and state in that order
+  Host field view is empty outside the field and in battle
+  Host field view reports free and ready exactly when the match commands and battle start would
+  Host field view gives the avatar's drawn position, facing, frame and flip
+  Host field view pads the trainer name and every map label
+  Host rentals return the live edited build in two chunks that START accepts

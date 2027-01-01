@@ -1,0 +1,242 @@
+{
+  "id": "MAP_CHERRYGROVE_CITY",
+  "name": "CherrygroveCity",
+  "layout": "LAYOUT_CHERRYGROVE_CITY",
+  "music": "MUS_OLDALE",
+  "region": "REGION_JOHTO",
+  "region_map_section": "MAPSEC_CHERRYGROVE_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE29",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE30",
+      "offset": 32,
+      "direction": "up"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_CHERRYGROVE_CITY_GUIDE_GENT",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 54,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_CHERRYGROVE_CITY_GUIDE_GENT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+      "x": 42,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CherrygroveCity_EventScript_LostToTrainers",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 49,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CherrygroveCity_EventScript_Together",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 18,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CherrygroveCity_EventScript_MysticWater",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_CHERRYGROVE_CITY_RIVAL",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 63,
+      "y": 0,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 52,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 43,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 55,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_HOUSE3",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "0",
+      "script": "CherrygroveCity_EventScript_GuideGent"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "0",
+      "script": "CherrygroveCity_EventScript_GuideGent"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "0",
+      "script": "CherrygroveCity_EventScript_GuideGent"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "0",
+      "script": "CherrygroveCity_EventScript_GuideGent"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "3",
+      "script": "CherrygroveCity_EventScript_Rival"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "3",
+      "script": "CherrygroveCity_EventScript_Rival"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "3",
+      "script": "CherrygroveCity_EventScript_Rival"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "3",
+      "script": "CherrygroveCity_EventScript_Rival"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CherrygroveCity_EventScript_GentsHouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CherrygroveCity_EventScript_CitySign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 60,
+      "y": 6,
+      "elevation": 3,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_CHERRYGROVE_CITY_NUGGET"
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_CHERRYGROVE_CITY_NUGGET_2"
+    }
+  ]
+}
