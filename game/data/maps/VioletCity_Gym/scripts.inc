@@ -14,6 +14,7 @@ VioletCity_Gym_EventScript_GuideStepsAside:
 
 VioletCity_Gym_EventScript_GuideBlocksWay:
 	setflag FLAG_TEMP_12
+	setvar VAR_TEMP_1, 1
 	return
 
 VioletCity_Gym_EventScript_Falkner::
@@ -65,6 +66,16 @@ VioletCity_Gym_EventScript_GuideSproutTower::
 	msgbox VioletCity_Gym_Text_GuideSproutTower, MSGBOX_NPC
 	end
 
+@ The way to the lift is three tiles wide, so he cannot close it by standing there.
+VioletCity_Gym_EventScript_GuideTurnsPlayerBack::
+	lockall
+	msgbox VioletCity_Gym_Text_GuideSproutTower, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, VioletCity_Gym_Movement_StepBack
+	waitmovement 0
+	releaseall
+	end
+
 VioletCity_Gym_EventScript_Statue::
 	lockall
 	goto_if_set FLAG_BADGE01_GET, VioletCity_Gym_EventScript_StatueCertified
@@ -86,6 +97,10 @@ VioletCity_Gym_EventScript_Rod::
 	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_ROD, VioletCity_Gym_Text_RodIntro, VioletCity_Gym_Text_RodDefeat
 	msgbox VioletCity_Gym_Text_RodPost, MSGBOX_AUTOCLOSE
 	end
+
+VioletCity_Gym_Movement_StepBack:
+	walk_down
+	step_end
 
 VioletCity_Gym_Text_FalknerIntro:
 	.string "Falkner: I’m Falkner, the Violet City\n"

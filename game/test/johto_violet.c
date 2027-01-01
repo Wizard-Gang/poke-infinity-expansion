@@ -73,6 +73,31 @@ TEST("The ways to Route 32, Route 36 and Dark Cave stay closed")
     EXPECT(IsWall(MAP_VIOLET_CITY_NORTH, 6, 23));
 }
 
+TEST("Nobody gets past the Gym guide before the Elder is beaten")
+{
+    const struct MapHeader *gym = Map(MAP_VIOLET_CITY_GYM);
+    u32 open = 0;
+
+    // The entrance room has one way out, and every tile of it turns the player back.
+    for (u32 x = 8; x <= 22; x++)
+    {
+        bool32 closed = FALSE;
+
+        if (IsWall(MAP_VIOLET_CITY_GYM, x, 31))
+            continue;
+        open++;
+        for (u32 i = 0; i < gym->events->coordEventCount; i++)
+        {
+            const struct CoordEvent *event = &gym->events->coordEvents[i];
+
+            if (event->x == x && event->y == 31 && event->trigger == VAR_TEMP_1 && event->index == 1)
+                closed = TRUE;
+        }
+        EXPECT(closed);
+    }
+    EXPECT_EQ(open, 3);
+}
+
 // Test builds replace gTrainers, so read the generated teams here.
 static const struct Trainer sStoryTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
