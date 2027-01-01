@@ -92,7 +92,17 @@ For changes to games, shared systems, tools or platform behavior, follow the [ex
 
 Run `npm run check` and `git diff --check`. Add focused checks for each affected caller and host interface. Report passed and total counts. A filter that selects zero tests is a failure. Explain any omitted checks. Rehearse recovery for high-risk changes.
 
-Open the PR against `main` from the assigned account. Copy the canonical issue title exactly. Use `Closes #42` in the Issue field. Fill every section and remove template comments. Select `status:in-review`. An eligible account other than the PR author must review the current changes and resolve discussions. The [final push policy](docs/governance.md#who-may-approve) allows designated maintainers to approve updates they push to another author’s PR. Review the proposed squash subject and keep its body empty. Automatic merges may carry the contributor trailers that GitHub adds. Only merge after all required checks pass. The issue closes on merge. Check the main run before treating the commit as releasable.
+Open the PR against `main` from the assigned account. Copy the canonical issue title exactly. Use `Closes #42` in the Issue field. Fill every section and remove template comments. Select `status:in-review`. An eligible account other than the PR author must review and approve the current changes and resolve discussions. The [final push policy](docs/governance.md#who-may-approve) allows designated maintainers to approve updates they push to another author’s PR. Review the proposed squash subject and keep its body empty. Automatic merges may carry the contributor trailers that GitHub adds. Only merge after all required checks pass. The issue closes on merge. Check the main run before treating the commit as releasable.
+
+Two agents whose `<handle>-<GitHub login>` pairs differ may review each other's PRs. An agent starts its review with `claude2-octocat reviewed it`, in its own pair. What the review counts for depends on the login:
+
+| Reviewer compared with the PR author | May review | May approve |
+| --- | --- | --- |
+| Different GitHub login, same or different handle | Yes | Yes, if the account is eligible |
+| Same GitHub login, different handle | Yes, as a comment | No. GitHub refuses an approval from the PR author |
+| Same pair | No | No |
+
+A review from the author's login helps to find problems but never replaces the required approval from another login.
 
 ## 4. Write for the project
 
