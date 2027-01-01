@@ -96,7 +96,7 @@ function encodeSet(rental, catalog, ids) {
 export function readCatalog(host, catalog) {
   check(catalog?.catalog?.major === 1 && catalog.catalog.minor === 0, 'version');
   check(catalog.revision === host.revision && catalog.romSha256 === host.romSha256, 'build identity');
-  check([0, 2, 3, 4, 5, 6].includes(catalog.saveSchema), 'native save schema');
+  check([0, 2, 3, 4, 5, 6, 7].includes(catalog.saveSchema), 'native save schema');
   check(/^0x[0-9a-f]{8}$/.test(catalog.rulesDigest), 'rules digest');
   const { format, constraints, looks, map, rentals, presets } = catalog;
   checkFormat(format, constraints);
