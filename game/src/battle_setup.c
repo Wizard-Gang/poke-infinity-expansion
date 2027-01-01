@@ -25,6 +25,7 @@
 #include "fldeff_misc.h"
 #include "follower_npc.h"
 #include "gym_leader_rematch.h"
+#include "match_call.h"
 #include "item.h"
 #include "load_save.h"
 #include "malloc.h"
@@ -1887,7 +1888,7 @@ static inline bool32 IsRematchForbidden(s32 rematchTableId)
         return FALSE;
 }
 
-static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 tableId)
+void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 tableId)
 {
 #if FREE_MATCH_CALL == FALSE
     s32 i;
@@ -1911,24 +1912,17 @@ static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct Re
     return table[i].mapGroup == mapGroup && table[i].mapNum == mapNum;
 }
 
-bool32 TrainerIsMatchCallRegistered(s32 i)
-{
-    return FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
-}
-
 #if FREE_MATCH_CALL == FALSE
-static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
+bool32 UpdateRandomTrainerRematches(const struct ContactProfile *profile, u16 mapGroup, u16 mapNum)
 {
     s32 i;
 
-    if (IS_FRLG) // Kanto's trainers don't call. Only the Vs. Seeker finds rematches.
-        return FALSE;
     if (CheckBagHasItem(ITEM_VS_SEEKER, 1) && I_VS_SEEKER_CHARGING != 0)
         return FALSE;
 
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+    for (i = 0; i < profile->callers; i++)
     {
-        if (!DoesCurrentMapMatchRematchTrainerMap(i,table,mapGroup,mapNum) || IsRematchForbidden(i))
+        if (!DoesCurrentMapMatchRematchTrainerMap(i, profile->contacts, mapGroup, mapNum) || IsRematchForbidden(i))
             continue; // Only check permitted trainers within the current map.
 
         if (gSaveBlock1Ptr->trainerRematches[i] != 0)
@@ -1936,10 +1930,10 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
             // Trainer already wants a rematch. Don't bother updating it.
             return TRUE;
         }
-        else if (TrainerIsMatchCallRegistered(i) && ((Random() % 100) <= 30))
+        else if (ContactRegistered(profile, i) && ((Random() % 100) <= 30))
             // 31% chance of getting a rematch.
         {
-            SetRematchIdForTrainer(table, i);
+            SetRematchIdForTrainer(profile->contacts, i);
             return TRUE;
         }
     }
@@ -1954,7 +1948,7 @@ void UpdateRematchIfDefeated(s32 rematchTableId)
         SetRematchIdForTrainer(gRematchTable, rematchTableId);
 }
 
-static bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table, u16 firstBattleTrainerId)
+bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table, u16 firstBattleTrainerId)
 {
     s32 tableId = FirstBattleTrainerIdToRematchTableId(table, firstBattleTrainerId);
 
@@ -2024,7 +2018,7 @@ static u16 GetLastBeatenRematchTrainerIdFromTable(const struct RematchTrainer *t
     return trainerEntry->trainerIds[REMATCHES_COUNT - 1]; // already beaten at max stage
 }
 
-static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId)
+void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId)
 {
 #if FREE_MATCH_CALL == FALSE
     s32 tableId = TrainerIdToRematchTableId(table, firstBattleTrainerId);
@@ -2048,27 +2042,10 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
 #endif //FREE_MATCH_CALL
 }
 
-static u32 GetTrainerMatchCallFlag(u32 trainerId)
-{
-    s32 i;
-
-    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
-    {
-        if (gRematchTable[i].trainerIds[0] == trainerId)
-            return TRAINER_REGISTERED_FLAGS_START + i;
-    }
-
-    return 0xFFFF;
-}
-
 static void RegisterTrainerInMatchCall(void)
 {
     if (FlagGet(FLAG_HAS_MATCH_CALL))
-    {
-        u32 matchCallFlagId = GetTrainerMatchCallFlag(TRAINER_BATTLE_PARAM.opponentA);
-        if (matchCallFlagId != 0xFFFF)
-            FlagSet(matchCallFlagId);
-    }
+        ContactRegister(&gContactProfile, TRAINER_BATTLE_PARAM.opponentA);
 }
 
 static bool8 WasSecondRematchWon(const struct RematchTrainer *table, u16 firstBattleTrainerId)
@@ -2136,7 +2113,7 @@ static bool32 IsRematchStepCounterMaxed(void)
 
 void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
 {
-    if (IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(gRematchTable, mapGroup, mapNum) == TRUE)
+    if (IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(&gContactProfile, mapGroup, mapNum) == TRUE)
         gSaveBlock1Ptr->trainerRematchStepCounter = 0;
 }
 #endif //FREE_MATCH_CALL
