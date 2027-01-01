@@ -8,7 +8,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parent
-REPO = 'Wizard-Gang/poke-infinity-expansion'
+REPO = 'Wizard-Gang/pokeinfinity-expansion'
 REPO_ID = 1520818646
 WORKFLOW = '.github/workflows/release.yml'
 PINS = (WORKFLOW, 'tools/governance/release.mjs', 'tools/governance/freeze.mjs',

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { requireThat } from './policy.mjs';
 
-const repo = process.env.GITHUB_REPOSITORY || 'Wizard-Gang/poke-infinity-expansion';
+const repo = process.env.GITHUB_REPOSITORY || 'Wizard-Gang/pokeinfinity-expansion';
 requireThat(/^[\w.-]+\/[\w.-]+$/.test(repo), 'Invalid repository');
 export const event = () => JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 export async function api(path, method = 'GET', body, source = repo) {

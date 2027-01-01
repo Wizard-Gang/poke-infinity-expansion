@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   observe:
-    if: vars.MIGRATION_READY == 'true' && github.event_name == 'workflow_run' && github.repository == 'Wizard-Gang/poke-infinity-expansion'
+    if: vars.MIGRATION_READY == 'true' && github.event_name == 'workflow_run' && github.repository == 'Wizard-Gang/pokeinfinity-expansion'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
@@ -30,7 +30,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/coordination/dispatch.mjs
   claim:
-    if: vars.MIGRATION_READY == 'true' && github.event_name == 'repository_dispatch' && github.repository == 'Wizard-Gang/poke-infinity-expansion' && github.ref == 'refs/heads/main'
+    if: vars.MIGRATION_READY == 'true' && github.event_name == 'repository_dispatch' && github.repository == 'Wizard-Gang/pokeinfinity-expansion' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:

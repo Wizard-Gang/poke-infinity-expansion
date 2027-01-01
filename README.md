@@ -7,7 +7,7 @@ One public repository for engineering decisions, independent review and release 
 ## Start here
 
 - Follow [agent coordination](docs/coordination.md) for cloud startup, serialized claims and handoffs.
-- [Open a tracked issue](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/new/choose) before making changes.
+- [Open a tracked issue](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/new/choose) before making changes.
 - Read [Contributing](CONTRIBUTING.md) and [the review process](docs/governance.md).
 - See [release preparation](docs/releases.md) for the evidence needed to ship.
 - Follow [security and publication boundaries](SECURITY.md). This repository is public.
