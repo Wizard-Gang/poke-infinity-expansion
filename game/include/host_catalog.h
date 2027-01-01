@@ -19,7 +19,7 @@
 //   with a nonzero counter. All integers little-endian.
 // Update it deliberately when rentals, learnsets or held items change: the
 // "Host catalog" test and the generator both print the value they computed.
-#define HOST_CATALOG_RULES_DIGEST 0x50ed6199
+#define HOST_CATALOG_RULES_DIGEST 0x0620f4d4
 
 struct HostCatalogTable
 {

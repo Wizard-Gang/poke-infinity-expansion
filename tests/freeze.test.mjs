@@ -221,7 +221,7 @@ test('only complete frozen evidence can replace the previous candidate in rehear
   assert.equal(candidate.sha, next);
   assert.notEqual(candidate.sha, tip);
   const reports = evidence(next);
-  assert.equal(reports.length, 17);
+  assert.equal(reports.length, 19);
   let selected = old;
   const select = rows => { selected = replay(candidate, rows); };
   const reject = rows => {
