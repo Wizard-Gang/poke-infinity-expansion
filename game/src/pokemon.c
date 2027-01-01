@@ -4661,7 +4661,7 @@ u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)
 {
     if (IS_FRLG)
         return NationalToKantoOrder(nationalNum);
-    return NationalToHoennOrder(nationalNum);
+    return GAME_REGION == REGION_JOHTO ? (u32)NationalToJohtoOrder(nationalNum) : (u32)NationalToHoennOrder(nationalNum);
 }
 
 enum KantoDexOrder NationalToKantoOrder(enum NationalDexOrder nationalNum)
@@ -4713,7 +4713,7 @@ u32 SpeciesToRegionalPokedexNum(enum Species species)
 {
     if (IS_FRLG)
         return SpeciesToKantoPokedexNum(species);
-    return SpeciesToHoennPokedexNum(species);
+    return GAME_REGION == REGION_JOHTO ? (u32)SpeciesToJohtoPokedexNum(species) : (u32)SpeciesToHoennPokedexNum(species);
 }
 
 enum KantoDexOrder SpeciesToKantoPokedexNum(enum Species species)
@@ -4734,7 +4734,7 @@ enum NationalDexOrder RegionalToNationalOrder(u32 regionalNum)
 {
     if (IS_FRLG)
         return KantoToNationalOrder(regionalNum);
-    return HoennToNationalOrder(regionalNum);
+    return GAME_REGION == REGION_JOHTO ? JohtoToNationalOrder(regionalNum) : HoennToNationalOrder(regionalNum);
 }
 
 enum NationalDexOrder KantoToNationalOrder(enum KantoDexOrder kantoNum)
@@ -5062,7 +5062,7 @@ u16 SpeciesToPokedexNum(enum Species species)
     else
     {
         species = SpeciesToRegionalPokedexNum(species);
-        if (species <= REGIONAL_DEX_COUNT)
+        if (species <= REGIONAL_DEX_COUNT && !(GAME_REGION == REGION_JOHTO && species == 0)) // Johto hides a number that is not in its list.
             return species;
         return 0xFFFF;
     }
@@ -5072,7 +5072,7 @@ bool32 IsSpeciesInRegionalDex(enum Species species)
 {
     if (IS_FRLG)
         return IsSpeciesInKantoDex(species);
-    return IsSpeciesInHoennDex(species);
+    return GAME_REGION == REGION_JOHTO ? IsSpeciesInJohtoDex(species) : IsSpeciesInHoennDex(species);
 }
 
 bool32 IsSpeciesInKantoDex(enum Species species)

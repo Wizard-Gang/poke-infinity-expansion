@@ -38,6 +38,8 @@ One game never loads the save of another. The cartridge ID in the save is what t
 
 `make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The first part ends in Cherrygrove City. It covers New Bark Town, Route 29, Cherrygrove City and their buildings. The ways to Routes 27, 30 and 46 stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
 
+Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.
+
 ## The Sinnoh build
 
 `make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. It has no Sinnoh content yet. A new game starts in `SinnohTestRoom`, a made-up room on a layout that Emerald already has, and fainting leads back there. It uses Emerald's numbers for flags, variables and trainers until Sinnoh's claims arrive. Remove the room and its respawn point when Sinnoh has its own first map.
