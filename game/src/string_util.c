@@ -476,6 +476,11 @@ static const u8 *ExpandPlaceholder_RivalName(void)
     // Kanto's rival is not the friend from the player's home town.
     if (ON_KANTO_MAP)
         return gText_ExpandedPlaceholder_Blue;
+#if IS_HGSS
+    // The player names him in Professor Elm's lab.
+    if (gSaveBlock1Ptr->rivalName[0] != EOS && gSaveBlock1Ptr->rivalName[0] != CHAR_SPACE)
+        return gSaveBlock1Ptr->rivalName;
+#endif
 #endif
 
     if (gSaveBlock2Ptr->playerGender == MALE)

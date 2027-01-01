@@ -35,7 +35,15 @@ One game never loads the save of another. The cartridge ID in the save is what t
 
 ## The HeartGold / SoulSilver build
 
-`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The first part ends in Cherrygrove City. It covers New Bark Town, Route 29, Cherrygrove City and their buildings. The ways to Routes 27, 30 and 46 stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/7) for the next parts.
+`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/7) for the next parts.
+
+Some things differ from HeartGold and SoulSilver for now:
+
+- The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
+- Falkner and the Elder don't give TM51 and TM70. [#19](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/19) numbers the TMs.
+- The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
+- The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
+- The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 ## The Sinnoh build
 

@@ -64,7 +64,8 @@ TEST("New Bark Town, Route 29 and Cherrygrove City join, and the later routes st
     EXPECT_EQ(MapIn(route, CONNECTION_WEST), city);
     EXPECT_EQ(MapIn(city, CONNECTION_EAST), route);
     EXPECT_EQ(MapIn(town, CONNECTION_EAST), NULL);
-    EXPECT_EQ(MapIn(city, CONNECTION_NORTH), NULL);
+    EXPECT_EQ(MapIn(city, CONNECTION_WEST), NULL);
+    EXPECT_EQ(MapIn(city, CONNECTION_SOUTH), NULL);
     EXPECT_EQ(GetRegionForSectionId(town->regionMapSectionId), REGION_JOHTO);
     EXPECT_EQ(GetRegionForSectionId(route->regionMapSectionId), REGION_JOHTO);
     EXPECT_EQ(GetRegionForSectionId(city->regionMapSectionId), REGION_JOHTO);

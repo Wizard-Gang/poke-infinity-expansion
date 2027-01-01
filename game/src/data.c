@@ -241,6 +241,9 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #include "data/trainers_frlg.h"
 #pragma pop_macro("TRAINER_NONE")
 #include "data/trainers_johto.h"
+#if IS_HGSS
+#include "data/trainers_johto_story.h"
+#endif
 #endif
 };
 #endif

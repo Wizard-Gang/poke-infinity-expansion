@@ -9788,6 +9788,142 @@
       "border_filepath": "data/layouts/CherrygroveCity_House2/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_House2/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_ROUTE30",
+      "name": "Route30_Layout",
+      "width": 32,
+      "height": 96,
+      "primary_tileset": "gTileset_JohtoRoute30A",
+      "secondary_tileset": "gTileset_JohtoRoute30B",
+      "border_filepath": "data/layouts/Route30/border.bin",
+      "blockdata_filepath": "data/layouts/Route30/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/Route30/margin.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE31",
+      "name": "Route31_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoRoute31A",
+      "secondary_tileset": "gTileset_JohtoRoute31B",
+      "border_filepath": "data/layouts/Route31/border.bin",
+      "blockdata_filepath": "data/layouts/Route31/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/Route31/margin.bin"
+    },
+    {
+      "id": "LAYOUT_VIOLET_CITY_NORTH",
+      "name": "VioletCityNorth_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoVioletCityNorthA",
+      "secondary_tileset": "gTileset_JohtoVioletCityNorthB",
+      "border_filepath": "data/layouts/VioletCityNorth/border.bin",
+      "blockdata_filepath": "data/layouts/VioletCityNorth/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/VioletCityNorth/margin.bin"
+    },
+    {
+      "id": "LAYOUT_VIOLET_CITY_SOUTH",
+      "name": "VioletCitySouth_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoVioletCitySouthA",
+      "secondary_tileset": "gTileset_JohtoVioletCitySouthB",
+      "border_filepath": "data/layouts/VioletCitySouth/border.bin",
+      "blockdata_filepath": "data/layouts/VioletCitySouth/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/VioletCitySouth/margin.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE30_MR_POKEMONS_HOUSE",
+      "name": "Route30_MrPokemonsHouse_Layout",
+      "width": 12,
+      "height": 12,
+      "primary_tileset": "gTileset_JohtoRoute30MrPokemonsHouseA",
+      "secondary_tileset": "gTileset_JohtoRoute30MrPokemonsHouseB",
+      "border_filepath": "data/layouts/Route30_MrPokemonsHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route30_MrPokemonsHouse/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_ROUTE31_GATE",
+      "name": "Route31_Gate_Layout",
+      "width": 13,
+      "height": 16,
+      "primary_tileset": "gTileset_JohtoRoute31GateA",
+      "secondary_tileset": "gTileset_JohtoRoute31GateB",
+      "border_filepath": "data/layouts/Route31_Gate/border.bin",
+      "blockdata_filepath": "data/layouts/Route31_Gate/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_VIOLET_CITY_GYM",
+      "name": "VioletCity_Gym_Layout",
+      "width": 32,
+      "height": 39,
+      "primary_tileset": "gTileset_JohtoVioletCityGymA",
+      "secondary_tileset": "gTileset_JohtoVioletCityGymB",
+      "border_filepath": "data/layouts/VioletCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/VioletCity_Gym/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE1",
+      "name": "BlackthornCity_House1_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_JohtoBlackthornCityHouse1A",
+      "secondary_tileset": "gTileset_JohtoBlackthornCityHouse1B",
+      "border_filepath": "data/layouts/BlackthornCity_House1/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_House1/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
+      "name": "VioletCity_TrainerSchool_Layout",
+      "width": 15,
+      "height": 14,
+      "primary_tileset": "gTileset_JohtoVioletCityTrainerSchoolA",
+      "secondary_tileset": "gTileset_JohtoVioletCityTrainerSchoolB",
+      "border_filepath": "data/layouts/VioletCity_TrainerSchool/border.bin",
+      "blockdata_filepath": "data/layouts/VioletCity_TrainerSchool/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_SPROUT_TOWER_1F",
+      "name": "SproutTower_1F_Layout",
+      "width": 23,
+      "height": 28,
+      "primary_tileset": "gTileset_JohtoSproutTower1FA",
+      "secondary_tileset": "gTileset_JohtoSproutTower1FB",
+      "border_filepath": "data/layouts/SproutTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/SproutTower_1F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_SPROUT_TOWER_2F",
+      "name": "SproutTower_2F_Layout",
+      "width": 23,
+      "height": 27,
+      "primary_tileset": "gTileset_JohtoSproutTower2FA",
+      "secondary_tileset": "gTileset_JohtoSproutTower2FB",
+      "border_filepath": "data/layouts/SproutTower_2F/border.bin",
+      "blockdata_filepath": "data/layouts/SproutTower_2F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_SPROUT_TOWER_3F",
+      "name": "SproutTower_3F_Layout",
+      "width": 23,
+      "height": 24,
+      "primary_tileset": "gTileset_JohtoSproutTower3FA",
+      "secondary_tileset": "gTileset_JohtoSproutTower3FB",
+      "border_filepath": "data/layouts/SproutTower_3F/border.bin",
+      "blockdata_filepath": "data/layouts/SproutTower_3F/map.bin",
+      "layout_version": "johto"
     }
   ]
 }
