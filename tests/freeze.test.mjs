@@ -21,7 +21,7 @@ function issue(number, type, summary) {
 function fixture() {
   const tip = 'c'.repeat(40), next = 'b'.repeat(40), old = 'a'.repeat(40);
   const actor = { id: 1 }, repo = { full_name: repository, id: 1520818646 };
-  const run = { event: 'workflow_dispatch', workflow_id: 470782671, head_branch: 'main', path: '.github/workflows/release.yml',
+  const run = { event: 'workflow_dispatch', workflow_id: 477048408, head_branch: 'main', path: '.github/workflows/release.yml',
     run_attempt: 1, actor, triggering_actor: actor, repository: repo, head_repository: repo,
     head_sha: tip, created_at: '2026-01-02T00:00:00Z', id: 88 };
   const changes = [old, next].map((_, i) => issue(i + 1, 'FIX', 'Restore save slot ' + i));
@@ -33,7 +33,7 @@ function fixture() {
       if (path.startsWith('/actions/')) {
         const sha = path.split('=').at(-1);
         return { workflow_runs: [{ id: 4, head_sha: sha, event: 'push', head_branch: 'main',
-          workflow_id: path.includes('games.yml') ? 470885371 : 470444369, status: 'completed', conclusion: 'success',
+          workflow_id: path.includes('games.yml') ? 476977035 : 476977037, status: 'completed', conclusion: 'success',
           updated_at: sha === tip ? '2026-01-03T00:00:00Z' : before }] };
       }
       if (path.startsWith('/issues/')) return changes[Number(path.at(-1)) - 1];
