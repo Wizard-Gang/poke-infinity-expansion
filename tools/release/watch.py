@@ -16,7 +16,7 @@ PINS = (WORKFLOW, 'tools/governance/release.mjs', 'tools/governance/freeze.mjs',
         'tools/release/record.mjs', 'tools/governance/tag-plan.mjs',
         '.github/main.ruleset.json', '.github/commit.ruleset.json',
         '.github/privacy.ruleset.json', '.github/tags.ruleset.json')
-RUNS = 'actions/workflows/470782671/runs'
+RUNS = 'actions/workflows/477048408/runs'
 SHA = r'[0-9a-f]{40}'
 # Branch, root and two subtrees, jobs, issue, up to two comparisons and two check runs.
 VALIDATION = 1 + 3 + 1 + 1 + 2 + 2
@@ -81,7 +81,7 @@ def candidate(run, owner):
     return (type(owner) is int and owner > 0 and type(run.get('id')) is int and run['id'] > 0
             and run.get('run_attempt') == 1 and run.get('event') == 'workflow_dispatch'
             and run.get('head_branch') == 'main' and run.get('status') == 'completed'
-            and run.get('conclusion') == 'success' and run.get('workflow_id') == 470782671
+            and run.get('conclusion') == 'success' and run.get('workflow_id') == 477048408
             and run.get('path') == WORKFLOW and re.fullmatch(SHA, run.get('head_sha', ''))
             and all((run.get(k) or {}).get('id') == owner for k in ('actor', 'triggering_actor'))
             and all((run.get(k) or {}).get('id') == REPO_ID and run[k]['full_name'] == REPO
@@ -132,7 +132,7 @@ def validate(run, trust, get):
             require(comparison['status'] in ('ahead', 'identical') and
                     comparison['merge_base_commit']['sha'] == before, 'Outside main history')
     if action == 'prepare':
-        for workflow in (470444369, 470885371):
+        for workflow in (476977037, 476977035):
             runs = get(f'actions/workflows/{workflow}/runs?event=push&branch=main&head_sha={sha}')['workflow_runs']
             require(runs and runs[0]['workflow_id'] == workflow and runs[0]['head_sha'] == sha
                     and runs[0]['event'] == 'push' and runs[0]['head_branch'] == 'main'

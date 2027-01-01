@@ -48,11 +48,15 @@ Report the commit, passed and total counts, and any skipped checks. If either th
 
 ## Agent tools
 
-Claude Code reads `.claude/settings.json` and `.mcp.json`. Codex reads `.codex/` once the project is trusted, and its hook must be approved with `/hooks`. Both clients run a local [startup reminder](../tools/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
+[AGENTS.md](../AGENTS.md) is the entry point for every client, and `CLAUDE.md` only imports it. `.agents/` holds the shared hooks, skills and settings. `.claude` and `.codex` are links to it, so Claude Code reads `.agents/settings.json` and Codex reads `.agents/hooks.json` and `.agents/config.toml` under the names they expect. Codex loads them once the project is trusted, and its hooks must be approved with `/hooks`. On Windows, turn on Developer Mode and `git config core.symlinks true` before you clone. Otherwise the links become text files and no hook runs.
+
+Switching a checkout from before this layout replaces its real `.claude` folder with the link. **Git deletes ignored content inside the old folder without asking.** That includes `settings.local.json` and whole worktrees with uncommitted work when `.claude/worktrees/` is ignored. First copy the local files out and move each worktree elsewhere with `git worktree move`.
+
+Both clients run a local [startup reminder](../.agents/hooks/startup.sh) on startup and resume. It reads no external state. Check [the walkthrough](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [handoffs](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2) manually if hooks are unavailable. Only remote Claude setup attempts installation. Check the logs on failure and leave missing checks pending. Verify Node, dependencies and any required compiler in each worktree.
 
 Both clients also configure these tools.
 
-- **The guard**, `tools/hooks/run.sh`, runs before each shell command. It refuses publishing, secrets, force pushes, release tags, deleting a remote branch by push, and repository deletion. Of the `wrangler` commands it allows only local ones and read-only lists. The product owner takes those steps outside an agent session. The only exception for the publisher command is [agent reconciliation](publishing.md#one-attempt-agent-reconciliation) with an owner-issued grant and publishing disabled.
+- **The guard**, `.agents/hooks/run.sh`, runs before each shell command. It refuses publishing, secrets, force pushes, release tags, deleting a remote branch by push, and repository deletion. Of the `wrangler` commands it allows only local ones and read-only lists. The product owner takes those steps outside an agent session. The only exception for the publisher command is [agent reconciliation](publishing.md#one-attempt-agent-reconciliation) with an owner-issued grant and publishing disabled.
 - **The game consoles**, `platform/scripts/mcp.js`, let an agent play in a headless browser. Pass the address of your local service to `open`. Use only disposable agent slots.
 
 GitHub deletes a work branch when its pull request merges, so a session never has to.
@@ -71,7 +75,7 @@ The guard catches mistakes and does not replace permissions. It reads the text o
 | A local service or test does not start | Read the end of the logs in `platform/.runs/`. |
 | Setup of a cloud session failed | Read the end of `build/setup-toolchain.log` or `build/setup-platform.log`. |
 
-To turn the agent tools off after a fault, revert `.claude/settings.json`, `.mcp.json` and `.codex/` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
+To turn the agent tools off after a fault, revert `.agents/` and `.mcp.json` through review. Check that the guard still refuses the commands in `tests/hooks.test.mjs` before you turn them on again.
 
 ## Service and save checks
 

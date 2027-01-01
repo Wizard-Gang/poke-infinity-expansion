@@ -47,6 +47,10 @@ A release from another commit always sends the service, about 0.8 MB, even when 
 
 ## First release from this repository
 
+v1.0.0 is live and was released before this repository began. Its commit is not in this history, so it has no tag, release or deployment here. Do not create them. Its record stays on the publishing machine, and `record.mjs` recognizes that one attempt by its commit and package digest. It can't be repaired on GitHub, and no repair is needed.
+
+The first release from this repository names v1.0.0 as `live-2b549ae87a797268`, the start of its package digest. It lists every change since the empty base. It needs a version above v1.0.0, and the live site must still name the commit of v1.0.0. The publisher refuses anything else before it sends a file. Preparation does not check the version against v1.0.0.
+
 Keep two evidence records separate.
 
 - Use the observed live service, site, games and save profiles to assess compatibility and recovery. Verify the actual target list against the serving package.

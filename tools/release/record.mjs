@@ -108,6 +108,11 @@ const localIds = dir => {
   }
 };
 
+// The release that was live when this repository began, by attempt, commit and package. Its commit is not in this history, so
+// GitHub cannot hold its record here. The copy on the publishing machine stays as it is, and the next version follows it.
+const earlier = { id: 'v1.0.0-1', commit: '062117ba77d2caaf9aaf34056e483acd536c8f88', digest: '2b549ae87a7972683f5a30db00cc1379fdc3bc29cfe80595b6642d34ee16ebfb' };
+const isEarlier = ({ attempt, events }) => Object.keys(earlier).every(key => attempt[key] === earlier[key]) && events.at(-1)?.name === 'verified';
+
 // The lines that this machine has and GitHub lacks. Anything else that differs is a disagreement, and nothing is written.
 function missing(copy, remote) {
   const expected = copy.events.map(line);
@@ -264,8 +269,12 @@ export async function openAttempt(input, { gh = github, dir = recordsDir, now = 
   const release = validateIssue(await gh.api('/issues/' + issue));
   requireThat(release.type === 'RELEASE' && release.summary === version, 'The RELEASE issue names another version');
   const attempts = await readAttempts(gh);
-  for (const id of localIds(dir))
-    requireThat(!missing(load(dir, id), attempts.find(attempt => attempt.id === id)).length, 'Repair the record of ' + id + ' first');
+  let origin = null;
+  for (const id of localIds(dir)) {
+    const copy = load(dir, id), remote = attempts.find(attempt => attempt.id === id);
+    if (!remote && isEarlier(copy)) origin = copy.attempt;
+    else requireThat(!missing(copy, remote).length, 'Repair the record of ' + id + ' first');
+  }
   const open = attempts.find(({ state }) => !['verified', 'failed'].includes(state));
   requireThat(!open, 'Attempt ' + open?.id + ' has no final result. Check the live site and settle it first');
   const live = liveAttempt(attempts), mine = attempts.filter(attempt => attempt.version === version);
@@ -277,12 +286,13 @@ export async function openAttempt(input, { gh = github, dir = recordsDir, now = 
   requireThat(kind !== 'rollback' || before, 'Only a version that was verified before can be restored');
   requireThat(kind === 'rollback' || !before, 'Restore an earlier version as a rollback');
   const highest = attempts.filter(({ state }) => state === 'verified').map(attempt => attempt.version)
-    .reduce((a, b) => a && newer(a, b) ? a : b, null);
+    .reduce((a, b) => a && newer(a, b) ? a : b, origin?.version ?? null);
   requireThat(kind === 'rollback' || !highest || newer(version, highest), 'Version must advance');
   const from = (...known) => known.some(record => record && input.previous && ['version', 'commit', 'digest'].every(name => input.previous[name] === record[name]));
   // `returned` says that the caller saw exactly the version before the first release live again.
   requireThat(!live || from(live, input.returned === true && kind === 'release' && beforeFirst(attempts)),
     'The live version differs from the last verified record');
+  requireThat(live || !origin || input.previous?.commit === origin.commit, 'The live version differs from the release before this repository');
   const approval = sha256(input.approval);
   requireThat(!attempts.some(attempt => attempt.approval === approval), 'Every attempt needs its own approval');
   const number = Math.max(0, ...mine.map(({ id }) => Number(id.split('-')[1]))) + 1;
@@ -316,6 +326,7 @@ export async function noteAttempt(id, event, { gh = github, dir = recordsDir, no
 // Adds only what GitHub lacks. It never starts an attempt and never contacts the provider.
 export async function repairAttempt(id, { gh = github, dir = recordsDir } = {}) {
   const copy = load(dir, id);
+  requireThat(!isEarlier(copy), id + ' was released before this repository began. Its record stays on this machine only');
   await sync(copy, { gh });
   return copy.attempt;
 }

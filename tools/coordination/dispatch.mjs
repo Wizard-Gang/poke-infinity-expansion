@@ -150,7 +150,7 @@ async function run() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch(() => {
-    console.error('No verified action. Recheck live main, issue controls, claim, dependencies and #2. See docs/coordination.md.');
+    console.error('No verified action. Recheck live main, issue controls, claim, dependencies and #2. Follow the walkthrough #3.');
     process.exitCode = 1;
   });
 }
