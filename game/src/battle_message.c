@@ -3856,6 +3856,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
     else
     {
+        // A text that still waits or prints here, such as the link standby message, would draw into the new one.
+        while (IsTextPrinterActiveOnWindow(windowId))
+            DeactivateSingleTextPrinter(windowId, WINDOW_TEXT_PRINTER);
         FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
         copyToVram = TRUE;
     }
