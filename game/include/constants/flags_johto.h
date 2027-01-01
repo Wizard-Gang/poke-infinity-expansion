@@ -352,8 +352,9 @@
 #define FLAG_RECEIVED_APRICORN_BOX                                   (JOHTO_FLAGS_START + 0x153)
 #define FLAG_VIOLET_CITY_EARL_AT_SCHOOL                              (JOHTO_FLAGS_START + 0x154)
 #define FLAG_VIOLET_CITY_NPC_TRADE_COMPLETED                         (JOHTO_FLAGS_START + 0x155)
+#define FLAG_RECEIVED_TM51_VIOLET_CITY                               (JOHTO_FLAGS_START + 0x156)
 
-// 0x156 to 0x2FF are free.
+// 0x157 to 0x2FF are free.
 #define NUM_JOHTO_FLAGS 768 // Keep this a multiple of 8.
 
 #endif // GUARD_CONSTANTS_FLAGS_JOHTO_H

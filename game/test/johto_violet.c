@@ -23,6 +23,7 @@
 #include "test/test.h"
 
 // Run with BUILD=heartgold. The other games have none of these maps.
+#if IS_HGSS
 
 static const struct MapHeader *Map(u32 map)
 {
@@ -52,7 +53,6 @@ static bool32 IsWall(u32 map, u32 x, u32 y)
 
 TEST("The ways from Cherrygrove City to Violet City join in both directions")
 {
-    ASSUME(IS_HGSS);
     EXPECT_EQ(MapIn(MAP_CHERRYGROVE_CITY, CONNECTION_NORTH), Map(MAP_ROUTE30));
     EXPECT_EQ(MapIn(MAP_ROUTE30, CONNECTION_SOUTH), Map(MAP_CHERRYGROVE_CITY));
     EXPECT_EQ(MapIn(MAP_ROUTE30, CONNECTION_NORTH), Map(MAP_ROUTE31));
@@ -65,7 +65,6 @@ TEST("The ways from Cherrygrove City to Violet City join in both directions")
 
 TEST("The ways to Route 32, Route 36 and Dark Cave stay closed")
 {
-    ASSUME(IS_HGSS);
     EXPECT_EQ(MapIn(MAP_VIOLET_CITY_SOUTH, CONNECTION_SOUTH), NULL);
     EXPECT_EQ(MapIn(MAP_VIOLET_CITY_SOUTH, CONNECTION_WEST), NULL);
     EXPECT_EQ(MapIn(MAP_VIOLET_CITY_NORTH, CONNECTION_WEST), NULL);
@@ -74,22 +73,17 @@ TEST("The ways to Route 32, Route 36 and Dark Cave stay closed")
     EXPECT(IsWall(MAP_VIOLET_CITY_NORTH, 6, 23));
 }
 
-#if IS_HGSS
 // Test builds replace gTrainers, so read the generated teams here.
 static const struct Trainer sStoryTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
 #include "../src/data/trainers_johto_story.h"
 };
 #define STORY_TRAINER(id) (&sStoryTrainers[DIFFICULTY_NORMAL][id])
-#else
-#define STORY_TRAINER(id) (&gTrainers[DIFFICULTY_NORMAL][TRAINER_NONE])
-#endif
 
 TEST("Johto's story trainers have their teams")
 {
     u32 trainer, size, species, level;
 
-    ASSUME(IS_HGSS);
     // The rival's Pokémon has the advantage over the player's first one.
     PARAMETRIZE { trainer = TRAINER_JOHTO_RIVAL_CYNDAQUIL; size = 1; species = SPECIES_CYNDAQUIL; level = 5; }
     PARAMETRIZE { trainer = TRAINER_JOHTO_RIVAL_TOTODILE; size = 1; species = SPECIES_TOTODILE; level = 5; }
@@ -110,7 +104,6 @@ TEST("A lost battle against the rival heals the party and goes on with the scene
     u32 battleTypeFlags = gBattleTypeFlags;
     MainCallback savedCallback = gMain.savedCallback, callback2 = gMain.callback2;
 
-    ASSUME(IS_HGSS);
     PARAMETRIZE { outcome = B_OUTCOME_LOST; }
     PARAMETRIZE { outcome = B_OUTCOME_WON; }
 
@@ -148,7 +141,6 @@ TEST("The rival has the name that the player told the officer")
     static const u8 sText[] = _("{RIVAL}");
     u8 buffer[PLAYER_NAME_LENGTH + 1], backup[PLAYER_NAME_LENGTH + 1];
 
-    ASSUME(IS_HGSS);
     // An empty save has no end mark here.
     memcpy(backup, gSaveBlock1Ptr->rivalName, sizeof(backup));
     StringCopy(gSaveBlock1Ptr->rivalName, sName);
@@ -164,7 +156,6 @@ TEST("A save in Violet City keeps the first badge, the Egg and the story")
     static const u8 sName[] = _("Kamon");
     u32 personality;
 
-    ASSUME(IS_HGSS);
     ASSUME(gFlashMemoryPresent);
     backup = Alloc(sizeof(*backup));
     *backup = *gSaveBlock1Ptr;
@@ -180,6 +171,7 @@ TEST("A save in Violet City keeps the first badge, the Egg and the story")
     FlagSet(FLAG_BADGE01_GET);
     FlagSet(FLAG_RECEIVED_APRICORN_BOX);
     FlagSet(FLAG_VIOLET_CITY_EARL_AT_SCHOOL);
+    FlagSet(FLAG_RECEIVED_TM51_VIOLET_CITY);
     SetTrainerFlag(TRAINER_JOHTO_ELDER_LI);
     SetTrainerFlag(TRAINER_JOHTO_LEADER_FALKNER);
     VarSet(VAR_ELMS_LAB_STATE, 7);
@@ -215,6 +207,7 @@ TEST("A save in Violet City keeps the first badge, the Egg and the story")
         EXPECT(FlagGet(FLAG_BADGE01_GET));
         EXPECT(FlagGet(FLAG_RECEIVED_APRICORN_BOX));
         EXPECT(FlagGet(FLAG_VIOLET_CITY_EARL_AT_SCHOOL));
+        EXPECT(FlagGet(FLAG_RECEIVED_TM51_VIOLET_CITY));
         EXPECT(HasTrainerBeenFought(TRAINER_JOHTO_ELDER_LI));
         EXPECT(HasTrainerBeenFought(TRAINER_JOHTO_LEADER_FALKNER));
         EXPECT_EQ(VarGet(VAR_ELMS_LAB_STATE), 7);
@@ -230,3 +223,5 @@ TEST("A save in Violet City keeps the first badge, the Egg and the story")
     *gSaveBlock1Ptr = *backup;
     Free(backup);
 }
+
+#endif // IS_HGSS

@@ -33,10 +33,17 @@ VioletCity_Gym_EventScript_Falkner::
 	waitmessage
 	waitfanfare
 	msgbox VioletCity_Gym_Text_BadgeInfo, MSGBOX_DEFAULT
+@ He offers it again until the player has room for it.
+VioletCity_Gym_EventScript_GiveRoost:
+	giveitem ITEM_TM51
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TM51_VIOLET_CITY
+	msgbox VioletCity_Gym_Text_ExplainRoost, MSGBOX_DEFAULT
 	release
 	end
 
 VioletCity_Gym_EventScript_FalknerBeaten:
+	goto_if_unset FLAG_RECEIVED_TM51_VIOLET_CITY, VioletCity_Gym_EventScript_GiveRoost
 	msgbox VioletCity_Gym_Text_FalknerNext, MSGBOX_DEFAULT
 	release
 	end
@@ -112,6 +119,12 @@ VioletCity_Gym_Text_BadgeInfo:
 	.string "It also enables you to use the hidden\n"
 	.string "move Rock Smash anytime outside of\l"
 	.string "battle.$"
+
+VioletCity_Gym_Text_ExplainRoost:
+	.string "Falkner: This TM holds Roost.\p"
+	.string "A Pokémon that knows it can land and\n"
+	.string "win back half of its HP.\p"
+	.string "My own Pidgeotto relies on it.$"
 
 VioletCity_Gym_Text_FalknerNext:
 	.string "Falkner: There are Pokémon Gyms in\n"

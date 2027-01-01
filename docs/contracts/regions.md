@@ -40,7 +40,7 @@ One game never loads the save of another. The cartridge ID in the save is what t
 Some things differ from HeartGold and SoulSilver for now:
 
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
-- Falkner and the Elder don't give TM51 and TM70. [#19](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/19) numbers the TMs.
+- The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
