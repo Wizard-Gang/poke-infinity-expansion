@@ -10,13 +10,13 @@ const add = (file, line) => change(file, text => text + '\n' + line + '\n');
 test('every active scope uses the registry while Kanto numbering differs', () => {
   const entries = audit();
   const ids = name => entries.filter(entry => entry.name === name).map(entry => entry.id);
-  assert.deepEqual(ids('TRAINER_YOUNGSTER_BEN'), [865, 1, 865]);
-  assert.deepEqual(ids('TRAINER_JOHTO_COOLTRAINER_MEGAN'), [1488, 1488]);
-  assert.deepEqual(ids('FLAG_KANTO_BADGE01_GET'), [5632, 5632]);
+  assert.deepEqual(ids('TRAINER_YOUNGSTER_BEN'), [865, 1, 865, 865]);
+  assert.deepEqual(ids('TRAINER_JOHTO_COOLTRAINER_MEGAN'), [1488, 1488, 1488]);
+  assert.deepEqual(ids('FLAG_KANTO_BADGE01_GET'), [5632, 5632, 5632]);
   assert.deepEqual(ids('ITEM_TM01'), [582]);
   assert.deepEqual(ids('ITEM_TM100'), [681]);
   assert.deepEqual(ids('ITEM_FIELD_ARROW'), []);
-  assert.deepEqual(ids('VAR_TEMP_0'), [16384, 16384, 16384]);
+  assert.deepEqual(ids('VAR_TEMP_0'), [16384, 16384, 16384, 16384]);
   assert.deepEqual(ids('FLAG_TEMP_SKIP_GABBY_INTERVIEW'), []);
 });
 

@@ -9653,6 +9653,141 @@
       "border_filepath": "data/layouts/LittlerootTown_PlazaVendors/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_PlazaVendors/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN",
+      "name": "NewBarkTown_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoNewBarkTownA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownB",
+      "border_filepath": "data/layouts/NewBarkTown/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/NewBarkTown/margin.bin"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_ELMS_LAB_1F",
+      "name": "NewBarkTown_ElmsLab_1F_Layout",
+      "width": 12,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoNewBarkTownElmsLab1FA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownElmsLab1FB",
+      "border_filepath": "data/layouts/NewBarkTown_ElmsLab_1F/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_ElmsLab_1F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE1_1F",
+      "name": "NewBarkTown_House1_1F_Layout",
+      "width": 11,
+      "height": 13,
+      "primary_tileset": "gTileset_JohtoNewBarkTownHouse11FA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownHouse11FB",
+      "border_filepath": "data/layouts/NewBarkTown_House1_1F/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_House1_1F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE2",
+      "name": "NewBarkTown_House2_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_JohtoNewBarkTownHouse2A",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownHouse2B",
+      "border_filepath": "data/layouts/NewBarkTown_House2/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_House2/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_ELMS_LAB_2F",
+      "name": "NewBarkTown_ElmsLab_2F_Layout",
+      "width": 13,
+      "height": 16,
+      "primary_tileset": "gTileset_JohtoNewBarkTownElmsLab2FA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownElmsLab2FB",
+      "border_filepath": "data/layouts/NewBarkTown_ElmsLab_2F/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_ElmsLab_2F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_ROUTE29",
+      "name": "Route29_Layout",
+      "width": 96,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoNewBarkTownA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownB",
+      "border_filepath": "data/layouts/Route29/border.bin",
+      "blockdata_filepath": "data/layouts/Route29/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/Route29/margin.bin"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE1_2F",
+      "name": "NewBarkTown_House1_2F_Layout",
+      "width": 10,
+      "height": 13,
+      "primary_tileset": "gTileset_JohtoNewBarkTownHouse12FA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownHouse12FB",
+      "border_filepath": "data/layouts/NewBarkTown_House1_2F/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_House1_2F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY",
+      "name": "CherrygroveCity_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoCherrygroveCityA",
+      "secondary_tileset": "gTileset_JohtoCherrygroveCityB",
+      "border_filepath": "data/layouts/CherrygroveCity/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity/map.bin",
+      "layout_version": "johto",
+      "margin_filepath": "data/layouts/CherrygroveCity/margin.bin"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_POKEMON_CENTER_1F",
+      "name": "CherrygroveCity_PokemonCenter_1F_Layout",
+      "width": 15,
+      "height": 22,
+      "primary_tileset": "gTileset_JohtoCherrygroveCityPokemonCenter1FA",
+      "secondary_tileset": "gTileset_JohtoCherrygroveCityPokemonCenter1FB",
+      "border_filepath": "data/layouts/CherrygroveCity_PokemonCenter_1F/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_PokemonCenter_1F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_MART",
+      "name": "CherrygroveCity_Mart_Layout",
+      "width": 12,
+      "height": 14,
+      "primary_tileset": "gTileset_JohtoCherrygroveCityMartA",
+      "secondary_tileset": "gTileset_JohtoCherrygroveCityMartB",
+      "border_filepath": "data/layouts/CherrygroveCity_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_Mart/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE1",
+      "name": "CherrygroveCity_House1_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_JohtoCherrygroveCityHouse1A",
+      "secondary_tileset": "gTileset_JohtoCherrygroveCityHouse1B",
+      "border_filepath": "data/layouts/CherrygroveCity_House1/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_House1/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE2",
+      "name": "CherrygroveCity_House2_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_JohtoNewBarkTownHouse11FA",
+      "secondary_tileset": "gTileset_JohtoNewBarkTownHouse11FB",
+      "border_filepath": "data/layouts/CherrygroveCity_House2/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_House2/map.bin",
+      "layout_version": "johto"
     }
   ]
 }

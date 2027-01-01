@@ -24,11 +24,11 @@
     "sumsSha256": "3c8303b314b00035f746e6410593460e361330e3bb218de160c88134a47bf9f3",
     "pacingSha256": "e43cd88450f2870af2827fb52a564b5d3a5a51db20b77a93fd40dee8553e06de"
   },
-  "E22": {
-    "revision": "bbe96fc49176dcb77fc3b21ffa36536ab9dff882",
-    "romSha256": "ecd50ffcc5266bb3859c0962e6bcbacc6ace15d412d6f53f5a65e12bac1c5490",
-    "manifestSha256": "a784bae66b1c0ddc649854578ae0722e788c1c140e897dc46ba95d013674f936",
-    "catalogSha256": "85c6eb161c86398d858bdb6e04a8c6df60cfcd2f4d49c621493c357e5b35590d",
+  "E23": {
+    "revision": "f5c117dc94d0cc0cb424f42c349e936dd2f457ab",
+    "romSha256": "05803fe5163d63d922694d4a0338c3ddc3f4ee4054ea6db196b789cecb622701",
+    "manifestSha256": "bcb90bb2352ab3191765da9f7a7ae6912b9aa5901ea807092c9447296a74dae2",
+    "catalogSha256": "8fbb57f96b47eef2071ff288f85677648fb7d4fcb031b8552b6bcf40685e2c60",
     "save": {
       "gSaveblock1": 18300,
       "gSaveblock2": 4012,
@@ -48,10 +48,10 @@
       "trainer-89-run.png": "502d64cc79413b113761cb78e56ae8d9a08a093a5fc4599f46986dd44016a987"
     }
   },
-  "F11": {
-    "revision": "bbe96fc49176dcb77fc3b21ffa36536ab9dff882",
-    "romSha256": "b713bc381cb7a0ae6a472a5e8ba04c05860bda1a897c9990c35c00f497887eec",
-    "manifestSha256": "316c633e87956afa0d1fd1258842f27abe58b637d6ae2c38572a108de460279f",
+  "F12": {
+    "revision": "f5c117dc94d0cc0cb424f42c349e936dd2f457ab",
+    "romSha256": "8b5ec23b6bac5ee0680738bcaecf7454e5416acaf69c867fc10514cf1f344afa",
+    "manifestSha256": "c35a4e581ba7b3941630abeb87b66934de91c6dc84658e881d609ed8cec9f8dc",
     "save": {
       "gSaveblock1": 18300,
       "gSaveblock2": 4012,

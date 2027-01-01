@@ -1132,6 +1132,26 @@ gStdScripts_End::
 
 .endif
 
+.if IS_HGSS
+
+	.include "data/maps/NewBarkTown/scripts.inc"
+	.include "data/maps/Route29/scripts.inc"
+	.include "data/maps/CherrygroveCity/scripts.inc"
+	.include "data/maps/NewBarkTown_ElmsLab_1F/scripts.inc"
+	.include "data/maps/NewBarkTown_House1_1F/scripts.inc"
+	.include "data/maps/NewBarkTown_House2/scripts.inc"
+	.include "data/maps/NewBarkTown_House3_1F/scripts.inc"
+	.include "data/maps/NewBarkTown_ElmsLab_2F/scripts.inc"
+	.include "data/maps/NewBarkTown_House1_2F/scripts.inc"
+	.include "data/maps/NewBarkTown_House3_2F/scripts.inc"
+	.include "data/maps/CherrygroveCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/CherrygroveCity_Mart/scripts.inc"
+	.include "data/maps/CherrygroveCity_House1/scripts.inc"
+	.include "data/maps/CherrygroveCity_House2/scripts.inc"
+	.include "data/maps/CherrygroveCity_House3/scripts.inc"
+
+.endif
+
 .if IS_DPPT
 
 	.include "data/maps/SinnohTestRoom/scripts.inc"

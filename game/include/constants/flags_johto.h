@@ -340,7 +340,15 @@
 #define FLAG_ITEM_BELL_TOWER_8F_NUGGET                               (JOHTO_FLAGS_START + 0x14B)
 #define FLAG_ITEM_BELL_TOWER_9F_HP_UP                                (JOHTO_FLAGS_START + 0x14C)
 
-// 0x14D to 0x2FF are free.
+// The story of the first maps: New Bark Town to Cherrygrove City.
+#define FLAG_HIDE_NEW_BARK_TOWN_MARILL                               (JOHTO_FLAGS_START + 0x14D)
+#define FLAG_HIDE_NEW_BARK_TOWN_FRIEND                               (JOHTO_FLAGS_START + 0x14E)
+#define FLAG_HIDE_NEW_BARK_TOWN_ELM                                  (JOHTO_FLAGS_START + 0x14F)
+#define FLAG_HIDE_CHERRYGROVE_CITY_GUIDE_GENT                        (JOHTO_FLAGS_START + 0x150)
+#define FLAG_RECEIVED_POKEGEAR                                       (JOHTO_FLAGS_START + 0x151)
+#define FLAG_RECEIVED_MYSTIC_WATER_CHERRYGROVE                       (JOHTO_FLAGS_START + 0x152)
+
+// 0x153 to 0x2FF are free.
 #define NUM_JOHTO_FLAGS 768 // Keep this a multiple of 8.
 
 #endif // GUARD_CONSTANTS_FLAGS_JOHTO_H
