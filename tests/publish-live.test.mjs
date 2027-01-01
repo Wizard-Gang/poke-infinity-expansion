@@ -134,10 +134,10 @@ function prepareOn(p, version, live, made) {
   });
   return readAttempts(p.gh).then(attempts => freeze({ actor: id, issue: issueOf(300, 'RELEASE', version), live, attempts, history: [...commits].reverse().concat(base), list: () => [],
     tags: [['v1.1.0', 1], ['v1.0.0', 0]].map(([tag, i]) => ({ version: tag, sha: commits[i] })), message: sha => issues[commits.indexOf(sha)].title,
-    get: path => path.startsWith('/actions/') ? { workflow_runs: [{ id, head_sha: path.split('=').at(-1), event: 'push', head_branch: 'main', workflow_id: path.includes('games.yml') ? 470885371 : 470444369, status: 'completed', conclusion: 'success', updated_at: at }] }
+    get: path => path.startsWith('/actions/') ? { workflow_runs: [{ id, head_sha: path.split('=').at(-1), event: 'push', head_branch: 'main', workflow_id: path.includes('games.yml') ? 476977035 : 476977037, status: 'completed', conclusion: 'success', updated_at: at }] }
       : path.startsWith('/issues/') ? issues[path.split('/')[2] - 200] : [path.split('/')[2]].map(sha => ({ number: 1, merged_at: at, merge_commit_sha: sha, base: { ref: 'main' }, title: issues[commits.indexOf(sha)].title,
         user: { id }, head: { sha }, body: '### Issue\nCloses #' + (200 + commits.indexOf(sha)) + '\n### Risk\nLow' })),
-    run: { id: 9, event: 'workflow_dispatch', workflow_id: 470782671, path: '.github/workflows/release.yml', run_attempt: 1, head_branch: 'main', head_sha: commits.at(-1), created_at: at,
+    run: { id: 9, event: 'workflow_dispatch', workflow_id: 477048408, path: '.github/workflows/release.yml', run_attempt: 1, head_branch: 'main', head_sha: commits.at(-1), created_at: at,
       actor: { id }, triggering_actor: { id }, repository: repo, head_repository: repo } }));
 }
 
