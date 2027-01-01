@@ -7043,8 +7043,8 @@ bool32 IsMonValidForBattle(struct Pokemon *mon)
     return species != SPECIES_NONE && species != SPECIES_EGG;
 }
 
-// The Johto Pokédex. It has no source file of its own, and it stands below every debug message,
-// because a new object file or a moved line number changes the ROMs of the other games.
+// The Johto Pokédex. It has no source file of its own, and it stands below every recorded
+// line number, because a new object file or a moved line changes the ROMs of the other games.
 // The order was compared with Pokémon Heart and Soul, whose authors docs/contracts/regions.md credits.
 #if IS_HGSS
 
