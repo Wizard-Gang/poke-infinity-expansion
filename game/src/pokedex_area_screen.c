@@ -44,6 +44,10 @@
 #define MAP_GROUP_DUNGEONS_FRLG MAP_GROUP(MAP_VIRIDIAN_FOREST)
 #define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
 #define MAP_GROUP_SPECIAL_AREA_FRLG MAP_GROUP(MAP_NAVEL_ROCK_EXTERIOR_FRLG)
+#if IS_HGSS
+#define MAP_GROUP_TOWNS_AND_ROUTES_JOHTO MAP_GROUP(MAP_ROUTE29)
+#define MAP_GROUP_INDOOR_JOHTO MAP_GROUP(MAP_SPROUT_TOWER_2F) // Johto's towers and caves share a group with its houses.
+#endif
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -350,12 +354,18 @@ static void FindMapsWithMon(enum Species species)
             {
             case MAP_GROUP_TOWNS_AND_ROUTES:
             case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
+#if IS_HGSS
+            case MAP_GROUP_TOWNS_AND_ROUTES_JOHTO:
+#endif
                 SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             case MAP_GROUP_DUNGEONS:
             case MAP_GROUP_DUNGEONS_FRLG:
             case MAP_GROUP_SPECIAL_AREA:
             case MAP_GROUP_SPECIAL_AREA_FRLG:
+#if IS_HGSS
+            case MAP_GROUP_INDOOR_JOHTO:
+#endif
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             }
@@ -376,6 +386,23 @@ static void FindMapsWithMon(enum Species species)
         }
     }
 }
+
+#if TESTING
+// Counts the places that the area screen would show for a species, and reports the last of each kind.
+void TestFindMapsWithMon(enum Species species, struct TestPokedexAreas *areas)
+{
+    sPokedexAreaScreen = AllocZeroed(sizeof(*sPokedexAreaScreen));
+    FindMapsWithMon(species);
+    areas->numRoutes = sPokedexAreaScreen->numOverworldAreas;
+    areas->numMarkers = sPokedexAreaScreen->numSpecialAreas;
+    areas->route = areas->marker = MAPSEC_NONE;
+    if (areas->numRoutes != 0)
+        areas->route = sPokedexAreaScreen->overworldAreasWithMons[areas->numRoutes - 1].regionMapSectionId;
+    if (areas->numMarkers != 0)
+        areas->marker = sPokedexAreaScreen->specialAreaRegionMapSectionIds[areas->numMarkers - 1];
+    FREE_AND_SET_NULL(sPokedexAreaScreen);
+}
+#endif // TESTING
 
 static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
 {
