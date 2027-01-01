@@ -1,4 +1,4 @@
-// The sealed package and its report (#22), read once into memory. What was checked is exactly what is sent.
+// The sealed package and its report, read once into memory. What was checked is exactly what is sent.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,7 +24,7 @@ function readFiles(dir, files) {
   }));
 }
 
-// `verify` measures the whole package against its own list and the games' contracts (#22), and returns package.json.
+// `verify` measures the whole package against its own list and the games' contracts, and returns package.json.
 export function readPackage(dir, report, verify = verifyPackage) {
   const pack = verify(dir);
   need(report.format === 1, 'Unknown report format');

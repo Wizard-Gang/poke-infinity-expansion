@@ -147,6 +147,8 @@ test('read the frozen SHA from the receipt, reject malformed outputs and skip on
   check('prepare ' + fields, 'action=prepare\nsha=' + sha + '\n');
   check('prepare ' + fields.replace('v1.2.3', 'live-' + '0'.repeat(16)), 'action=prepare\nsha=' + sha + '\n');
   check('noop ' + fields, 'action=noop\nsha=' + sha + '\n');
+  for (const number of ['9999', '10000', '99999']) check('prepare ' + fields.replace('5', number), 'action=prepare\nsha=' + sha + '\n');
+  for (const number of ['0', '00005', '100000']) check('prepare ' + fields.replace('5', number));
   for (const invalid of ['', 'prepare', 'unknown ' + fields, 'prepare ' + fields + ' extra',
     'prepare ' + fields.replace(sha, 'main'), 'prepare ' + fields + '\naction=noop']) check(invalid);
   assert.deepEqual([...receipt.matchAll(/^ +if: (.+)$/gm)].map(m => m[1]),

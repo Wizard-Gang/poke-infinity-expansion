@@ -1,4 +1,4 @@
-# Release tag safeguards (#27)
+# Release tag safeguards
 
 This is an offline proposal. Keep the current production lock and audit pins unchanged.
 Run `node --test tests/tag-plan.test.mjs` to exercise the model.
@@ -38,12 +38,14 @@ Never expose its credentials to agents, workflows or pull requests.
    Pause releases on discrepancies and reconcile against the serving package.
    Preserve unexpected refs for investigation.
 
-Record sanitized denial results, SHA and audit evidence on #27. The release writer
+Record sanitized denial results, SHA and audit evidence on the issue that
+activates these safeguards. The release writer
 now checks each phase with a separate administrative reader. Its normal
 entry points remain read-only for tags. No live credentials, grant or
 ruleset mutation client is supplied by this change. Require isolated evidence,
-independent review of the writer and audit integration, #29 completion and #143
-recorded verification before owner activation. Tag the first release before the
+independent review of the writer and audit integration, the completed switch to
+a single publisher and the recorded verification of the first release before
+owner activation. Tag the first release before the
 second release proceeds.
 
 ## Writer integration and recovery

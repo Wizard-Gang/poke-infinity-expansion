@@ -1,4 +1,4 @@
-// The publisher with the real package reader (#22) and the real attempt record (#23). GitHub and the provider are made up.
+// The publisher with the real package reader and the real attempt record. GitHub and the provider are made up.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -43,7 +43,7 @@ function fakeGitHub() {
   return hub;
 }
 
-// A sealed package of two made-up games, with the checks and the report that #22 writes for it.
+// A sealed package of two made-up games, with the checks and the report that the package check writes for it.
 async function setup(t) {
   const base = mkdtempSync(join(tmpdir(), 'publish-record-')), dist = join(base, 'dist');
   t.after(() => {

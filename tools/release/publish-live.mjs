@@ -1,4 +1,4 @@
-// Connects the publisher with the check of the live site and the rollback plan (#25). Nothing here writes to a provider or to GitHub.
+// Connects the publisher with the check of the live site and the rollback plan. Nothing here writes to a provider or to GitHub.
 import * as github from '../governance/api.mjs';
 import { destination, judge, observe } from './live.mjs';
 import { verifyPackage } from './package.mjs';

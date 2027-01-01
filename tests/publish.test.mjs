@@ -81,7 +81,7 @@ function fakeProvider({ site = oldSite, service = 'old code' } = {}) {
   return world;
 }
 
-// A tested package on disk, with the report that #22 would write for it.
+// A tested package on disk, with the report that the package check would write for it.
 function setup(t, { site = { ...oldSite, 'style.css': 'a{color:red}' }, service = 'new code', world = fakeProvider(), known = oldSite, change = () => {} } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'publish-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
