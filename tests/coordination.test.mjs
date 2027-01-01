@@ -7,7 +7,7 @@ import { claim, next, verifyWriter } from '../tools/coordination/dispatch.mjs';
 const base = 'a'.repeat(40);
 const writer = { id: 24, login: 'writer', type: 'User' };
 const bot = { login: 'github-actions[bot]', type: 'Bot' };
-const repo = { full_name: 'Wizard-Gang/poke-infinity-expansion', id: 1520818646, default_branch: 'main' };
+const repo = { full_name: 'Wizard-Gang/pokeinfinity-expansion', id: 1520818646, default_branch: 'main' };
 
 function fixture() {
   const issues = [], notes = new Map(), pulls = [], branches = [], writes = [];
@@ -19,7 +19,7 @@ function fixture() {
         '### Risk', 'High', '### Risk rationale', 'Misleading an agent', '### Scope', 'One scoped improvement',
         '### Acceptance', '- AC1 | Clean checkout | run checks | pass safely | `npm run check`',
         '### Controls', 'Paths: ' + paths, 'Requires: ' + requires,
-        'References: [guide](https://github.com/Wizard-Gang/poke-infinity-expansion/blob/' + base + '/AGENTS.md)',
+        'References: [guide](https://github.com/Wizard-Gang/pokeinfinity-expansion/blob/' + base + '/AGENTS.md)',
         'Baseline: Missing source context', 'Environment: Node 22 with Git',
         'Evidence: Verify safe refusal with offline tests', '### Recovery', 'Restore the last good tree.'].join('\n') };
     if (type === 'RELEASE') issue.title = issue.title.split(' Example')[0] + ' v1.2.3';

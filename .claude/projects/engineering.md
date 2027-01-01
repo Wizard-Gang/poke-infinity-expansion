@@ -1,6 +1,6 @@
 # Engineering role
 
-Start with the [walkthrough #3](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/3) and [board #2](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/2), then choose work from the [goal board #4](https://github.com/Wizard-Gang/poke-infinity-expansion/issues/4). Follow [the shared rules](../../AGENTS.md) on every resume.
+Start with the [walkthrough #3](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/3) and [board #2](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/2), then choose work from the [goal board #4](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/4). Follow [the shared rules](../../AGENTS.md) on every resume.
 
 ## Select one action
 
