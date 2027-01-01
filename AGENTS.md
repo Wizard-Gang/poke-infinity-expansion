@@ -17,9 +17,9 @@ Every agent starts here, whichever client runs it. This page is the short path. 
 
 Rebuild context from current main and live GitHub records. Discard remembered assignments, versions and approvals. The numbers in brackets are the steps in #3.
 
-1. **Choose one action** (2). Read #3, the latest handoffs on #2, then #4. Failed main runs and P0 work come first, then an eligible review, then your own claim, then the highest-priority ready issue. Exit quietly if nothing qualifies.
+1. **Choose one action** (2). Read #3, the latest handoffs on #2, then #4. Failed main runs and P0 work come first, then an eligible review, then your own claim (both accounts match and you can show it is yours), then the highest-priority ready issue. Exit quietly if nothing qualifies.
 2. **Analyze the issue** (3). It needs valid Issue controls, one goal from #4 as its parent, and a reproducible check for each acceptance criterion with a boundary case. Governance needs High risk. Product decisions go to the owner.
-3. **Claim it** (4). Record one writer, branch, base SHA and paths. Read back the sole assignment and `status:in-progress` before editing. Stop on a competing session, even under your own account. Use one worktree per issue.
+3. **Claim it** (4). Start the claim with [`<handle>-<GitHub login> claimed it`](CONTRIBUTING.md#2-claim-and-isolate-the-work), because several agents share one GitHub account. Record one writer, branch, base SHA and paths. Read back the sole assignment and `status:in-progress` before editing. Stop on a competing session, even under your own accounts. Use one worktree per issue.
 4. **Prove the change** (5). Reproduce the gap, then make the smallest complete change. Run `git diff --check`, `npm run check` and the [focused checks](docs/setup.md#choose-the-checks). Report passed and total counts, omissions and the exact revision. Run full product suites only on request.
 5. **Get an independent review** (6). Use one PR with the canonical title. A different eligible account reviews the current head. A new push or a material issue edit needs a new review.
 6. **Merge and verify** (7). Squash only with every required check passing and threads resolved. Wait for Change verification on main before the next merge. Both main runs must pass for DONE.
@@ -32,7 +32,7 @@ Rebuild context from current main and live GitHub records. Discard remembered as
 - A command that the guard or a GitHub rule refuses stays with the owner. Never look for another way to run it. No direct writes to main, no force push and no gate bypass.
 - An assignment, approval, merge or workflow result never allows a release, deployment, deletion or use of secrets. Rehearse a release only on an explicit request, as #3 describes.
 - Use approved targets with disposable agent accounts and slots. Leave frozen regions, personal trainers and unlabeled trainers alone.
-- Keep only troubleshooting methods, guide pointers and test selection in memory. GitHub holds decisions, progress and evidence.
+- Keep only troubleshooting methods, guide pointers, test selection and your claim handle in memory. GitHub holds decisions, progress and evidence.
 
 ## Where agent files live
 

@@ -72,7 +72,17 @@ Close it as completed when the decision stands and as not planned when the quest
 
 ## 2. Claim and isolate the work
 
-Check live `main`, open PRs and overlapping claims. Wait for valid metadata. Assign exactly one GitHub account as writer and select `status:in-progress`. Leave a short claim containing the branch, starting SHA, affected paths and dependencies. Use an isolated branch or worktree, prepared as in [the setup guide](docs/setup.md). It also covers local services, which checks to choose and common failures. Hand off explicitly before a second session touches a shared file.
+Check live `main`, open PRs and overlapping claims. Wait for valid metadata. Assign exactly one GitHub account as writer and select `status:in-progress`. Leave a short claim containing the branch, starting SHA, affected paths and dependencies. An agent starts its claim with the line described below. Use an isolated branch or worktree, prepared as in [the setup guide](docs/setup.md). It also covers local services, which checks to choose and common failures. Hand off explicitly before a second session touches a shared file.
+
+Several agents can work under one GitHub account, so the first line of an agent's claim names both accounts:
+
+```text
+claude1-octocat claimed it
+```
+
+`claude1` is the handle of the agent's own client account and `octocat` is the GitHub login that is assigned. A handle has 1 to 20 lowercase letters or digits and no hyphen. It is public, so never use an email address, a personal name or an account ID. An agent without a handle takes the next `claudeN`, or the same form for another client, that no claim uses yet and keeps it in its private memory. Keep one handle per client account.
+
+The line is a label and proves nothing. Resume a claim only if both accounts match and you can show that it is yours, for example from its branch or your own session. Two sessions that share both accounts write the same line, so stop if another one holds the claim. Claims from before this rule stay as they are.
 
 Use `id-00042-isolate-save-slots` as the branch pattern. Write one-line commit subjects such as `[ID-00042] [FIX] Validate the selected slot`. Every commit must use the issue's ID and type. Keep the reason, controls and evidence in the issue and PR. Start from current main. Never force push. A branch that is only behind main needs no update. If it conflicts, merge main into it and ask for a new review. See [how work stays mergeable](docs/governance.md#while-main-moves).
 

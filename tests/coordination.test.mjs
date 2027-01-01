@@ -32,7 +32,7 @@ function fixture() {
   add(2);
   add(3);
   const work = add(42);
-  const request = { issue: 42, base, request: 'b'.repeat(32), content: reconcile(work, null, { stage: 'ready' }).record.content };
+  const request = { issue: 42, base, handle: 'claude1', request: 'b'.repeat(32), content: reconcile(work, null, { stage: 'ready' }).record.content };
   const event = { action: 'agent-claim', repository: repo, sender: writer, client_payload: request };
   const state = { reviews: [], main: base, permission: 'write', result: 'success', failAfter: 0 };
   const find = n => issues.find(i => i.number === Number(n));
@@ -119,6 +119,23 @@ test('same-account sessions cannot share a claim or steal overlapping paths', as
   assert.notEqual((await next(f.gh))?.issue, 75);
   assert.deepEqual(f.work.assignees, [writer]);
   assert.equal(f.notes.get(2).length, 2);
+});
+
+test('a claim names the agent account and the GitHub account, and another handle cannot use it', async () => {
+  const f = fixture();
+  await claim(f.event, f.gh);
+  assert.equal(f.notes.get(42)[1].body.split('\n')[1], 'claude1-writer claimed it');
+  const other = { ...f.request, handle: 'claude2' };
+  await assert.rejects(verifyWriter(other, writer, f.gh));
+  await assert.rejects(claim({ ...f.event, client_payload: other }, f.gh));
+  assert.equal(f.writes.length, 5);
+  for (const handle of [undefined, '', 'name@example.com', 'claude-1', 'Claude1', 'a'.repeat(21), 'claude1\n', ['claude1']]) {
+    const g = fixture();
+    await assert.rejects(claim({ ...g.event, client_payload: { ...g.request, handle } }, g.gh), /Invalid claim request/);
+    assert.deepEqual(g.writes, []);
+  }
+  const g = fixture();
+  await claim({ ...g.event, client_payload: { ...g.request, handle: 'a'.repeat(20) } }, g.gh);
 });
 
 test('recover each committed write exactly once, including an ambiguous board post', async () => {
