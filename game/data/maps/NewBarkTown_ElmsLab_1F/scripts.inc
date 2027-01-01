@@ -1,5 +1,136 @@
 NewBarkTown_ElmsLab_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, NewBarkTown_ElmsLab_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, NewBarkTown_ElmsLab_1F_OnFrame
 	.byte 0
+
+NewBarkTown_ElmsLab_1F_OnTransition:
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, NewBarkTown_ElmsLab_1F_EventScript_FriendIsLyra
+	call_if_eq VAR_RESULT, FEMALE, NewBarkTown_ElmsLab_1F_EventScript_FriendIsEthan
+	setflag FLAG_TEMP_11
+	call_if_ne VAR_ELMS_LAB_STATE, 4, NewBarkTown_ElmsLab_1F_EventScript_HideOfficer
+	call_if_eq VAR_ELMS_LAB_STATE, 6, NewBarkTown_ElmsLab_1F_EventScript_HideAssistant
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_FriendIsLyra:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	return
+
+NewBarkTown_ElmsLab_1F_EventScript_FriendIsEthan:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	return
+
+NewBarkTown_ElmsLab_1F_EventScript_HideOfficer:
+	setflag FLAG_TEMP_12
+	return
+
+@ He brings the Egg to Violet City.
+NewBarkTown_ElmsLab_1F_EventScript_HideAssistant:
+	setflag FLAG_TEMP_13
+	return
+
+NewBarkTown_ElmsLab_1F_OnFrame:
+	map_script_2 VAR_ELMS_LAB_STATE, 4, NewBarkTown_ElmsLab_1F_EventScript_Investigation
+	.2byte 0
+
+NewBarkTown_ElmsLab_1F_EventScript_Investigation::
+	lockall
+	applymovement LOCALID_PLAYER, NewBarkTown_ElmsLab_1F_Movement_PlayerRunsUp
+	waitmovement 0
+	applymovement LOCALID_ELMS_LAB_OFFICER, NewBarkTown_ElmsLab_1F_Movement_OfficerLooksRight
+	waitmovement 0
+	msgbox NewBarkTown_ElmsLab_1F_Text_WhoAreYou, MSGBOX_DEFAULT
+	closemessage
+	playse SE_EXIT
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_ELMS_LAB_FRIEND
+	waitse
+	applymovement LOCALID_ELMS_LAB_FRIEND, NewBarkTown_ElmsLab_1F_Movement_FriendRunsUp
+	applymovement LOCALID_ELMS_LAB_OFFICER, NewBarkTown_ElmsLab_1F_Movement_OfficerLooksDown
+	waitmovement LOCALID_ELMS_LAB_OFFICER
+	waitmovement LOCALID_ELMS_LAB_FRIEND
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, NewBarkTown_ElmsLab_1F_EventScript_HoldOnLyra
+	call_if_eq VAR_RESULT, FEMALE, NewBarkTown_ElmsLab_1F_EventScript_HoldOnEthan
+	closemessage
+	applymovement LOCALID_ELMS_LAB_OFFICER, NewBarkTown_ElmsLab_1F_Movement_OfficerThinks
+	waitmovement 0
+	msgbox NewBarkTown_ElmsLab_1F_Text_HisName, MSGBOX_DEFAULT
+NewBarkTown_ElmsLab_1F_EventScript_NameRival:
+	closemessage
+	fadescreen FADE_TO_BLACK
+	callnative NameJohtoRival, requests_effects=1
+	waitstate
+	msgbox NewBarkTown_ElmsLab_1F_Text_RivalWasHisName, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NewBarkTown_ElmsLab_1F_EventScript_NameRivalAgain
+	msgbox NewBarkTown_ElmsLab_1F_Text_ThanksForHelping, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ELMS_LAB_FRIEND, NewBarkTown_ElmsLab_1F_Movement_FriendMakesWay
+	applymovement LOCALID_ELMS_LAB_OFFICER, NewBarkTown_ElmsLab_1F_Movement_OfficerLeaves
+	waitmovement LOCALID_ELMS_LAB_OFFICER
+	waitmovement LOCALID_ELMS_LAB_FRIEND
+	playse SE_EXIT
+	removeobject LOCALID_ELMS_LAB_OFFICER
+	waitse
+	applymovement LOCALID_ELMS_LAB_FRIEND, NewBarkTown_ElmsLab_1F_Movement_FriendComesCloser
+	waitmovement 0
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, NewBarkTown_ElmsLab_1F_EventScript_InnocentLyra
+	call_if_eq VAR_RESULT, FEMALE, NewBarkTown_ElmsLab_1F_EventScript_InnocentEthan
+	closemessage
+	applymovement LOCALID_ELMS_LAB_FRIEND, NewBarkTown_ElmsLab_1F_Movement_FriendLeaves
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_ELMS_LAB_FRIEND
+	waitse
+	applymovement LOCALID_PLAYER, NewBarkTown_ElmsLab_1F_Movement_LookUp
+	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_LookDown
+	waitmovement LOCALID_ELM
+	waitmovement LOCALID_PLAYER
+	msgbox NewBarkTown_ElmsLab_1F_Text_BigDiscovery, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message NewBarkTown_ElmsLab_1F_Text_HandedEgg
+	waitmessage
+	waitfanfare
+	closemessage
+	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_ElmJumpsBack
+	waitmovement 0
+	msgbox NewBarkTown_ElmsLab_1F_Text_ThisIsAnEgg, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_ElmRunsDown
+	waitmovement 0
+	msgbox NewBarkTown_ElmsLab_1F_Text_GymChallenge, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_ElmThinks
+	waitmovement 0
+	msgbox NewBarkTown_ElmsLab_1F_Text_TalkToMom, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_ElmRunsDown
+	waitmovement 0
+	setvar VAR_ELMS_LAB_STATE, 5
+	setvar VAR_ROUTE29_STATE, 1
+	releaseall
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_NameRivalAgain:
+	msgbox NewBarkTown_ElmsLab_1F_Text_ThatsNotIt, MSGBOX_DEFAULT
+	goto NewBarkTown_ElmsLab_1F_EventScript_NameRival
+
+NewBarkTown_ElmsLab_1F_EventScript_HoldOnLyra:
+	msgbox NewBarkTown_ElmsLab_1F_Text_HoldOnLyra, MSGBOX_DEFAULT
+	return
+
+NewBarkTown_ElmsLab_1F_EventScript_HoldOnEthan:
+	msgbox NewBarkTown_ElmsLab_1F_Text_HoldOnEthan, MSGBOX_DEFAULT
+	return
+
+NewBarkTown_ElmsLab_1F_EventScript_InnocentLyra:
+	msgbox NewBarkTown_ElmsLab_1F_Text_InnocentLyra, MSGBOX_DEFAULT
+	return
+
+NewBarkTown_ElmsLab_1F_EventScript_InnocentEthan:
+	msgbox NewBarkTown_ElmsLab_1F_Text_InnocentEthan, MSGBOX_DEFAULT
+	return
 
 NewBarkTown_ElmsLab_1F_EventScript_Welcome::
 	lockall
@@ -111,7 +242,13 @@ NewBarkTown_ElmsLab_1F_EventScript_StarterMachine::
 	end
 
 NewBarkTown_ElmsLab_1F_EventScript_StarterMachineLocked:
+	goto_if_ge VAR_ELMS_LAB_STATE, 4, NewBarkTown_ElmsLab_1F_EventScript_StarterMachineOneLeft
 	msgbox NewBarkTown_ElmsLab_1F_Text_TwoLeft, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_StarterMachineOneLeft:
+	msgbox NewBarkTown_ElmsLab_1F_Text_OneLeft, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -172,6 +309,9 @@ NewBarkTown_ElmsLab_1F_EventScript_AssistantLeaves:
 NewBarkTown_ElmsLab_1F_EventScript_Elm::
 	lock
 	faceplayer
+	goto_if_ge VAR_ELMS_LAB_STATE, 7, NewBarkTown_ElmsLab_1F_EventScript_ElmHowIsEgg
+	goto_if_eq VAR_ELMS_LAB_STATE, 6, NewBarkTown_ElmsLab_1F_EventScript_ElmMeetAssistant
+	goto_if_eq VAR_ELMS_LAB_STATE, 5, NewBarkTown_ElmsLab_1F_EventScript_ElmGoodLuck
 	goto_if_ge VAR_ELMS_LAB_STATE, 2, NewBarkTown_ElmsLab_1F_EventScript_ElmMrPokemon
 	msgbox NewBarkTown_ElmsLab_1F_Text_WhereAreYouGoing, MSGBOX_DEFAULT
 	release
@@ -182,9 +322,25 @@ NewBarkTown_ElmsLab_1F_EventScript_ElmMrPokemon:
 	release
 	end
 
+NewBarkTown_ElmsLab_1F_EventScript_ElmGoodLuck:
+	msgbox NewBarkTown_ElmsLab_1F_Text_DontGiveUp, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_ElmMeetAssistant:
+	msgbox NewBarkTown_ElmsLab_1F_Text_MeetAssistant, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_ElmHowIsEgg:
+	msgbox NewBarkTown_ElmsLab_1F_Text_HowIsEgg, MSGBOX_DEFAULT
+	release
+	end
+
 NewBarkTown_ElmsLab_1F_EventScript_Assistant::
 	lock
 	faceplayer
+	goto_if_ge VAR_ELMS_LAB_STATE, 5, NewBarkTown_ElmsLab_1F_EventScript_AssistantStolen
 	goto_if_ge VAR_ELMS_LAB_STATE, 3, NewBarkTown_ElmsLab_1F_EventScript_AssistantAdvice
 	msgbox NewBarkTown_ElmsLab_1F_Text_NotTheProfessor, MSGBOX_DEFAULT
 	release
@@ -229,6 +385,11 @@ NewBarkTown_ElmsLab_1F_EventScript_Books4::
 
 NewBarkTown_ElmsLab_1F_EventScript_Desk::
 	msgbox NewBarkTown_ElmsLab_1F_Text_Desk, MSGBOX_SIGN
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_AssistantStolen:
+	msgbox NewBarkTown_ElmsLab_1F_Text_LoudNoise, MSGBOX_DEFAULT
+	release
 	end
 
 NewBarkTown_ElmsLab_1F_Movement_WalkUpFrom2:
@@ -504,3 +665,253 @@ NewBarkTown_ElmsLab_1F_Text_Desk:
 	.string "You found a memo... If a Pokémon is\n"
 	.string "trying to evolve, you can stop it.\p"
 	.string "Press the B Button during evolution.$"
+
+NewBarkTown_ElmsLab_1F_Movement_PlayerRunsUp:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	face_left
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_OfficerLooksRight:
+	walk_in_place_right
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_FriendRunsUp:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	jump_in_place_up
+	jump_in_place_up
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_OfficerLooksDown:
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_in_place_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_OfficerThinks:
+	emote_exclamation_mark
+	delay_2
+	face_down
+	delay_16
+	delay_16
+	face_right
+	delay_16
+	delay_16
+	face_down
+	delay_16
+	delay_16
+	face_right
+	delay_16
+	delay_16
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_FriendMakesWay:
+	face_left
+	lock_facing_direction
+	walk_right
+	unlock_facing_direction
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	face_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_OfficerLeaves:
+	face_down
+	delay_8
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_right
+	walk_right
+	face_down
+	walk_down
+	walk_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_FriendComesCloser:
+	walk_left
+	walk_up
+	walk_up
+	walk_in_place_right
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_FriendLeaves:
+	face_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_ElmJumpsBack:
+	jump_in_place_down
+	lock_facing_direction
+	walk_fast_up
+	unlock_facing_direction
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_ElmRunsDown:
+	walk_fast_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Movement_ElmThinks:
+	face_up
+	walk_slow_up
+	delay_16
+	delay_16
+	face_down
+	step_end
+
+NewBarkTown_ElmsLab_1F_Text_WhoAreYou:
+	.string "Who are you? We are investigating the\n"
+	.string "case of the missing Pokémon here...\p"
+	.string "Rule number one! “Whoever did it will\n"
+	.string "come back to the site.”\p"
+	.string "Oh my... So you must be... the one who did\n"
+	.string "it?$"
+
+NewBarkTown_ElmsLab_1F_Text_HoldOnLyra:
+	.string "Lyra: Hold on a second! He has nothing\n"
+	.string "to do with it!\p"
+	.string "I saw it. There was a red-haired boy\n"
+	.string "looking into the building!$"
+
+NewBarkTown_ElmsLab_1F_Text_HoldOnEthan:
+	.string "Ethan: Hold on a second! She has\n"
+	.string "nothing to do with it!\p"
+	.string "I saw it. There was a red-haired boy\n"
+	.string "looking into the building!$"
+
+NewBarkTown_ElmsLab_1F_Text_HisName:
+	.string "What? You battled a boy like that?\p"
+	.string "He must be the one who did it... Did you\n"
+	.string "happen to get his name?$"
+
+NewBarkTown_ElmsLab_1F_Text_RivalWasHisName:
+	.string "I see! So {RIVAL} was his name.$"
+
+NewBarkTown_ElmsLab_1F_Text_ThanksForHelping:
+	.string "Thanks for helping my investigation!\p"
+	.string "My next assignment is to search for\n"
+	.string "this red-haired individual.$"
+
+NewBarkTown_ElmsLab_1F_Text_ThatsNotIt:
+	.string "That’s not it?\p"
+	.string "Then can you tell me what the name was?$"
+
+NewBarkTown_ElmsLab_1F_Text_InnocentLyra:
+	.string "Lyra: {PLAYER}! I’m glad they\n"
+	.string "understand you are innocent.\p"
+	.string "See you later!$"
+
+NewBarkTown_ElmsLab_1F_Text_InnocentEthan:
+	.string "Ethan: {PLAYER}! I’m glad they\n"
+	.string "understand you are innocent.\p"
+	.string "See you later!$"
+
+NewBarkTown_ElmsLab_1F_Text_BigDiscovery:
+	.string "Professor Elm: {PLAYER}, this is\n"
+	.string "terrible...\p"
+	.string "Oh, yes, what was Mr. Pokémon’s big\n"
+	.string "discovery?$"
+
+NewBarkTown_ElmsLab_1F_Text_HandedEgg:
+	.string "{PLAYER} handed the Mystery Egg to\n"
+	.string "Professor Elm.$"
+
+NewBarkTown_ElmsLab_1F_Text_ThisIsAnEgg:
+	.string "Professor Elm: Huh? This is an...Egg,\n"
+	.string "isn’t it?\p"
+	.string "This Egg may be something I’ve never\n"
+	.string "seen...still it’s just an Egg.\p"
+	.string "Mr. Pokémon is always fascinated by\n"
+	.string "Eggs.\p"
+	.string "Well, since he gave it to us, we might as\n"
+	.string "well find out what secret it holds.\p"
+	.string "I’ll keep it for a while to find out\n"
+	.string "about the Egg.$"
+
+NewBarkTown_ElmsLab_1F_Text_GymChallenge:
+	.string "Professor Elm: What?!\p"
+	.string "Professor Oak gave you a Pokédex?\p"
+	.string "{PLAYER}, is that true? Th-that’s\n"
+	.string "incredible!\p"
+	.string "He is superb at seeing the potential of\n"
+	.string "people as Trainers.\p"
+	.string "Wow, {PLAYER}. I knew you were a\n"
+	.string "little different. Things are going to be\l"
+	.string "fun!\p"
+	.string "Your Pokémon seem to really like you, so\n"
+	.string "why don’t you...take the Pokémon Gym\l"
+	.string "challenge?\p"
+	.string "If you manage to defeat all the Gym\n"
+	.string "Leaders, you’ll eventually challenge\l"
+	.string "the Pokémon League Champion!\p"
+	.string "...Or not! Ha ha!\p"
+	.string "Becoming the Champion is not at all\n"
+	.string "easy, but you can certainly challenge\l"
+	.string "Violet City’s Gym.$"
+
+NewBarkTown_ElmsLab_1F_Text_TalkToMom:
+	.string "...{PLAYER}. Challenging the Gyms\n"
+	.string "scattered around will be a long\l"
+	.string "journey.\p"
+	.string "Before you leave, make sure that you\n"
+	.string "talk to your mom.$"
+
+NewBarkTown_ElmsLab_1F_Text_DontGiveUp:
+	.string "Professor Elm: Don’t give up! I’ll call if\n"
+	.string "I learn anything about that Egg!$"
+
+NewBarkTown_ElmsLab_1F_Text_MeetAssistant:
+	.string "Professor Elm: {PLAYER}? Didn’t you\n"
+	.string "meet my assistant?\p"
+	.string "He should have met you with the Egg at\n"
+	.string "Violet City’s Poké Mart.$"
+
+NewBarkTown_ElmsLab_1F_Text_HowIsEgg:
+	.string "Professor Elm: Hi, {PLAYER}! How are\n"
+	.string "you?\p"
+	.string "How is the Egg doing? Are you taking it\n"
+	.string "everywhere you go?\p"
+	.string "Time and care will make it hatch and\n"
+	.string "give you a healthy Pokémon eventually!$"
+
+NewBarkTown_ElmsLab_1F_Text_LoudNoise:
+	.string "There was a loud noise outside... When\n"
+	.string "we went to look, someone stole a\l"
+	.string "Pokémon.\p"
+	.string "Sigh... That stolen Pokémon.\p"
+	.string "I wonder how it’s doing. They say a\n"
+	.string "Pokémon raised by a bad person turns\l"
+	.string "bad itself.$"
+
+NewBarkTown_ElmsLab_1F_Text_OneLeft:
+	.string "There is one valuable Pokémon left! You\n"
+	.string "didn’t notice before, but it is behind\l"
+	.string "thick glass walls now so nothing bad\l"
+	.string "can happen to it!$"

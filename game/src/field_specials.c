@@ -5785,3 +5785,14 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+#if IS_HGSS
+void NameJohtoRival(struct ScriptContext *ctx)
+{
+    static const u8 sDefaultName[] = _("Silver");
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE | SCREFF_SAVE);
+    StringCopy(gSaveBlock1Ptr->rivalName, sDefaultName);
+    DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+#endif
