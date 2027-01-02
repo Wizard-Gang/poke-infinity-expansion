@@ -19,7 +19,8 @@
 // 0: the rival is with the Elder, 1: he left
 #define VAR_SPROUT_TOWER_STATE        (JOHTO_VARS_START + 40)
 // 0: Elm waits, 1: the player chooses a Pokémon, 2: the assistant has Potions, 3: on the way to Mr. Pokémon,
-// 4: on the way back with the Egg, 5: Elm has the Egg, 6: his assistant brings it to Violet City, 7: the player has it
+// 4: on the way back with the Egg, 5: Elm has the Egg, 6: his assistant brings it to Violet City, 7: the player has it,
+// 8: Elm saw what hatched and gave the Everstone
 #define VAR_ELMS_LAB_STATE            (JOHTO_VARS_START + 112)
 // One bit for each Apricorn tree that was picked today. Both are cleared every day.
 #define VAR_JOHTO_APRICORN_TREES_1    (JOHTO_VARS_START + 143)
