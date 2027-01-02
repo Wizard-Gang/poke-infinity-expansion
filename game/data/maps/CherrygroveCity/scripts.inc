@@ -70,6 +70,7 @@ CherrygroveCity_EventScript_GuideGent::
 	waitmessage
 	waitfanfare
 	msgbox CherrygroveCity_Text_HoldB, MSGBOX_DEFAULT
+	call CherrygroveCity_EventScript_GetMapCard
 	closemessage
 	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GentGoesHome
 	waitmovement 0
@@ -80,6 +81,16 @@ CherrygroveCity_EventScript_GuideGent::
 	endfollowerscene
 	releaseall
 	end
+
+@ The Pokégear shows the map once VAR_CHERRYGROVE_CITY_STATE is 1.
+CherrygroveCity_EventScript_GetMapCard::
+	msgbox CherrygroveCity_Text_OneMoreGift, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message CherrygroveCity_Text_ReceivedMapCard
+	waitmessage
+	waitfanfare
+	msgbox CherrygroveCity_Text_ReadTheMap, MSGBOX_DEFAULT
+	return
 
 CherrygroveCity_EventScript_Meet13:
 	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GentComesToRow13
@@ -699,6 +710,19 @@ CherrygroveCity_Text_ReceivedShoes:
 CherrygroveCity_Text_HoldB:
 	.string "The instructions read, “Hold the\n"
 	.string "B Button down to sprint.”$"
+
+CherrygroveCity_Text_OneMoreGift:
+	.string "And one more thing! Let me put this in\n"
+	.string "your Pokégear.$"
+
+CherrygroveCity_Text_ReceivedMapCard::
+	.string "The Map Card was added to the\n"
+	.string "Pokégear!$"
+
+CherrygroveCity_Text_ReadTheMap::
+	.string "Now your Pokégear shows a map. You can\n"
+	.string "open it from the menu at any time.\p"
+	.string "I wish you luck on your journey!$"
 
 CherrygroveCity_Text_MysticWater:
 	.string "A Pokémon I caught had an item. I think\n"
