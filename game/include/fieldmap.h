@@ -69,5 +69,10 @@ bool32 AreCoordsInsidePlayerMap(s16 x, s16 y);
 
 // field_region_map.c
 void FieldInitRegionMap(MainCallback callback);
+#if IS_HGSS
+void FieldInitPokegear(MainCallback callback);
+bool32 PokegearClockWorks(u16 errors);
+u32 Pokegear_TestClock(const u8 **text); // For tests.
+#endif
 
 #endif //GUARD_FIELDMAP_H
