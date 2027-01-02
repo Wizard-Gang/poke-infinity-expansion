@@ -15,4 +15,7 @@
 #define MOM_TRANSFER_NOTHING 1
 #define MOM_TRANSFER_NO_ROOM 2
 
+#define MOM_GIFTS_COUNT       9 // that she buys once each
+#define MOM_GIFTS_WAITING_MAX 5
+
 #endif // GUARD_CONSTANTS_MOM_SAVINGS_H

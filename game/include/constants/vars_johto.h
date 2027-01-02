@@ -28,5 +28,9 @@
 #define VAR_MOM_SAVINGS_LOW           (JOHTO_VARS_START + 145)
 #define VAR_MOM_SAVINGS_HIGH          (JOHTO_VARS_START + 146)
 #define VAR_MOM_SAVINGS_STATE         (JOHTO_VARS_START + 147)
+// How many of the gifts that come once Mom has bought, and the up to five that wait at the Poké Marts.
+#define VAR_MOM_GIFTS_BOUGHT          (JOHTO_VARS_START + 148)
+#define VAR_MOM_GIFTS_WAITING_1       (JOHTO_VARS_START + 149)
+#define VAR_MOM_GIFTS_WAITING_2       (JOHTO_VARS_START + 150)
 
 #endif // GUARD_CONSTANTS_VARS_JOHTO_H

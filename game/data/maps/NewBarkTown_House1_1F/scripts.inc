@@ -69,6 +69,8 @@ NewBarkTown_House1_1F_EventScript_MomWhereToGo:
 
 NewBarkTown_House1_1F_EventScript_MomSavings:
 	goto_if_eq VAR_MOM_SAVINGS_STATE, MOM_HAS_NOT_ASKED, NewBarkTown_House1_1F_EventScript_MomOffersToSave
+	callnative CheckMomGifts, requests_effects=1
+	call_if_ne VAR_RESULT, 0, NewBarkTown_House1_1F_EventScript_MomBoughtGift
 	msgbox NewBarkTown_House1_1F_Text_AboutYourMoney, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
 	message NewBarkTown_House1_1F_Text_WhatShallWeDo
@@ -85,6 +87,10 @@ NewBarkTown_House1_1F_EventScript_MomSavings:
 	case 2, NewBarkTown_House1_1F_EventScript_StopSaving
 	case 3, NewBarkTown_House1_1F_EventScript_StartSaving
 	goto NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
+
+NewBarkTown_House1_1F_EventScript_MomBoughtGift:
+	msgbox NewBarkTown_House1_1F_Text_BoughtGift, MSGBOX_DEFAULT
+	return
 
 NewBarkTown_House1_1F_EventScript_ListStop:
 	dynmultipush NewBarkTown_House1_1F_Text_StopSaving, 2
@@ -284,6 +290,12 @@ NewBarkTown_House1_1F_Text_SaveYourMoney::
 	.string "A long journey costs money, {PLAYER}.\p"
 	.string "Do you want me to save some of your\n"
 	.string "prize money for you?$"
+
+NewBarkTown_House1_1F_Text_BoughtGift:
+	.string "{PLAYER}! I found something useful and\n"
+	.string "bought it with your money.\p"
+	.string "The delivery man has it. You can meet\n"
+	.string "him in any Poké Mart.$"
 
 NewBarkTown_House1_1F_Text_TakeCareOfMoney:
 	.string "All right, I’ll take care of your money.\p"

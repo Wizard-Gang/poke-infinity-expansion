@@ -4,6 +4,7 @@ VioletCity_Mart_MapScripts::
 
 VioletCity_Mart_OnTransition:
 	call_if_ne VAR_ELMS_LAB_STATE, 6, VioletCity_Mart_EventScript_HideAssistant
+	call Johto_EventScript_ShowDeliveryMan
 	end
 
 VioletCity_Mart_EventScript_HideAssistant:
@@ -17,6 +18,39 @@ VioletCity_Mart_EventScript_Clerk::
 	waitmessage
 	call Johto_EventScript_PokeMart
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+@ He stands in every Poké Mart in Johto while a gift from Mom waits.
+Johto_EventScript_ShowDeliveryMan::
+	clearflag FLAG_TEMP_13
+	callnative CheckMomGifts, requests_effects=1
+	call_if_eq VAR_RESULT, 0, Johto_EventScript_HideDeliveryMan
+	return
+
+Johto_EventScript_HideDeliveryMan:
+	setflag FLAG_TEMP_13
+	return
+
+Johto_EventScript_DeliveryMan::
+	lock
+	faceplayer
+	callnative CheckMomGifts, requests_effects=1
+	goto_if_eq VAR_RESULT, 0, Johto_EventScript_DeliveryManDone
+	msgbox Johto_Text_DeliveryFromMom, MSGBOX_DEFAULT
+Johto_EventScript_DeliveryManNextGift:
+	giveitem VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_RESULT, FALSE, Johto_EventScript_DeliveryManBagIsFull
+	callnative RemoveMomGift, requests_effects=1
+	callnative CheckMomGifts, requests_effects=1
+	goto_if_ne VAR_RESULT, 0, Johto_EventScript_DeliveryManNextGift
+Johto_EventScript_DeliveryManDone:
+	msgbox Johto_Text_DeliveryDone, MSGBOX_DEFAULT
+	release
+	end
+
+Johto_EventScript_DeliveryManBagIsFull:
+	msgbox Johto_Text_DeliveryBagIsFull, MSGBOX_DEFAULT
 	release
 	end
 
@@ -116,6 +150,18 @@ VioletCity_Mart_EventScript_GrowStrong::
 VioletCity_Mart_EventScript_HeldItems::
 	msgbox VioletCity_Mart_Text_HeldItems, MSGBOX_NPC
 	end
+
+Johto_Text_DeliveryFromMom:
+	.string "Hello! You’re {PLAYER}, right?\n"
+	.string "I have a delivery from your mom!$"
+
+Johto_Text_DeliveryDone:
+	.string "That’s all I have for you. See you\n"
+	.string "again!$"
+
+Johto_Text_DeliveryBagIsFull:
+	.string "Your Bag is full? Then I’ll keep this\n"
+	.string "for you. Come back any time!$"
 
 VioletCity_Mart_Text_TakeCareOfEgg:
 	.string "Long time no see, {PLAYER}. I’ve been\n"
