@@ -12,6 +12,7 @@
 #include "pokemon.h"
 #include "regions.h"
 #include "save.h"
+#include "script.h"
 #include "script_pokemon_util.h"
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
@@ -133,7 +134,95 @@ TEST("Every door of Saltmere, its path and its cave leads back")
     }
 }
 
-TEST("The way from Saltmere Path to Saltmere can be walked, and the ways to the neighbors stay closed")
+static const struct MapConnection *OnlyWay(u32 map, u32 direction)
+{
+    const struct MapConnections *ways = Map(map)->connections;
+
+    return ways != NULL && ways->count == 1 && ways->connections[0].direction == direction ? &ways->connections[0] : NULL;
+}
+
+TEST("The road joins Larkspire and Saltmere Path in both directions, on every open tile")
+{
+    const struct MapHeader *town = Map(MAP_LARKSPIRE), *path = Map(MAP_SALTMERE_PATH);
+    const struct MapConnection *south = OnlyWay(MAP_LARKSPIRE, CONNECTION_SOUTH), *north = OnlyWay(MAP_SALTMERE_PATH, CONNECTION_NORTH);
+    s32 last = town->mapLayout->height - 1;
+    u32 open = 0;
+
+    EXPECT(south != NULL && north != NULL);
+    EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(south->mapGroup, south->mapNum), path);
+    EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(north->mapGroup, north->mapNum), town);
+    EXPECT_EQ(south->offset, -north->offset);
+    for (s32 x = 0; x < town->mapLayout->width; x++)
+    {
+        bool32 isSea = IsInside(path, x - south->offset, 0) && UNPACK_ELEVATION(Block(path, x - south->offset, 0)) == 1;
+
+        // Larkspire has rocks where the sea meets the border.
+        EXPECT_EQ(IsOpen(town, x, last), IsOpen(path, x - south->offset, 0) && !isSea);
+        if (!IsOpen(town, x, last))
+            continue;
+        EXPECT_EQ(UNPACK_ELEVATION(Block(town, x, last)), UNPACK_ELEVATION(Block(path, x - south->offset, 0)));
+        open++;
+    }
+    EXPECT_EQ(open, 8);
+}
+
+extern const u8 Larkspire_OnTransition[];
+
+TEST("The stairs from Larkspire to Saltmere Path open with the Updraft Badge")
+{
+    const struct MapHeader *town = Map(MAP_LARKSPIRE);
+    u32 open = 0, guarded = 0;
+    bool32 badge;
+
+    PARAMETRIZE { badge = FALSE; }
+    PARAMETRIZE { badge = TRUE; }
+
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_SINNOH_BADGE03_GET);
+    if (badge)
+        FlagSet(FLAG_SINNOH_BADGE03_GET);
+    RunScriptImmediately(Larkspire_OnTransition);
+    // The stairs are the only way down, and both people stand on their upper end.
+    for (s32 x = 0; x < town->mapLayout->width; x++)
+    {
+        if (!IsOpen(town, x, 34))
+            continue;
+        open++;
+        for (u32 i = 0; i < town->events->objectEventCount; i++)
+        {
+            const struct ObjectEventTemplate *person = &town->events->objectEvents[i];
+
+            guarded += person->x == x && person->y == 33 && !FlagGet(person->flagId);
+        }
+    }
+    EXPECT_EQ(open, 2);
+    EXPECT_EQ(guarded, badge ? 0 : 2);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_SINNOH_BADGE03_GET);
+}
+
+// The engine draws a neighbor with the second tileset of the current map. Larkspire's has the same trees as Mossdeep's.
+TEST("Larkspire and Saltmere Path show each other only tiles that look the same in both")
+{
+    const struct MapLayout *town = Map(MAP_LARKSPIRE)->mapLayout, *path = Map(MAP_SALTMERE_PATH)->mapLayout;
+
+    EXPECT_EQ(town->primaryTileset, path->primaryTileset);
+    EXPECT_EQ(town->secondaryTileset->palettes, path->secondaryTileset->palettes);
+    for (s32 y = 0; y < MAP_OFFSET + 1; y++)
+    {
+        for (s32 x = 0; x < path->width; x++)
+            EXPECT_LT(UNPACK_METATILE(path->map[y * path->width + x]), NUM_METATILES_IN_PRIMARY);
+        for (s32 x = 0; x < town->width; x++)
+        {
+            s32 tile = UNPACK_METATILE(town->map[(town->height - 1 - y) * town->width + x]) - NUM_METATILES_IN_PRIMARY;
+
+            for (s32 i = 0; tile >= 0 && i < NUM_TILES_PER_METATILE; i++)
+                EXPECT_EQ(town->secondaryTileset->metatiles[tile * NUM_TILES_PER_METATILE + i], path->secondaryTileset->metatiles[tile * NUM_TILES_PER_METATILE + i]);
+        }
+    }
+}
+
+TEST("The way from Saltmere Path to Saltmere can be walked, and the way east stays closed")
 {
     static const struct { u16 map; u8 warp; } sStarts[] = {{MAP_SALTMERE_PATH, 0}, {MAP_TIDEBELL_CAVE, 0}, {MAP_SALTMERE, 0}};
 
@@ -144,7 +233,8 @@ TEST("The way from Saltmere Path to Saltmere can be walked, and the ways to the 
         s32 width = map->mapLayout->width;
         bool8 *reached = AllocZeroed(width * map->mapLayout->height);
 
-        EXPECT(map->connections == NULL || map->connections->count == 0);
+        if (sStarts[i].map != MAP_SALTMERE_PATH)
+            EXPECT(map->connections == NULL || map->connections->count == 0);
         Flood(map, reached, start->x, start->y);
         for (u32 j = 0; j < map->events->warpCount; j++)
         {

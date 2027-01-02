@@ -64,7 +64,9 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 `make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Parcel that Barry's mother hands over. That part covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town and their buildings. The way to Route 219 stays closed. Where the originals differ, this part follows Platinum.
 
-North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Barry takes the Parcel there after a second battle, and Garrick leads the Steel Gym and gives the Chime Badge. Sinnoh's eight Badges have flags of their own, while the Trainer Card still shows the pictures of Hoenn's. With that Badge, two road workers open the way north to Tollgate Road. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Barry takes the Parcel there after a second battle, and Garrick leads the Steel Gym and gives the Chime Badge. Sinnoh's eight Badges have flags of their own, while the Trainer Card still shows the pictures of Hoenn's. With that Badge, two road workers open the way north to Tollgate Road.
+
+Windrow Pass, Windrow Tunnel and Larkspire are the third part of the original region: a mountain path, a cave with the Hush in a side hall, and a town whose bell guides flying Pokémon home. The Gym opens once the bell rings again. Its arrows carry the player from floor to floor, and two switches turn them around. Ansel gives the Updraft Badge there. The way south leads to Saltmere Path, once the player has that Badge. Its maps use tiles of Hoenn, and only the bell tower is drawn for it. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
 
 The maps, texts and scenes up to Sandgem Town come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
 
@@ -90,13 +92,13 @@ This part is original. Nothing in it is converted from Diamond, Pearl or Platinu
 
 - The maps use Hoenn's outdoor tiles, and the rooms use layouts from Sandgem Town and Twinleaf Town.
 - Copperwick and Tollgate Road have different second tilesets. Within seven rows of their border, both use tiles of the first one only, because the engine draws a neighbor with the tiles of the current map.
-- The way east from Fernhollow stays closed until the maps beyond it join.
+- East of Fernhollow a strip of forest joins it to Windrow Pass. It uses tiles of the first tileset only, for the same reason.
 - The state of the story is `VAR_FERNHOLLOW_STATE`. People who come and go with it are hidden by temporary flags that each map sets when the player arrives.
 - In the Gym, each Chingling wakes one kind of cocoon and lets the two others fall asleep. The ledge always leads back to the entrance, and the cocoons sleep again when the player returns.
 
 ### Saltmere
 
-Saltmere Path, Tidebell Cave and Saltmere are original content. Their layouts are new and use Hoenn's tiles. The road north to Larkspire and the sea east to Gullwater stay closed until those maps arrive, so no other map leads here yet.
+Saltmere Path, Tidebell Cave and Saltmere are original content. Their layouts are new and use Hoenn's tiles. Saltmere Path starts at the south edge of Larkspire. The sea east to Gullwater stays closed until that map arrives.
 
 - The town's bell hangs in a chamber at the north end of the cave. The Hush has taken its clapper, which stays missing. `VAR_SALTMERE_STATE` opens the Gym once the Hush has left.
 - The Gym has two basins, and its tide stones drain one and fill the other. `VAR_SALTMERE_GYM_TIDE` keeps the tide, and the map draws both basins when it loads.

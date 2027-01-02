@@ -30,6 +30,8 @@
 #define VAR_SANDGEM_LAB_STATE          (SINNOH_VARS_START + 10)
 // 0: the founder has not asked yet, 1: she misses the bell's clapper, 2: the bell rings and the reward is given
 #define VAR_COPPERWICK_BELL_STATE      (SINNOH_VARS_START + 11)
+// 0: the bell has no clapper, 1: Ansel told the player about it, 2: the bell rings and the Gym is open
+#define VAR_LARKSPIRE_STATE            (SINNOH_VARS_START + 22)
 
 // 176 to 181 belong to Hushwood and Fernhollow.
 // 0: nobody has asked for the clapper of the Dusk Bell, 1: Alder has, and the Hush wait in the hollow,

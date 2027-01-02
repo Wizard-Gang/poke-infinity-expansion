@@ -83,15 +83,18 @@ Fernhollow_Text_BoyQuiet:
 	.string "nine times.$"
 
 Fernhollow_Text_BoyBell:
-	.string "Everybody’s home! Even the man who\n"
-	.string "has been lost for three days!$"
+	.string "The bell’s back! Now everybody can\n"
+	.string "find the way home.\p"
+	.string "One man has been lost for three\n"
+	.string "days, but he wants to stay with the\l"
+	.string "bugs!$"
 
 Fernhollow_Text_Woodcutter:
-	.string "The road east goes to Larkspire, but\n"
-	.string "a tree has come down across it.\p"
-	.string "It’ll take me a while. It’s a very\n"
-	.string "big tree, and I have a very small\l"
-	.string "axe.$"
+	.string "The road east goes over Windrow Pass\n"
+	.string "to Larkspire.\p"
+	.string "A tree came down across it, a very\n"
+	.string "big one, and my axe is very small.\p"
+	.string "But it’s done! Mind the wind up there.$"
 
 Fernhollow_Text_TownSign:
 	.string "Fernhollow\p"

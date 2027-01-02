@@ -617,4 +617,33 @@ const struct Tileset gTileset_SinnohTwinleafTownRivalsHouse2FB =
     .callback = NULL,
 };
 
+// Mossdeep's tiles and colors, with a bell tower drawn for this town
+static const u32 sTiles_SinnohLarkspire[] = INCGFX_U32("data/tilesets/secondary/sinnoh/larkspire/tiles.png", ".4bpp.smol");
+static const u16 sMetatiles_SinnohLarkspire[] = INCBIN_U16("data/tilesets/secondary/sinnoh/larkspire/metatiles.bin");
+static const u16 sMetatileAttributes_SinnohLarkspire[] = INCBIN_U16("data/tilesets/secondary/sinnoh/larkspire/metatile_attributes.bin");
+const struct Tileset gTileset_SinnohLarkspire =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_SinnohLarkspire,
+    .palettes = gTilesetPalettes_Mossdeep,
+    .metatiles = sMetatiles_SinnohLarkspire,
+    .metatileAttributes = sMetatileAttributes_SinnohLarkspire,
+    .callback = NULL,
+};
+
+// The tiles of Mossdeep's Gym. Here its arrows carry the player.
+static const u16 sMetatiles_SinnohLarkspireGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh/larkspire_gym/metatiles.bin");
+static const u16 sMetatileAttributes_SinnohLarkspireGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh/larkspire_gym/metatile_attributes.bin");
+const struct Tileset gTileset_SinnohLarkspireGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MossdeepGym,
+    .palettes = gTilesetPalettes_MossdeepGym,
+    .metatiles = sMetatiles_SinnohLarkspireGym,
+    .metatileAttributes = sMetatileAttributes_SinnohLarkspireGym,
+    .callback = NULL,
+};
+
 #endif // IS_DPPT
