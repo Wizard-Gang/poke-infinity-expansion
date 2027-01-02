@@ -22,7 +22,8 @@ Other parts of a region already have one source. Do not copy them into the descr
 | Maps and layouts | `region` in each `map.json`, `layout_version` in `layouts.json` and `rom_maps` in `game/tools/mapjson/mapjson.cpp`. Layouts of a later region go at the end, and a game without them leaves their rows out. |
 | Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
 | Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
-| Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. |
+| Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. A save keeps a place in one byte, which leaves each of these regions 43 names. |
+| Region map | `gRegionMapInfos` and `GetMapSecIdAt` in `game/src/region_map.c`. The rectangle of a place in `region_map_sections.json` must cover its squares in `region_map_layout_*.h`, or in `region_map_johto.h` for Johto. A region without a map of its own shows Hoenn's. |
 | Wild Pokémon | `game/src/data/wild_encounters.json`, and the guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py`. A label that ends in `_Morning`, `_Day`, `_Evening` or `_Night` is the table for that time. A map without an evening table uses the day's, and any other missing time uses the morning's. A label without a time counts as the morning's. |
 | Trainers, flags, variables and items | [Shared identifiers](../../game/docs/contracts/id-registry.md), checked by `tools/checks/identifiers.mjs` |
 | Site profile, slot and cartridge ID | [targets.json](targets.json) and `platform/profiles` |
@@ -45,6 +46,8 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
+- The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
+- The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. No Johto script opens the map yet, so for now players meet it on the area page of the Pokédex. The PokéNav would show it too, but its labels still say Hoenn.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.
