@@ -1204,6 +1204,9 @@ gStdScripts_End::
 	.include "data/maps/OreburghCity_Mart/scripts.inc"
 	.include "data/maps/OreburghCity_House1/scripts.inc"
 	.include "data/maps/OreburghCity_House2/scripts.inc"
+	.include "data/maps/OreburghCity_Gym/scripts.inc"
+	.include "data/maps/JubilifeCity_School/scripts.inc"
+	.include "data/maps/OreburghCity_Museum/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif

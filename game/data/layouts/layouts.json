@@ -10175,6 +10175,17 @@
       "border_filepath": "data/layouts/OreburghMine_B2F/border.bin",
       "blockdata_filepath": "data/layouts/OreburghMine_B2F/map.bin",
       "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_OREBURGH_CITY_GYM",
+      "name": "OreburghCity_Gym_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/OreburghCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/OreburghCity_Gym/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }

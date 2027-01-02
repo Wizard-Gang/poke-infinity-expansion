@@ -24,3 +24,18 @@ Route202_Text_SignSouth:
 Route202_Text_SignNorth:
 	.string "ROUTE 202\n"
 	.string "North: JUBILIFE CITY$"
+
+Route202_EventScript_Perrin::
+	trainerbattle_single TRAINER_SINNOH_PERRIN, Route202_Text_PerrinIntro, Route202_Text_PerrinLose
+	msgbox Route202_Text_PerrinAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route202_Text_PerrinIntro:
+	.string "I have walked this bend all morning\n"
+	.string "waiting for somebody to battle!$"
+
+Route202_Text_PerrinLose:
+	.string "That was worth the wait.$"
+
+Route202_Text_PerrinAfter:
+	.string "North is the city. Rest there first.$"

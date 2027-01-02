@@ -28,5 +28,7 @@
 #define VAR_SANDGEM_TOWN_STATE         (SINNOH_VARS_START + 9)
 // 0: the professor waits, 1: the player has the Pokédex
 #define VAR_SANDGEM_LAB_STATE          (SINNOH_VARS_START + 10)
+// 0: the rival waits on the road, 1: he lost and went on
+#define VAR_ROUTE203_STATE             (SINNOH_VARS_START + 11)
 
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H
