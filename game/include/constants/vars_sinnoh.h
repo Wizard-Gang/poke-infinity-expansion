@@ -42,4 +42,10 @@
 // 0: one of the Hush waits at the way to Fernhollow, 1: the player has won against them
 #define VAR_HUSHWOOD_STATE             (SINNOH_VARS_START + 17)
 
+// Saltmere Path, Tidebell Cave and Saltmere: 188 to 193
+// 0: the tide bell is silent and the Gym is closed, 1: the Hush left the cave and the Gym is open, 2: the player has the Badge
+#define VAR_SALTMERE_STATE             (SINNOH_VARS_START + 28)
+// The tide in Saltmere's Gym. 0: the first basin is dry, 1: the second is
+#define VAR_SALTMERE_GYM_TIDE          (SINNOH_VARS_START + 29)
+
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H

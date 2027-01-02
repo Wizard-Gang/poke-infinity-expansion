@@ -92,7 +92,7 @@ TEST("Badge for each field move stays the same, and no other badge unlocks it")
 {
     static const struct { enum FieldMove move; u8 hoenn, kanto; } moves[] = {
         { FIELD_MOVE_CUT, 1, 2 }, { FIELD_MOVE_FLASH, 2, 1 }, { FIELD_MOVE_ROCK_SMASH, 3, 6 },
-        { FIELD_MOVE_STRENGTH, 4, 4 }, { FIELD_MOVE_SURF, 5, 5 }, { FIELD_MOVE_FLY, 6, 3 },
+        { FIELD_MOVE_STRENGTH, 4, 4 }, { FIELD_MOVE_SURF, GAME_SURF_BADGE, 5 }, { FIELD_MOVE_FLY, 6, 3 },
         { FIELD_MOVE_DIVE, 7, 7 }, { FIELD_MOVE_WATERFALL, 8, 7 },
     };
     u32 place = gMapHeader.regionMapSectionId;

@@ -3,9 +3,15 @@ Larkspire_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Larkspire_OnLoad
 	.byte 0
 
-Larkspire_OnTransition:
+@ The two people on the south stairs leave once the player has the Updraft Badge.
+Larkspire_OnTransition::
 	call_if_lt VAR_LARKSPIRE_STATE, 2, Larkspire_EventScript_Clouds
+	call_if_set FLAG_SINNOH_BADGE03_GET, Larkspire_EventScript_OpenSouthPath
 	end
+
+Larkspire_EventScript_OpenSouthPath:
+	setflag FLAG_TEMP_11
+	return
 
 @ Without its bell the town stays in the clouds.
 Larkspire_EventScript_Clouds:
@@ -145,6 +151,10 @@ Larkspire_EventScript_Sailor::
 	msgbox Larkspire_Text_Sailor, MSGBOX_NPC
 	end
 
+Larkspire_EventScript_PathKeeper::
+	msgbox Larkspire_Text_PathKeeper, MSGBOX_NPC
+	end
+
 Larkspire_EventScript_Swablu::
 	msgbox Larkspire_Text_Swablu, MSGBOX_NPC
 	end
@@ -278,12 +288,18 @@ Larkspire_Text_OldWomanHappy:
 	.string "it on the day I was born.$"
 
 Larkspire_Text_Sailor:
-	.string "The path down to Saltmere is still\n"
-	.string "blocked by fallen rocks. I want to\l"
-	.string "go home!\p"
+	.string "I want to go home to Saltmere, but\n"
+	.string "the path isn’t safe to walk alone.\p"
 	.string "Our town has a bell for the tides.\n"
 	.string "On still evenings I could hear it up\l"
 	.string "here. Not this week.$"
+
+Larkspire_Text_PathKeeper:
+	.string "The Hush was seen on the way south.\n"
+	.string "Ansel lets nobody down there without\l"
+	.string "the Updraft Badge.\p"
+	.string "Win it in our Gym, and this sailor\n"
+	.string "and I will clear the stairs.$"
 
 Larkspire_Text_Swablu:
 	.string "Swablu: Swaa!\p"

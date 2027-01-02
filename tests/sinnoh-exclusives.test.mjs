@@ -67,6 +67,10 @@ test('a Pokémon that a built place loses is named with the place', () => {
   const { problems, gaps } = auditSinnoh(changed({ [wildFile]: gone }), plan.slice(0, 1));
   assert.deepEqual(problems, ['Kricketot is missing on Route 201, Lake Verity']);
   assert.ok(gaps.some(({ name }) => name === 'KRICKETUNE'));
+  const noSeel = tables(list => {
+    for (const { land_mons: land } of list) for (const mon of land?.mons ?? []) if (mon.species === 'SPECIES_SEEL') mon.species = 'SPECIES_STARLY';
+  });
+  assert.deepEqual(auditSinnoh(path => path === wildFile ? noSeel(disk(path)) : disk(path)).problems, ['Seel is missing on Saltmere Path, Tidebell Cave, Saltmere']);
 });
 
 test('a place marked as built needs its own Pokémon and items', () => {

@@ -437,6 +437,17 @@
       "respawn_x": 7,
       "respawn_y": 7,
       "respawn_npc": "LOCALID_LARKSPIRE_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "only_in": "IS_DPPT",
+      "id": "HEAL_LOCATION_SALTMERE",
+      "map": "MAP_SALTMERE",
+      "x": 13,
+      "y": 12,
+      "respawn_map": "MAP_SALTMERE_POKEMON_CENTER_1F",
+      "respawn_x": 7,
+      "respawn_y": 7,
+      "respawn_npc": "LOCALID_SALTMERE_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

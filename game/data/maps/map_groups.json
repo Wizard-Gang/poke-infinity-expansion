@@ -1220,7 +1220,11 @@
     "Fernhollow",
     "WindrowPass",
     "WindrowTunnel",
-    "Larkspire"
+    "Larkspire",
+    "SaltmerePath",
+    "TidebellCave",
+    "TidebellCave_BellChamber",
+    "Saltmere"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1249,6 +1253,12 @@
     "Larkspire_Mart",
     "Larkspire_House1",
     "Larkspire_House2",
-    "Larkspire_Gym"
+    "Larkspire_Gym",
+    "Saltmere_PokemonCenter_1F",
+    "Saltmere_Mart",
+    "Saltmere_House1",
+    "Saltmere_House2",
+    "Saltmere_BellKeepersHouse",
+    "Saltmere_Gym"
   ]
 }

@@ -239,10 +239,23 @@ TEST("Fernhollow and Windrow Pass show each other only tiles that both have")
     }
 }
 
-TEST("The way from Larkspire to Saltmere stays closed")
+// test/sinnoh_saltmere.c checks the road from Larkspire to Saltmere Path.
+TEST("From Windrow Pass to Larkspire, only the way south of Larkspire leads on")
 {
     for (u32 i = 1; i < ARRAY_COUNT(sMaps); i++)
-        EXPECT(Map(sMaps[i])->connections == NULL || Map(sMaps[i])->connections->count == 0);
+    {
+        const struct MapHeader *map = Map(sMaps[i]);
+
+        if (sMaps[i] == MAP_LARKSPIRE)
+        {
+            EXPECT_EQ(map->connections->count, 1);
+            EXPECT(Way(MAP_LARKSPIRE, CONNECTION_SOUTH) != NULL);
+        }
+        else
+        {
+            EXPECT(map->connections == NULL || map->connections->count == 0);
+        }
+    }
 }
 
 TEST("No place from Windrow Pass to Larkspire traps the player, and every door, person and item is in reach")

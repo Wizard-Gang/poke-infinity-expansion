@@ -10216,6 +10216,63 @@
       "border_filepath": "data/layouts/Larkspire_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Larkspire_Gym/map.bin",
       "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SALTMERE_PATH",
+      "name": "SaltmerePath_Layout",
+      "width": 40,
+      "height": 48,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/SaltmerePath/border.bin",
+      "blockdata_filepath": "data/layouts/SaltmerePath/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/SaltmerePath/margin.bin"
+    },
+    {
+      "id": "LAYOUT_TIDEBELL_CAVE",
+      "name": "TidebellCave_Layout",
+      "width": 40,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidebellCave/border.bin",
+      "blockdata_filepath": "data/layouts/TidebellCave/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_TIDEBELL_CAVE_BELL_CHAMBER",
+      "name": "TidebellCave_BellChamber_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidebellCave_BellChamber/border.bin",
+      "blockdata_filepath": "data/layouts/TidebellCave_BellChamber/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SALTMERE",
+      "name": "Saltmere_Layout",
+      "width": 44,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/Saltmere/border.bin",
+      "blockdata_filepath": "data/layouts/Saltmere/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/Saltmere/margin.bin"
+    },
+    {
+      "id": "LAYOUT_SALTMERE_GYM",
+      "name": "Saltmere_Gym_Layout",
+      "width": 23,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Saltmere_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Saltmere_Gym/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }

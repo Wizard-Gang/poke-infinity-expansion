@@ -116,7 +116,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .unlockType = BADGE_UNLOCK,
         .moveID = MOVE_SURF,
         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
-        .arg = BADGE(5),
+        .arg = BADGE(GAME_SURF_BADGE),
     },
 
     [FIELD_MOVE_FLY] =
