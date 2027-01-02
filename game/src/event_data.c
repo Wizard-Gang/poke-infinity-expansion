@@ -40,14 +40,14 @@ extern u16 *const gSpecialVars[];
 // this table, so a region supplies its own flags here, in any order and with any gaps.
 const u16 gBadgeFlags[NUM_BADGES] =
 {
-    FLAG_BADGE01_GET,
-    FLAG_BADGE02_GET,
-    FLAG_BADGE03_GET,
-    FLAG_BADGE04_GET,
-    FLAG_BADGE05_GET,
-    FLAG_BADGE06_GET,
-    FLAG_BADGE07_GET,
-    FLAG_BADGE08_GET,
+    REGION_BADGE(1),
+    REGION_BADGE(2),
+    REGION_BADGE(3),
+    REGION_BADGE(4),
+    REGION_BADGE(5),
+    REGION_BADGE(6),
+    REGION_BADGE(7),
+    REGION_BADGE(8),
 };
 
 // Kanto's badges, which also count for obedience in the other games. The same flags in FireRed.

@@ -87,3 +87,83 @@ Copperwick_Text_HouseSign:
 	.string "A note is pinned to the sign.\p"
 	.string "“Nap in progress.\n"
 	.string "Please ring quietly.”$"
+
+@ Barry waits for the Parcel. He battles for it, and a lost battle leaves him here.
+Copperwick_EventScript_Rival::
+	lock
+	faceplayer
+	checkitem ITEM_PARCEL
+	goto_if_eq VAR_RESULT, FALSE, Copperwick_EventScript_RivalNoParcel
+	msgbox Copperwick_Text_RivalIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Copperwick_EventScript_RivalWaits
+	closemessage
+	switch VAR_STARTER_MON
+	case 0, Copperwick_EventScript_BattleChimchar
+	case 1, Copperwick_EventScript_BattlePiplup
+	case 2, Copperwick_EventScript_BattleTurtwig
+	release
+	end
+
+Copperwick_EventScript_RivalNoParcel:
+	msgbox Copperwick_Text_RivalNoParcel, MSGBOX_DEFAULT
+	release
+	end
+
+Copperwick_EventScript_RivalWaits:
+	msgbox Copperwick_Text_RivalWaits, MSGBOX_DEFAULT
+	release
+	end
+
+Copperwick_EventScript_BattleTurtwig:
+	trainerbattle_no_intro TRAINER_SINNOH_RIVAL_2_TURTWIG, Copperwick_Text_RivalLose
+	goto Copperwick_EventScript_RivalLeaves
+
+Copperwick_EventScript_BattleChimchar:
+	trainerbattle_no_intro TRAINER_SINNOH_RIVAL_2_CHIMCHAR, Copperwick_Text_RivalLose
+	goto Copperwick_EventScript_RivalLeaves
+
+Copperwick_EventScript_BattlePiplup:
+	trainerbattle_no_intro TRAINER_SINNOH_RIVAL_2_PIPLUP, Copperwick_Text_RivalLose
+	goto Copperwick_EventScript_RivalLeaves
+
+Copperwick_EventScript_RivalLeaves:
+	msgbox Copperwick_Text_RivalParcel, MSGBOX_DEFAULT
+	closemessage
+	removeitem ITEM_PARCEL
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_COPPERWICK_RIVAL
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Copperwick_EventScript_GymSign::
+	msgbox Copperwick_Text_GymSign, MSGBOX_SIGN
+	end
+
+Copperwick_Text_RivalNoParcel:
+	.string "{PLAYER}! Mom says she has something\n"
+	.string "for me, and I left without it.\p"
+	.string "If you pass through Twinleaf Town,\n"
+	.string "please ask her for it.$"
+
+Copperwick_Text_RivalIntro:
+	.string "{PLAYER}! Is that parcel for me?\p"
+	.string "Wait. Battle me first, so that I can\n"
+	.string "say I earned it! Ready?$"
+
+Copperwick_Text_RivalWaits:
+	.string "Fine, but I am counting to a\n"
+	.string "thousand. One, two…$"
+
+Copperwick_Text_RivalLose:
+	.string "I only got to twelve!$"
+
+Copperwick_Text_RivalParcel:
+	.string "{PLAYER} handed over the Parcel.\p"
+	.string "Socks. She sent me socks. Well, the\n"
+	.string "road is long, and now I am ready!$"
+
+Copperwick_Text_GymSign:
+	.string "COPPERWICK POKéMON GYM\n"
+	.string "Leader: Garrick\p"
+	.string "The man who poured the bell$"

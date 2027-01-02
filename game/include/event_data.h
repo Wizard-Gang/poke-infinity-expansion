@@ -44,6 +44,8 @@ extern u16 gSpecialVar_MonBoxId;
 extern u16 gSpecialVar_MonBoxPos;
 extern u16 gSpecialVar_Unused_0x8014;
 
+// Sinnoh has Badge flags of its own. The other games use the first set.
+#define REGION_BADGE(n) (IS_DPPT ? FLAG_SINNOH_BADGE0##n##_GET : FLAG_BADGE0##n##_GET)
 extern const u16 gBadgeFlags[NUM_BADGES];
 extern const u16 gKantoBadgeFlags[NUM_BADGES];
 u32 CountBadges(const u16 *badgeFlags);
