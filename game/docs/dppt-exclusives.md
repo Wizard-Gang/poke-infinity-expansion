@@ -38,7 +38,9 @@ The places come from the region plan on [issue 9](https://github.com/Wizard-Gang
 2. Put the Pokémon and items of its row into the maps of that row. Any of its maps will do.
 3. Set the last argument of its row in `plan` to `true`. From then on the check fails and names any of them that is missing there.
 
-If a script gives only one Pokémon out of several, end each such line with the comment `@ One of several`. Those lines then count for nothing, because the save misses the others.
+If a script gives only one Pokémon or item out of several, end each such line with the comment `@ One of several`. Those lines then count for nothing, because the save misses the others.
+
+A gift, a scene, a trade and an item that is found or given count once per script or place. One Slowpoke becomes Slowbro or Slowking, and one Metal Coat serves Scizor or Steelix, so the check names the other as a gap. To fill it, add another copy in another map. Wild Pokémon and items on sale have no limit, and a day care in the region lifts it for every Pokémon.
 
 ## What the check cannot see
 

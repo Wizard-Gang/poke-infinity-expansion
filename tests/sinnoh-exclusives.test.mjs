@@ -94,7 +94,7 @@ test('fishing, surfing and Rock Smash need their tool', () => {
 });
 
 test('an evolution needs its item, its partner and a place in this region', () => {
-  const edits = { [route]: lines('givemon SPECIES_SCYTHER, 5', 'givemon SPECIES_MANTYKE, 5', 'givemon SPECIES_EEVEE, 5', 'givemon SPECIES_MAGNETON, 5') };
+  const edits = { [wildFile]: table('land_mons', 'EEVEE'), [route]: lines('givemon SPECIES_SCYTHER, 5', 'givemon SPECIES_MANTYKE, 5', 'givemon SPECIES_MAGNETON, 5') };
   assert.equal(row('SCIZOR', edits).lacks, 'METAL_COAT');
   for (const name of ['SCIZOR', 'MANTINE', 'LEAFEON', 'MAGNEZONE']) assert.equal(source(name, edits), undefined, name);
   assert.equal(source('ESPEON', edits), 'Evolves from Eevee');
@@ -114,12 +114,38 @@ test('gifts, scenes, trades and eggs count, and a choice of several does not', (
   assert.equal(from('CRANIDOS', 'givemon SPECIES_CRANIDOS, 20 @ The Skull Fossil'), 'Gift');
   // The Seedot trade asks for a Ralts.
   const trade = text => text.replace('.species = SPECIES_SEEDOT', '.species = SPECIES_ABSOL');
-  const swap = (...added) => source('ABSOL', { 'src/data/trade.h': trade, [route]: lines('ingame_trade INGAME_TRADE_SEEDOT, A, B, C, D', ...added) });
+  const swap = more => source('ABSOL', { 'src/data/trade.h': trade, [route]: lines('ingame_trade INGAME_TRADE_SEEDOT, A, B, C, D'), ...more });
   assert.equal(swap(), undefined);
-  assert.equal(swap('givemon SPECIES_RALTS, 5'), 'Trade for Ralts');
+  assert.equal(swap({ [wildFile]: table('land_mons', 'RALTS') }), 'Trade for Ralts');
   const label = disk('data/scripts/day_care.inc').match(/^(\w+)::/m)[1];
   assert.equal(from('GIBLE', 'givemon SPECIES_GARCHOMP, 50'), undefined);
   assert.equal(from('GIBLE', 'givemon SPECIES_GARCHOMP, 50', 'call ' + label), 'Egg of Gabite');
+});
+
+test('one gift, item or trade serves one evolution, unless the region can repeat it', () => {
+  const lake = 'data/maps/LakeVerity/scripts.inc', dayCare = 'call ' + disk('data/scripts/day_care.inc').match(/^(\w+)::/m)[1];
+  const got = (names, edits) => {
+    const { rows } = auditSinnoh(changed(edits));
+    return names.filter(name => rows.find(entry => entry.name === name).source).length;
+  };
+  const slow = ['SLOWBRO', 'SLOWKING'], gift = ['givemon SPECIES_SLOWPOKE, 5', 'giveitem ITEM_KINGS_ROCK', 'giveitem ITEM_LINKING_CORD'];
+  assert.equal(got(slow, { [route]: lines(...gift) }), 1);
+  assert.equal(got(slow, { [route]: lines(...gift, gift[0]) }), 1, 'Two branches of one script repeat one gift');
+  assert.equal(got(slow, { [route]: lines(...gift), [lake]: lines(gift[0]) }), 2);
+  assert.equal(got(slow, { [route]: lines(...gift), [wildFile]: table('land_mons', 'SLOWPOKE') }), 2);
+  assert.equal(got(slow, { [route]: lines(...gift, dayCare) }), 2);
+  assert.match(report(auditSinnoh(changed({ [route]: lines(...gift) }))), /^Slow(bro|king) \(only in Pearl\): .* too few copies/m);
+  const metal = ['SCIZOR', 'STEELIX'], base = ['givemon SPECIES_SCYTHER, 5', 'givemon SPECIES_ONIX, 5'];
+  assert.equal(got(metal, { [route]: lines(...base, 'giveitem ITEM_METAL_COAT') }), 1);
+  assert.equal(got(metal, { [route]: lines(...base, 'giveitem ITEM_METAL_COAT'), [lake]: lines('giveitem ITEM_METAL_COAT') }), 2);
+  assert.equal(got(metal, { [route]: lines(...base, '.2byte ITEM_METAL_COAT') }), 2);
+  assert.equal(got(metal, { [route]: lines(...base, 'giveitem ITEM_METAL_COAT @ One of several') }), 0);
+  const ralts = ['RALTS', 'KIRLIA', 'GARDEVOIR', 'GALLADE'];
+  assert.equal(got(ralts, { [route]: lines('givemon SPECIES_RALTS, 5', 'giveitem ITEM_DAWN_STONE') }), 3);
+  // A Pokémon that is traded away evolves no more.
+  assert.equal(got([...ralts, 'ABSOL'], { 'src/data/trade.h': text => text.replace('.species = SPECIES_SEEDOT', '.species = SPECIES_ABSOL'),
+    [route]: lines('givemon SPECIES_RALTS, 5', 'ingame_trade INGAME_TRADE_SEEDOT, A, B, C, D') }), 3);
+  assert.equal(got(['GIBLE'], { [route]: lines('/*', 'givemon SPECIES_GIBLE, 5', '*/') }), 0);
 });
 
 test('the guide page shows the same plan', () => {

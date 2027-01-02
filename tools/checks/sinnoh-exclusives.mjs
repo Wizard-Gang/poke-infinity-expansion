@@ -115,28 +115,64 @@ function evolve(sources, steps, hasItem) {
   }
 }
 
+// Shares out what one save gets only once. `free` has no limit, and `stock` counts the single Pokémon, items and trades.
+// A copy that evolves is gone, but the save had each stage on the way.
+function shareOut(names, free, reachable, steps, stock) {
+  const got = new Set(free);
+  const take = (key, left) => (left.get(key) ?? 0) > 0 && left.set(key, left.get(key) - 1);
+  const make = (name, left, path = []) => {
+    if (free.has(name)) return { left, line: [name] };
+    const rest = new Map(left);
+    if (take(name, rest)) return { left: rest, line: [name] };
+    for (const { from, to, items, party } of steps) {
+      if (to !== name || path.includes(from) || !party.every(partner => reachable.has(partner))) continue;
+      const made = make(from, left, [...path, name]);
+      if (!made) continue;
+      const after = new Map(made.left);
+      if (items.every(item => take('ITEM_' + item, after))) return { left: after, line: [...made.line, name] };
+    }
+  };
+  // Last stages come first, because their copy also covers the earlier ones.
+  const height = (name, path = []) => Math.max(0, ...steps.filter(({ from, to }) => from === name && reachable.has(to) && !path.includes(to))
+    .map(({ to }) => 1 + height(to, [...path, name])));
+  for (const { name } of names.map(name => ({ name, height: height(name) })).sort((a, b) => a.height - b.height)) {
+    const made = got.has(name) ? undefined : make(name, stock);
+    if (!made) continue;
+    stock = made.left;
+    made.line.forEach(stage => got.add(stage));
+  }
+  return got;
+}
+
 function readSinnoh(read) {
-  const maps = new Map();
+  const maps = new Map(), readScript = path => read(path).replace(/\/\*[\s\S]*?\*\//g, '');
   for (const folder of readdirSync('game/data/maps', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()) {
     const text = read('data/maps/' + folder + '/map.json');
     const data = JSON.parse(text);
-    if (data.region === 'REGION_SINNOH') maps.set(data.id, { text, script: read('data/maps/' + folder + '/scripts.inc') });
+    if (data.region === 'REGION_SINNOH') maps.set(data.id, { text, script: readScript('data/maps/' + folder + '/scripts.inc') });
   }
-  const shared = readdirSync('game/data/scripts').filter(name => name.startsWith('sinnoh')).sort().map(name => read('data/scripts/' + name));
+  const shared = readdirSync('game/data/scripts').filter(name => name.startsWith('sinnoh')).sort().map(name => readScript('data/scripts/' + name));
   return { maps, scripts: [...[...maps].map(([map, { script }]) => ({ map, script })), ...shared.map(script => ({ map: '', script }))] };
 }
 
-const itemsIn = (maps, scripts) => new Set([
+const isChoice = line => /@.*one of several/i.test(line);
+// How often one save gets each item. A shop never runs out. A script counts once, because its branches repeat a gift.
+function itemsIn(maps, scripts) {
+  const items = new Map(), add = (name, count) => items.set(name, (items.get(name) ?? 0) + count);
   // A map file names the items on the ground. In a script only these lines hand one over or sell it.
-  ...[...maps.values()].flatMap(({ text }) => [...text.matchAll(/"ITEM_(\w+)"/g)].map(match => match[1])),
-  ...scripts.flatMap(({ script }) => [...script.matchAll(/^\s*(?:giveitem\w*|additem|finditem|\.2byte)\b[^@\n]*?\bITEM_(\w+)/gm)].map(match => match[1])),
-]);
+  for (const { text } of maps.values()) for (const [, name] of text.matchAll(/"ITEM_(\w+)"/g)) add(name, 1);
+  for (const { script } of scripts) {
+    const lines = [...script.matchAll(/^\s*(giveitem\w*|additem|finditem|\.2byte)\b[^@\n]*?\bITEM_(\w+).*$/gm)].filter(([line]) => !isChoice(line));
+    for (const name of new Set(lines.map(match => match[2]))) add(name, lines.some(match => match[2] === name && match[1] === '.2byte') ? Infinity : 1);
+  }
+  return items;
+}
 
 export function auditSinnoh(read = fromDisk, slices = plan) {
   const { maps, scripts } = readSinnoh(read);
   const items = itemsIn(maps, scripts);
   const hasItem = name => items.has(name);
-  const sources = new Map(), waiting = new Map();
+  const sources = new Map(), waiting = new Map(), wild = new Set(), stock = new Map([...items].map(([name, count]) => ['ITEM_' + name, count]));
   const add = (name, how, map) => {
     const here = sources.get(name) ?? { how, maps: new Set() };
     sources.set(name, here);
@@ -154,7 +190,7 @@ export function auditSinnoh(read = fromDisk, slices = plan) {
       mons.forEach((mon, slot) => {
         const tool = field === 'fishing_mons' ? rods.find(([, slots]) => slots.includes(slot))?.[0] : field;
         const name = species(mon.species.replace('SPECIES_', ''));
-        if (!tools[tool] || tools[tool].some(hasItem)) add(name, 'Wild', table.map);
+        if (!tools[tool] || tools[tool].some(hasItem)) { add(name, 'Wild', table.map); wild.add(name); }
         else waiting.set(name, tools[tool][0]);
       });
     }
@@ -162,11 +198,15 @@ export function auditSinnoh(read = fromDisk, slices = plan) {
 
   const trades = [];
   for (const { map, script } of scripts) {
+    const single = new Set();
     for (const [line, command] of script.matchAll(/^\s*(givemon|giveegg|setwildbattle|seteventmon)\b.*$/gm)) {
-      const [code, comment = ''] = line.split('@');
-      if (/one of several/i.test(comment)) continue;
-      for (const [, name] of code.matchAll(/\bSPECIES_(\w+)/g)) add(species(name), command.startsWith('give') ? 'Gift' : 'Scene', map);
+      if (isChoice(line)) continue;
+      for (const [, name] of line.split('@')[0].matchAll(/\bSPECIES_(\w+)/g)) {
+        add(species(name), command.startsWith('give') ? 'Gift' : 'Scene', map);
+        single.add(species(name));
+      }
     }
+    for (const name of single) stock.set(name, (stock.get(name) ?? 0) + 1);
     for (const [, name] of script.matchAll(/^[^@\n]*\bINGAME_TRADE_(\w+)/gm)) {
       const entry = read('src/data/trade.h').split('[INGAME_TRADE_' + name + ']')[1]?.split('\n    }')[0] ?? '';
       const [given, asked] = ['species', 'requestedSpecies'].map(field => entry.match(new RegExp('\\.' + field + ' = SPECIES_(\\w+)'))?.[1]);
@@ -178,20 +218,33 @@ export function auditSinnoh(read = fromDisk, slices = plan) {
   const dayCare = [...read('data/scripts/day_care.inc').matchAll(/^(\w+)::?/gm)].map(match => match[1]);
   const texts = [...[...maps.values()].map(({ text }) => text), ...scripts.map(({ script }) => script)];
   const hasDayCare = texts.some(text => dayCare.some(label => new RegExp('\\b' + label + '\\b').test(text)));
-  for (let size = -1; size !== sources.size;) {
-    size = sources.size;
-    evolve(sources, steps, hasItem);
-    for (const { given, asked, map } of trades) if (sources.has(asked)) add(given, 'Trade for ' + title(asked), map);
-    if (hasDayCare) for (const { from, to } of steps) if (sources.has(to) && !sources.has(from)) add(from, 'Egg of ' + title(to));
-  }
+  const grow = (found, has, swaps) => {
+    for (let size = -1; size !== found.size;) {
+      size = found.size;
+      evolve(found, steps, has);
+      for (const { given, asked, map } of swaps) if (found.has(asked)) {
+        if (!found.has(given)) found.set(given, { how: 'Trade for ' + title(asked), maps: new Set() });
+        if (map) found.get(given).maps.add(map);
+      }
+      if (hasDayCare) for (const { from, to } of steps) if (found.has(to) && !found.has(from)) found.set(from, { how: 'Egg of ' + title(to), maps: new Set() });
+    }
+    return found;
+  };
+  // With a day care every Pokémon can be bred again. Without one, only wild Pokémon have no limit.
+  const free = new Map([...sources].filter(([name]) => hasDayCare || wild.has(name)).map(([name]) => [name, { maps: new Set() }]));
+  grow(free, name => items.get(name) === Infinity, hasDayCare ? trades : []);
+  grow(sources, hasItem, trades);
+  trades.forEach((trade, index) => stock.set('ITEM_TRADE ' + index, 1));
+  const swaps = trades.map(({ given, asked }, index) => ({ from: asked, to: given, items: ['TRADE ' + index], party: [] }));
+  const got = shareOut(wanted, new Set(free.keys()), sources, [...steps, ...swaps], stock);
 
   const placeOf = new Map(slices.flatMap(({ places, pokemon }) => pokemon.map(name => [name, places.join(', ')])));
   const rows = wanted.map(name => {
     const games = Object.keys(sinnohExclusives).filter(game => sinnohExclusives[game].includes(name));
-    if (sources.has(name)) return { name, games, source: sources.get(name).how };
+    if (got.has(name)) return { name, games, source: sources.get(name).how };
     const step = steps.filter(({ to }) => to === name).sort((a, b) => a.items.length - b.items.length)[0];
     const lacks = waiting.get(name) ?? step?.items.find(item => !hasItem(item));
-    return { name, games, next: placeOf.has(name) ? 'planned for ' + placeOf.get(name) : step ? 'evolves from ' + title(step.from) : 'no plan', lacks };
+    return { name, games, next: placeOf.has(name) ? 'planned for ' + placeOf.get(name) : step ? 'evolves from ' + title(step.from) : 'no plan', lacks, tooFew: sources.has(name) };
   });
 
   const problems = [];
@@ -232,8 +285,8 @@ export function planTables(read = fromDisk, slices = plan) {
 export function report({ rows, gaps, problems, unmarked }) {
   const of = list => list.filter(row => row.source).length + ' of ' + list.length;
   return [
-    ...gaps.map(({ name, games, next, lacks }) => title(name) + (games.length ? ' (only in ' + games.join(', ') + ')' : '') + ': ' + next +
-      (lacks ? ', needs ' + title(lacks) : '')),
+    ...gaps.map(({ name, games, next, lacks, tooFew }) => title(name) + (games.length ? ' (only in ' + games.join(', ') + ')' : '') + ': ' + next +
+      (lacks ? ', needs ' + title(lacks) : '') + (tooFew ? ', but one save gets too few copies of its family or item' : '')),
     ...Object.keys(sinnohExclusives).map(game => 'Only in ' + game + ': ' + of(rows.filter(row => row.games.includes(game))) + ' obtainable'),
     'All listed Pokémon: ' + of(rows) + ' obtainable in one save',
     ...unmarked.map(places => 'Has maps but is not marked as built in the plan: ' + places),
