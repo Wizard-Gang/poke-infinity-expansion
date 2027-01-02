@@ -23,6 +23,7 @@
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
+#include "trainer.h"
 #include "util.h"
 #include "window.h"
 #include "constants/battle_anim.h"
@@ -283,14 +284,16 @@ void WallyBufferExecCompleted(enum BattlerId battler)
 
 static void WallyHandleDrawTrainerPic(enum BattlerId battler)
 {
-    BtlController_HandleDrawTrainerPic(battler, TRAINER_PIC_WALLY, FALSE,
-                                       80, 80 + 4 * (8 - GetTrainerBackPicCoords(TRAINER_PIC_WALLY)->size),
+    enum TrainerPicID trainerPicId = IS_HGSS ? CATCH_TUTORIAL_TRAINER_PIC : TRAINER_PIC_WALLY;
+
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE,
+                                       80, 80 + 4 * (8 - GetTrainerBackPicCoords(trainerPicId)->size),
                                        30);
 }
 
 static void WallyHandleTrainerSlide(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlide(battler, TRAINER_PIC_WALLY);
+    BtlController_HandleTrainerSlide(battler, IS_HGSS ? CATCH_TUTORIAL_TRAINER_PIC : TRAINER_PIC_WALLY);
 }
 
 #undef sSpeedX
@@ -316,7 +319,11 @@ static void WallyHandleChooseAction(enum BattlerId battler)
         ActionSelectionDestroyCursorAt(i);
 
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
+#if IS_HGSS
+    BattleStringExpandPlaceholdersToDisplayedString(JOHTO_FRIEND_GENDER == MALE ? COMPOUND_STRING("What will\nEthan do?") : COMPOUND_STRING("What will\nLyra do?"));
+#else
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillWallyDo);
+#endif
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
 }
 
@@ -367,7 +374,7 @@ static void WallyHandleFaintingCry(enum BattlerId battler)
 
 static void WallyHandleIntroTrainerBallThrow(enum BattlerId battler)
 {
-    const u16 *trainerPal = GetTrainerBackPicPalette(TRAINER_PIC_WALLY);
+    const u16 *trainerPal = GetTrainerBackPicPalette(IS_HGSS ? CATCH_TUTORIAL_TRAINER_PIC : TRAINER_PIC_WALLY);
     BtlController_HandleIntroTrainerBallThrow(battler, 0xD6F8, trainerPal, 31, Intro_TryShinyAnimShowHealthbox);
 }
 

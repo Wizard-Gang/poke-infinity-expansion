@@ -2414,3 +2414,31 @@ void BattleSetup_WaitForPlazaRival(const u8 *rival)
     SetMainCallback2(CB2_ReturnToField);
 }
 #endif
+
+#if IS_HGSS
+static void SetLessonMon(struct Pokemon *mon, enum Species species, u32 level)
+{
+    u32 ability = 0; // Not Huge Power, which would let Marill end the battle.
+    u32 personality = 150; // A male with a nature that changes nothing.
+
+    ZeroMonData(mon);
+    CreateMonWithIVs(mon, species, level, personality, OTID_STRUCT_RANDOM_NO_SHINY, 15);
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &ability);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(mon, i == 0 ? MOVE_TACKLE : MOVE_NONE, i);
+}
+
+// The friend on Route 29 catches a Rattata. The script keeps the player's party meanwhile.
+void StartCatchingLesson(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
+    ZeroPlayerPartyMons();
+    ZeroEnemyPartyMons();
+    SetLessonMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_MARILL, 5);
+    SetLessonMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_RATTATA, 4);
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
+    gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
+    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
+}
+#endif // IS_HGSS

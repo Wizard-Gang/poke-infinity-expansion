@@ -45,7 +45,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
 - Of the seven siblings of the weekdays only Tuscany is here, because the others stand on maps that are not built. On Tuesdays she waits on Route 29, once the player has the first Badge. Her Shock Ribbon needs all seven.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
-- The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
+- In the catching lesson on Route 29, the friend's Marill is at level 5 and the wild Rattata at level 4. The public guides give no levels.
 - Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
 - The Vs. Recorder and its scene are missing.
 - Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys gifts from it, which a delivery man hands over in the Poké Marts while some wait. Five of a Berry are always of one kind. She does not call about them, and mentions them at home.

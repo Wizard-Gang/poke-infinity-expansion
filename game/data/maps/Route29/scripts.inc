@@ -89,7 +89,6 @@ Route29_EventScript_EastSign::
 	msgbox Route29_Text_EastSign, MSGBOX_SIGN
 	end
 
-@ The friend catches a Pokémon off the screen, because the engine's lessons belong to other people.
 Route29_EventScript_CatchingLesson::
 	lockall
 	startfollowerscene
@@ -127,17 +126,7 @@ Route29_EventScript_CatchingLesson::
 	waitmovement LOCALID_ROUTE29_FRIEND
 	waitmovement LOCALID_ROUTE29_MARILL
 	waitmovement LOCALID_PLAYER
-	fadescreen FADE_TO_BLACK
-	playmoncry SPECIES_RATTATA, CRY_MODE_ENCOUNTER
-	waitmoncry
-	playse SE_BALL_THROW
-	waitse
-	playse SE_BALL
-	waitse
-	delay 30
-	playfanfare MUS_CAUGHT
-	waitfanfare
-	fadescreen FADE_FROM_BLACK
+	call Route29_EventScript_FriendCatchesRattata
 	applymovement LOCALID_ROUTE29_FRIEND, Route29_Movement_FriendTurnsBack
 	applymovement LOCALID_ROUTE29_MARILL, Route29_Movement_MarillTurnsBack
 	waitmovement LOCALID_ROUTE29_FRIEND
@@ -158,6 +147,13 @@ Route29_EventScript_CatchingLesson::
 	endfollowerscene
 	releaseall
 	end
+
+Route29_EventScript_FriendCatchesRattata::
+	special SavePlayerParty
+	callnative StartCatchingLesson
+	waitstate
+	special LoadPlayerParty
+	return
 
 Route29_EventScript_ThereYouAreLyra:
 	msgbox Route29_Text_ThereYouAreLyra, MSGBOX_DEFAULT

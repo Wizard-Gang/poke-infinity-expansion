@@ -156,4 +156,19 @@ void BattleSetup_StartBXPYBattle(u32 battleType);
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
 
+// The friend who shows how to catch a Pokémon in Johto: Lyra for a boy, Ethan for a girl.
+#define JOHTO_FRIEND_GENDER (gSaveBlock2Ptr->playerGender == MALE ? FEMALE : MALE)
+
+// Who throws the ball in a BATTLE_TYPE_CATCH_TUTORIAL battle, and whose Bag it is.
+#define CATCH_TUTORIAL_GENDER (IS_HGSS ? JOHTO_FRIEND_GENDER : MALE)
+#if IS_HGSS
+#define CATCH_TUTORIAL_TRAINER_PIC GetPlayerTrainerPic(JOHTO_FRIEND_GENDER, GAME_VERSION)
+#else
+#define CATCH_TUTORIAL_TRAINER_PIC (IS_FRLG ? TRAINER_PIC_OLD_MAN : TRAINER_PIC_WALLY)
+#endif
+
+#if IS_HGSS
+void StartCatchingLesson(struct ScriptContext *ctx);
+#endif
+
 #endif // GUARD_BATTLE_SETUP_H
