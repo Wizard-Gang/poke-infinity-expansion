@@ -24,13 +24,13 @@
     "sumsSha256": "3c8303b314b00035f746e6410593460e361330e3bb218de160c88134a47bf9f3",
     "pacingSha256": "e43cd88450f2870af2827fb52a564b5d3a5a51db20b77a93fd40dee8553e06de"
   },
-  "E24": {
-    "revision": "cebde3e8dac1f6aadb84e73263eeb2a4859fef79",
-    "romSha256": "68bc7c5fd18f8e72b873c87a518fa5d23367629d8180ff32b888b73be7c92f7a",
-    "manifestSha256": "bc5c6d9d4ae233838583336cd23fb30e25a543070fbba88bb24f386ed9bf9820",
-    "catalogSha256": "e5c7b1e6d3a54b3032bb76fab10c1e38a1690e257001d924c357ab75a1e95dbe",
+  "E25": {
+    "revision": "9a8dbff5dc319a7aaef8b3438c1ac76ee3be634b",
+    "romSha256": "aa0547341835b32257829598f9e75646befa61714a0ebafd8283dbc10a24b125",
+    "manifestSha256": "fcf6e13ad2de50383fcfcc1b03cbbdeadd7067e93b9e9f5ce71987333f82630c",
+    "catalogSha256": "603368dc45f25430655a6b6d53f9793b25fddbe2b7e002cc5d57ee8922c2e9ff",
     "save": {
-      "gSaveblock1": 18300,
+      "gSaveblock1": 18308,
       "gSaveblock2": 4012,
       "gSaveblock3": 1412,
       "gPokemonStorage": 34876
@@ -48,12 +48,12 @@
       "trainer-89-run.png": "502d64cc79413b113761cb78e56ae8d9a08a093a5fc4599f46986dd44016a987"
     }
   },
-  "F13": {
-    "revision": "cebde3e8dac1f6aadb84e73263eeb2a4859fef79",
-    "romSha256": "a4c91f90a5bbbd38dedcc97de28b98e44d6966f54c7da8cc350c250373a5f576",
-    "manifestSha256": "66a5788a6e9d5e036628c22b90bf197d92a1742818eea56a3e39bd5d64c75a3d",
+  "F14": {
+    "revision": "9a8dbff5dc319a7aaef8b3438c1ac76ee3be634b",
+    "romSha256": "a0b494302bc98cb154042f54a975ecba7c1d61b3096a358ecce1546a938dacc5",
+    "manifestSha256": "be9e34d8b3aa9d2c6f7cf49fee4c2797c5000c9fabe2f47f47af49a5d34463dd",
     "save": {
-      "gSaveblock1": 18300,
+      "gSaveblock1": 18308,
       "gSaveblock2": 4012,
       "gSaveblock3": 1412,
       "gPokemonStorage": 34876
