@@ -561,6 +561,10 @@ enum
 #define SPEECH_TEXT(line) (GAME_REGION == REGION_JOHTO ? gText_Oak_##line : gText_Birch_##line)
 #define SPEECH_SPECIES    (GAME_REGION == REGION_JOHTO ? SPECIES_MARILL : SPECIES_LOTAD)
 
+#if IS_HGSS
+static void Task_OakHelp_Ask(u8 taskId);
+#endif
+
 static void CB2_MainMenu(void)
 {
     RunTasks();
@@ -1324,6 +1328,8 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 #define tLotadSpriteId data[9]
 #define tBrendanSpriteId data[10]
 #define tMaySpriteId data[11]
+#define tHelpCursor data[12]   // The help menu of the Johto build.
+#define tHelpWindowId data[13]
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
@@ -1353,10 +1359,143 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
     gTasks[taskId].tTimer = 0xD8;
+#if IS_HGSS
+    gTasks[taskId].tHelpCursor = 0;
+    gTasks[taskId].func = Task_OakHelp_Ask;
+#endif
     PlayBGM(MUS_ROUTE122);
     ShowBg(0);
     ShowBg(1);
 }
+
+#if IS_HGSS
+// Before the speech the player can read about the controls and the adventure, as often as they like.
+enum { OAK_HELP_CONTROLS, OAK_HELP_ADVENTURE, OAK_HELP_NONE, OAK_HELP_COUNT };
+
+static const struct MenuAction sMenuActions_OakHelp[OAK_HELP_COUNT] =
+{
+    [OAK_HELP_CONTROLS]  = {gText_Oak_HelpMenuControls, {NULL}},
+    [OAK_HELP_ADVENTURE] = {gText_Oak_HelpMenuAdventure, {NULL}},
+    [OAK_HELP_NONE]      = {gText_Oak_HelpMenuNone, {NULL}},
+};
+
+// It takes the tiles of the gender menu and of the window after it, which are not in use yet.
+static const struct WindowTemplate sOakHelpMenuWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 5,
+    .width = 14,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x6D
+};
+
+static void Task_OakHelp_ShowMenu(u8 taskId);
+static void Task_OakHelp_Choose(u8 taskId);
+static void Task_OakHelp_AskAgain(u8 taskId);
+static void Task_OakHelp_End(u8 taskId);
+
+// What Oak says when the player comes in depends on the hour. Without a clock it is the line of midday.
+const u8 *OakSpeech_GetGreeting(s32 hour, u16 errors)
+{
+    if (errors & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK))
+        return gText_Oak_GreetingDay;
+    if (hour < 4)
+        return gText_Oak_GreetingMidnight;
+    if (hour < 11)
+        return gText_Oak_GreetingMorning;
+    if (hour < 16)
+        return gText_Oak_GreetingDay;
+    if (hour < 19)
+        return gText_Oak_GreetingEvening;
+    return gText_Oak_GreetingNight;
+}
+
+static void OakHelp_Print(const u8 *text)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, text);
+    AddTextPrinterForMessage(TRUE);
+}
+
+static void Task_OakHelp_Ask(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    InitWindows(sNewGameBirchSpeechTextWindows);
+    LoadMainMenuWindowFrameTiles(0, 0xF3);
+    LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+    DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, COPYWIN_GFX);
+    OakHelp_Print(gText_Oak_HelpAsk);
+    gTasks[taskId].func = Task_OakHelp_ShowMenu;
+}
+
+static void Task_OakHelp_ShowMenu(u8 taskId)
+{
+    u32 windowId;
+
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    windowId = AddWindow(&sOakHelpMenuWindow);
+    gTasks[taskId].tHelpWindowId = windowId;
+    DrawMainMenuWindowBorder(&sOakHelpMenuWindow, 0xF3);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    PrintMenuTable(windowId, OAK_HELP_COUNT, sMenuActions_OakHelp);
+    InitMenuInUpperLeftCornerNormal(windowId, OAK_HELP_COUNT, gTasks[taskId].tHelpCursor);
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+    gTasks[taskId].func = Task_OakHelp_Choose;
+}
+
+static void Task_OakHelp_Choose(u8 taskId)
+{
+    s32 choice = Menu_ProcessInputNoWrap();
+
+    if (choice == MENU_NOTHING_CHOSEN)
+        return;
+    NewGameBirchSpeech_ClearGenderWindow(gTasks[taskId].tHelpWindowId, TRUE);
+    RemoveWindow(gTasks[taskId].tHelpWindowId);
+    gTasks[taskId].tHelpCursor = choice;
+    gTasks[taskId].func = Task_OakHelp_AskAgain;
+    switch (choice)
+    {
+    case OAK_HELP_CONTROLS:
+        OakHelp_Print(gText_Oak_HelpControls);
+        break;
+    case OAK_HELP_ADVENTURE:
+        OakHelp_Print(gText_Oak_HelpAdventure);
+        break;
+    default: // B is No Info Needed.
+        RtcCalcLocalTime();
+        OakHelp_Print(OakSpeech_GetGreeting(gLocalTime.hours, RtcGetErrorStatus()));
+        gTasks[taskId].func = Task_OakHelp_End;
+        break;
+    }
+}
+
+static void Task_OakHelp_AskAgain(u8 taskId)
+{
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    OakHelp_Print(gText_Oak_HelpAsk);
+    gTasks[taskId].func = Task_OakHelp_ShowMenu;
+}
+
+// Leaves the screen empty for Oak, whose part sets up the windows itself.
+static void Task_OakHelp_End(u8 taskId)
+{
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    CopyBgTilemapBufferToVram(0);
+    FreeAllWindowBuffers();
+    gTasks[taskId].tTimer = 30;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
+}
+#endif // IS_HGSS
 
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
 {

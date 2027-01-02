@@ -214,6 +214,17 @@ extern const u8 gText_Birch_YourePlayer[];
 extern const u8 gText_Birch_AreYouReady[];
 
 // The same speech in the HeartGold / SoulSilver build
+extern const u8 gText_Oak_HelpAsk[];
+extern const u8 gText_Oak_HelpMenuControls[];
+extern const u8 gText_Oak_HelpMenuAdventure[];
+extern const u8 gText_Oak_HelpMenuNone[];
+extern const u8 gText_Oak_HelpControls[];
+extern const u8 gText_Oak_HelpAdventure[];
+extern const u8 gText_Oak_GreetingMidnight[];
+extern const u8 gText_Oak_GreetingMorning[];
+extern const u8 gText_Oak_GreetingDay[];
+extern const u8 gText_Oak_GreetingEvening[];
+extern const u8 gText_Oak_GreetingNight[];
 extern const u8 gText_Oak_Welcome[];
 extern const u8 gText_Oak_MainSpeech[];
 extern const u8 gText_Oak_AndYouAre[];
