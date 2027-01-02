@@ -49,10 +49,12 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - In the catching lesson on Route 29, the friend's Marill is at level 5 and the wild Rattata at level 4. The public guides give no levels.
 - Professor Oak opens a new game with the picture that the engine already has, and the music of the scene is still Emerald's. Before him the game offers help with the controls and the adventure. That text is our own, because the originals describe the touch screen. Oak's first line follows the clock, and is the one of midday if the clock does not work.
+- The title screen shows a scene that was drawn for this build, with Ho-Oh, Lugia and Suicune around a lighthouse, and its banner names both games. The title song is still Emerald's.
 - The Vs. Recorder and its scene are missing.
 - Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys gifts from it, which a delivery man hands over in the Poké Marts while some wait. Five of a Berry are always of one kind. She does not call about them, and mentions them at home.
+- The phone works from the day that Mom hands over the Pokégear. Joey and Wade offer their number after their battle and every time the player talks to them, until the player says yes. They call in words of our own, which are in `game/src/data/contacts_johto.h`. Neither asks for a rematch until he has a second team in `gRematchTable`, which comes with the Radio Tower. The Pokégear has no list of numbers yet, so the player cannot call.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
-- The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. Players read it in the Pokégear, once the Guide Gent has given them the Map Card, and on the area page of the Pokédex. The Pokégear has no other screen yet, and the PokéNav is not in this build's menu.
+- The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. Players read it in the Pokégear, once the Guide Gent has given them the Map Card, and on the area page of the Pokédex. A box there shows the weekday and the time in the 24-hour format, unless the clock does not work. The weekday is our addition. The maps on the walls have no such box. The Pokégear has no other screen yet, and the PokéNav is not in this build's menu.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.
@@ -63,14 +65,13 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Copperwick has no way on yet. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
 
-Fernway leads north from Copperwick to Larkmoor, a city at a crossing. Drover Road goes east from there, and Lantern Pass goes through the hill to Slatehaven, a town of stone cutters with a quarry below it. Barry battles the player a second time on Drover Road. Marl leads the Gym in Slatehaven and gives the Slate Badge, the first badge in the shared table. The school and the museum share the layout of a house in Sandgem Town.
-
 The maps, texts and scenes up to Sandgem Town come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
 
 Some things in that part differ from Platinum for now:
 
 - Barry doesn't walk behind the player to the lake. He runs ahead and waits there, and he calls out when the player goes the other way. A partner who follows would change the saves of every game.
-- The rival is always called Barry. The player names him in the introduction, which is still Emerald's.
+- The rival is always called Barry. Platinum's introduction lets the player name him.
+- A new game opens with Wren, the keeper of the Crown Belfry, and a Chingling instead of Professor Rowan. She is an original character with the picture of an Expert, and her text belongs to the original story of this build. The music of the scene is still Emerald's.
 - The Pokédex has no Sinnoh order and there is no Sinnoh map. The Journal is story text.
 - People use sprites that the engine already has, such as Wally for Barry, Professor Birch for Rowan and Steven for Cyrus. The music comes from Hoenn and Kanto.
 - Water doesn't move, doors don't open and wild Pokémon are the same at every time of day.
@@ -85,7 +86,7 @@ The trainers' teams are in `game/src/data/trainers_sinnoh.party`, which only thi
 1. Claim the cartridge ID and the identifiers that the region needs.
 2. Add the target to the Makefile, its maps to `rom_maps` and its block to the description.
 3. Run `node tools/checks/regions.mjs` and `node --test tests/regions.test.mjs`. A missing field, a shared game ID, slot or cartridge ID, or a region that differs from its map set is refused by name.
-4. Build Emerald and FireRed and compare them with their pins. Adding a game must not change them, or the pull request explains each difference.
+4. Adding a game must not change Emerald or FireRed, or the pull request explains each intended difference. The [prerelease checks](../releases.md#prerelease-checks) compare both with their pins.
 
 Only Emerald's maps hold the Battle Plaza, so only Emerald writes a catalog.
 

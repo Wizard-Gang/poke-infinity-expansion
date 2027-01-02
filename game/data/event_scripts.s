@@ -1190,29 +1190,10 @@ gStdScripts_End::
 	.include "data/maps/SandgemTown_AssistantsHouse_2F/scripts.inc"
 	.include "data/maps/BriarLane/scripts.inc"
 	.include "data/maps/Copperwick/scripts.inc"
-	.include "data/maps/Fernway/scripts.inc"
-	.include "data/maps/Larkmoor/scripts.inc"
-	.include "data/maps/DroverRoad/scripts.inc"
-	.include "data/maps/LanternPass_1F/scripts.inc"
-	.include "data/maps/Slatehaven/scripts.inc"
-	.include "data/maps/SlateQuarry_B1F/scripts.inc"
-	.include "data/maps/SlateQuarry_B2F/scripts.inc"
 	.include "data/maps/Copperwick_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/Copperwick_Mart/scripts.inc"
 	.include "data/maps/Copperwick_Foundry/scripts.inc"
 	.include "data/maps/Copperwick_House/scripts.inc"
-	.include "data/maps/Larkmoor_PokemonCenter_1F/scripts.inc"
-	.include "data/maps/Larkmoor_Mart/scripts.inc"
-	.include "data/maps/Larkmoor_House1/scripts.inc"
-	.include "data/maps/Larkmoor_House2/scripts.inc"
-	.include "data/maps/Larkmoor_House3/scripts.inc"
-	.include "data/maps/Slatehaven_PokemonCenter_1F/scripts.inc"
-	.include "data/maps/Slatehaven_Mart/scripts.inc"
-	.include "data/maps/Slatehaven_House1/scripts.inc"
-	.include "data/maps/Slatehaven_House2/scripts.inc"
-	.include "data/maps/Slatehaven_Gym/scripts.inc"
-	.include "data/maps/Larkmoor_School/scripts.inc"
-	.include "data/maps/Slatehaven_Museum/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif
@@ -1921,6 +1902,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/birch_speech.inc"
 .if IS_HGSS
 	.include "data/text/oak_speech_johto.inc"
+.endif
+.if IS_DPPT
+	.include "data/text/wren_speech_sinnoh.inc"
 .endif
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/battle_frontier.inc"

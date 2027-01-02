@@ -1986,54 +1986,6 @@
       "y": 0,
       "width": 1,
       "height": 1
-    },
-    {
-      "id": "MAPSEC_FERNWAY",
-      "name": "FERNWAY",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_LARKMOOR",
-      "name": "LARKMOOR",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_DROVER_ROAD",
-      "name": "DROVER ROAD",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_LANTERN_PASS",
-      "name": "LANTERN PASS",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_SLATEHAVEN",
-      "name": "SLATEHAVEN",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_SLATE_QUARRY",
-      "name": "SLATE QUARRY",
-      "x": 0,
-      "y": 0,
-      "width": 1,
-      "height": 1
     }
   ]
 }

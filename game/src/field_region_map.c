@@ -254,3 +254,103 @@ static void PrintTitleWindowText(void)
         CopyWindowToVram(WIN_TITLE, COPYWIN_FULL);
     }
 }
+
+// Alloc and Free above keep their line number in the ROM, so the Pokégear stays below them with its includes.
+#if IS_HGSS
+#include "rtc.h"
+#include "string_util.h"
+
+#define CLOCK_FRAMES 30 // How often the box looks at the clock.
+
+static EWRAM_DATA struct {
+    u8 window;
+    u8 timer;
+    u8 text[16];
+} sPokegearClock = {0};
+
+// Below the frame tiles of the other two boxes, which end at 0x2F.
+static const struct WindowTemplate sPokegearClockWindowTemplate = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 7,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x30
+};
+
+static const u8 *const sPokegearWeekdays[WEEKDAY_COUNT] = {
+    [WEEKDAY_SUN] = COMPOUND_STRING("SUN "),
+    [WEEKDAY_MON] = COMPOUND_STRING("MON "),
+    [WEEKDAY_TUE] = COMPOUND_STRING("TUE "),
+    [WEEKDAY_WED] = COMPOUND_STRING("WED "),
+    [WEEKDAY_THU] = COMPOUND_STRING("THU "),
+    [WEEKDAY_FRI] = COMPOUND_STRING("FRI "),
+    [WEEKDAY_SAT] = COMPOUND_STRING("SAT "),
+};
+
+bool32 PokegearClockWorks(u16 errors)
+{
+    return !(errors & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK));
+}
+
+static void UpdatePokegearClock(void)
+{
+    u8 text[sizeof(sPokegearClock.text)];
+    enum Weekday weekday;
+
+    if (sPokegearClock.window == WINDOW_NONE || !PokegearClockWorks(RtcGetErrorStatus()))
+        return;
+    if (sPokegearClock.timer != 0)
+    {
+        sPokegearClock.timer--;
+        return;
+    }
+    sPokegearClock.timer = CLOCK_FRAMES - 1;
+    weekday = GetDayOfWeek(); // Also brings gLocalTime up to date.
+    FormatDecimalTimeWithoutSeconds(StringCopy(text, sPokegearWeekdays[weekday]), gLocalTime.hours, gLocalTime.minutes, TRUE);
+    if (StringCompare(text, sPokegearClock.text) == 0)
+        return;
+    StringCopy(sPokegearClock.text, text);
+    FillWindowPixelBuffer(sPokegearClock.window, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sPokegearClock.window, FONT_NORMAL, text, GetStringCenterAlignXOffset(FONT_NORMAL, text, 56), 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sPokegearClock.window, COPYWIN_FULL);
+}
+
+static void MCB2_UpdatePokegear(void)
+{
+    UpdatePokegearClock();
+    MCB2_FieldUpdateRegionMap(); // Last, because it leaves the screen.
+}
+
+static void MCB2_InitPokegear(void)
+{
+    MCB2_InitRegionMapRegisters();
+    sPokegearClock.window = WINDOW_NONE;
+    sPokegearClock.timer = 0;
+    sPokegearClock.text[0] = EOS;
+    if (PokegearClockWorks(RtcGetErrorStatus()))
+    {
+        sPokegearClock.window = AddWindow(&sPokegearClockWindowTemplate);
+        if (sPokegearClock.window != WINDOW_NONE)
+            DrawStdFrameWithCustomTileAndPalette(sPokegearClock.window, FALSE, 0x27, 0xd);
+    }
+    SetMainCallback2(MCB2_UpdatePokegear);
+}
+
+// The map of the walls with the weekday and the time.
+void FieldInitPokegear(MainCallback callback)
+{
+    FieldInitRegionMap(callback);
+    SetMainCallback2(MCB2_InitPokegear);
+}
+
+#if TESTING
+// Returns the window of the clock, or WINDOW_NONE.
+u32 Pokegear_TestClock(const u8 **text)
+{
+    *text = sPokegearClock.text;
+    return sPokegearClock.window;
+}
+#endif
+#endif // IS_HGSS

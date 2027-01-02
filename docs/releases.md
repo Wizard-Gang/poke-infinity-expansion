@@ -10,6 +10,15 @@ The job summary contains the version, frozen commit, previous tag, release issue
 
 `[ID-00042] [FIX] Isolate save slots by cartridge`
 
+## Prerelease checks
+
+These checks run once for each candidate and not for each change. All of them must pass before the owner decides on publication.
+
+1. **Emerald and FireRed are unchanged.** The receipt job builds both at the frozen commit and compares them with their pins. No check on a pull request or on main does this, so a regression first shows here. An included change must explain each difference. Record an intended one with `npm run pin` through a reviewed pull request.
+2. **The built games work when played.** Play every line of the [play list #26](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/26) for the games in the candidate. Play each new slice from its start to its end, then save and reload. Replay the affected gameplay and host rows of the [expansion contract](contracts/expansion.md#evidence-for-each-change).
+
+File each failure as its own issue and link it on its line. A failed or unplayed line for an included game blocks publication. After a correction, prepare a new candidate and repeat the checks on it.
+
 ## Publication stays disabled
 
 Preparation never creates a release, pushes a tag or publishes a service. Release tags matching `v*` cannot be created, changed or deleted during setup. Introducing a trusted publisher requires a separate high-risk change, independent review and explicit production authorization.

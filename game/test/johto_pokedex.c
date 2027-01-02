@@ -1,11 +1,22 @@
 #include "global.h"
+#include "bg.h"
+#include "dma3.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "main.h"
+#include "menu.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "script.h"
+#include "sprite.h"
+#include "task.h"
+#include "text.h"
 #include "test/test.h"
 
 // Run with BUILD=heartgold. The other games have other regional lists.
 #if IS_HGSS
+
+extern const u8 Route30_MrPokemonsHouse_EventScript_GetPokedex[];
 
 static void CatchJohtoListExcept(enum NationalDexOrder missing)
 {
@@ -95,6 +106,46 @@ TEST("The Johto Pokédex is complete without Mew and Celebi only")
     EXPECT_EQ(GetRegionalPokedexCount(FLAG_GET_CAUGHT), 253);
     EXPECT(!HasAllRegionalMons());
     ResetPokedex();
+}
+
+TEST("Professor Oak gives the Johto Pokédex and not the National one")
+{
+    static const struct BgTemplate bg = {.bg = 0, .mapBaseIndex = 31};
+
+    ResetPokedex();
+    FlagClear(FLAG_SYS_POKEDEX_GET);
+    ResetBgsAndClearDma3BusyFlags(FALSE);
+    InitBgsFromTemplates(0, &bg, 1);
+    SetDefaultFontsPointer();
+    InitStandardTextBoxWindows();
+    ResetSpriteData();
+    ResetTasks();
+
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(Route30_MrPokemonsHouse_EventScript_GetPokedex);
+    for (u32 i = 0; i < 6000 && ArePlayerFieldControlsLocked(); i++)
+    {
+        gMain.newKeys = gMain.newAndRepeatedKeys = i % 2 ? A_BUTTON : 0;
+        ScriptContext_RunScript();
+        RunTasks();
+        RunTextPrinters();
+        gMain.newKeys = gMain.newAndRepeatedKeys = 0;
+        ClearDma3Requests();
+        ClearSpriteCopyRequests();
+    }
+    EXPECT(!ArePlayerFieldControlsLocked());
+    EXPECT(FlagGet(FLAG_SYS_POKEDEX_GET));
+    EXPECT(!IsNationalPokedexEnabled());
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.mode, DEX_MODE_HOENN); // The regional list.
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_CHIKORITA), 1);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_PIDGEY), 10);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_TREECKO), 0xFFFF);
+
+    ScriptContext_Init();
+    UnlockPlayerFieldControls();
+    ResetTasks();
+    FreeAllOverworldWindowBuffers();
+    FlagClear(FLAG_SYS_POKEDEX_GET);
 }
 
 #endif // IS_HGSS

@@ -415,28 +415,6 @@
       "respawn_x": 7,
       "respawn_y": 7,
       "respawn_npc": "LOCALID_COPPERWICK_POKEMON_CENTER_1F_NURSE"
-    },
-    {
-      "only_in": "IS_DPPT",
-      "id": "HEAL_LOCATION_LARKMOOR",
-      "map": "MAP_LARKMOOR",
-      "x": 9,
-      "y": 17,
-      "respawn_map": "MAP_LARKMOOR_POKEMON_CENTER_1F",
-      "respawn_x": 7,
-      "respawn_y": 7,
-      "respawn_npc": "LOCALID_LARKMOOR_POKEMON_CENTER_1F_NURSE"
-    },
-    {
-      "only_in": "IS_DPPT",
-      "id": "HEAL_LOCATION_SLATEHAVEN",
-      "map": "MAP_SLATEHAVEN",
-      "x": 9,
-      "y": 13,
-      "respawn_map": "MAP_SLATEHAVEN_POKEMON_CENTER_1F",
-      "respawn_x": 7,
-      "respawn_y": 7,
-      "respawn_npc": "LOCALID_SLATEHAVEN_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

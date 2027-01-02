@@ -745,7 +745,7 @@ static bool8 StartMenuBagCallback(void)
 #if IS_HGSS
 static void CB2_OpenPokegear(void)
 {
-    FieldInitRegionMap(CB2_ReturnToFieldWithOpenMenu);
+    FieldInitPokegear(CB2_ReturnToFieldWithOpenMenu);
 }
 #endif
 

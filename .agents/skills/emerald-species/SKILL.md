@@ -25,4 +25,4 @@ Watch the generator's input boundary. `make_teaching_types.py` scans `src/data/p
 
 Follow graphics symbols into `src/data/graphics/pokemon.h` and the matching graphics/pokemon directory. Match indexed palette order, dimensions, frames, front/back offsets, shiny palette, icon and optional overworld guards. Use supplied or original assets. Label missing art or temporary references. Consult `docs/tutorials/how_to_new_pokemon.md` by section and verify older snippets against current source.
 
-Build the affected target using the setup guide and verify availability through the intended encounter, gift or evolution. Check summary, dex, battle views, level-up, evolution, and save/reload. Report omitted configurations and untested views.
+Run the focused tests from the setup guide and verify availability through the intended encounter, gift or evolution in the data. Report omitted configurations. Leave these to the [prerelease checks](../../../docs/releases.md#prerelease-checks): summary, dex, battle views, level-up, evolution, and save/reload.

@@ -1214,14 +1214,7 @@
     "VerityLakefront",
     "SandgemTown",
     "BriarLane",
-    "Copperwick",
-    "Fernway",
-    "Larkmoor",
-    "DroverRoad",
-    "LanternPass_1F",
-    "Slatehaven",
-    "SlateQuarry_B1F",
-    "SlateQuarry_B2F"
+    "Copperwick"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1239,18 +1232,6 @@
     "Copperwick_PokemonCenter_1F",
     "Copperwick_Mart",
     "Copperwick_Foundry",
-    "Copperwick_House",
-    "Larkmoor_PokemonCenter_1F",
-    "Larkmoor_Mart",
-    "Larkmoor_House1",
-    "Larkmoor_House2",
-    "Larkmoor_House3",
-    "Slatehaven_PokemonCenter_1F",
-    "Slatehaven_Mart",
-    "Slatehaven_House1",
-    "Slatehaven_House2",
-    "Slatehaven_Gym",
-    "Larkmoor_School",
-    "Slatehaven_Museum"
+    "Copperwick_House"
   ]
 }

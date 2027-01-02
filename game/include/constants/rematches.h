@@ -85,6 +85,16 @@ enum {
 
 #define REMATCH_KANTO_ENTRIES           221 // FireRed / LeafGreen's list, in src/data/rematches_frlg.h. All are normal trainers.
 
+// The contacts of the HeartGold and SoulSilver build. They use the first places and flags of Hoenn's list.
+enum {
+    REMATCH_JOEY,
+    REMATCH_WADE,
+    REMATCH_JOHTO_ENTRIES
+};
+
+#define FLAG_REGISTERED_JOEY            (TRAINER_REGISTERED_FLAGS_START + REMATCH_JOEY)
+#define FLAG_REGISTERED_WADE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_WADE)
+
 #define REMATCH_TABLE_ENTRIES           (IS_FRLG ? REMATCH_KANTO_ENTRIES : REMATCH_HOENN_ENTRIES)
 #define REMATCH_SPECIAL_TRAINER_START   (IS_FRLG ? REMATCH_KANTO_ENTRIES : REMATCH_WALLY_VR)
 #define REMATCH_ELITE_FOUR_ENTRIES      (IS_FRLG ? REMATCH_KANTO_ENTRIES : REMATCH_SIDNEY)
