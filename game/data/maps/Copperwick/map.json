@@ -18,6 +18,11 @@
       "map": "MAP_BRIAR_LANE",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_TOLLGATE_ROAD",
+      "offset": 13,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -76,6 +81,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Copperwick_EventScript_Rival",
       "flag": "FLAG_HIDE_COPPERWICK_RIVAL"
+    },
+    {
+      "local_id": "LOCALID_COPPERWICK_ROAD_KIT",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 26,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Copperwick_EventScript_RoadKit",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_COPPERWICK_ROAD_JODY",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 27,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Copperwick_EventScript_RoadJody",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
@@ -156,6 +189,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Copperwick_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Copperwick_EventScript_NorthSign"
     }
   ]
 }
