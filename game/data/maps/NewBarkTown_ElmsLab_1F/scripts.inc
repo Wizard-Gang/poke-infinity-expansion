@@ -35,6 +35,7 @@ NewBarkTown_ElmsLab_1F_OnFrame:
 
 NewBarkTown_ElmsLab_1F_EventScript_Investigation::
 	lockall
+	startfollowerscene
 	applymovement LOCALID_PLAYER, NewBarkTown_ElmsLab_1F_Movement_PlayerRunsUp
 	waitmovement 0
 	applymovement LOCALID_ELMS_LAB_OFFICER, NewBarkTown_ElmsLab_1F_Movement_OfficerLooksRight
@@ -109,6 +110,7 @@ NewBarkTown_ElmsLab_1F_EventScript_NameRival:
 	waitmovement 0
 	setvar VAR_ELMS_LAB_STATE, 5
 	setvar VAR_ROUTE29_STATE, 1
+	endfollowerscene
 	releaseall
 	end
 
@@ -223,6 +225,7 @@ NewBarkTown_ElmsLab_1F_EventScript_StarterMachine::
 	msgbox NewBarkTown_ElmsLab_1F_Text_Nickname, MSGBOX_YESNO
 	closemessage
 	call_if_eq VAR_RESULT, YES, NewBarkTown_ElmsLab_1F_EventScript_Nickname
+	updatefollowingmon @ It walks with the player from the first step after this scene.
 	applymovement LOCALID_PLAYER, NewBarkTown_ElmsLab_1F_Movement_BackToElm
 	applymovement LOCALID_ELM, NewBarkTown_ElmsLab_1F_Movement_LookDown
 	waitmovement 0

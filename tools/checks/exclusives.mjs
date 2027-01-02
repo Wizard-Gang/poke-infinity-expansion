@@ -18,7 +18,7 @@ const forms = 'src/data/pokemon/form_change_tables.h';
 const itemBalls = 'data/scripts/item_ball_scripts_frlg.inc';
 const maps = readdirSync('game/data/maps').filter(name => name.endsWith('_Frlg')).sort();
 const mapFile = (map, file) => 'data/maps/' + map + '/' + file;
-const fromDisk = path => readFileSync('game/' + path, 'utf8');
+export const fromDisk = path => readFileSync('game/' + path, 'utf8');
 const word = name => new RegExp('\\b' + name + '\\b');
 
 function wildSpecies(read, kanto) {
@@ -36,7 +36,7 @@ function wildSpecies(read, kanto) {
 }
 
 // Trades are left out: one save must be enough.
-function evolutions(read) {
+export function evolutions(read) {
   const found = [];
   for (const file of families) {
     const entries = read(file).split(/^ {4}\[SPECIES_(\w+)\] *=/m);
@@ -89,4 +89,4 @@ export function audit(read = fromDisk) {
   return { rows, problems };
 }
 
-const title = name => name[0] + name.slice(1).toLowerCase();
+export const title = name => name[0] + name.slice(1).toLowerCase();

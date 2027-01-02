@@ -13,6 +13,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
 | `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
+| `GAME_HAS_FOLLOWERS` | Whether the lead Pokémon walks behind the player. Only the HeartGold / SoulSilver build has it on. A scene where it would stand in the way starts with `startfollowerscene` and runs `endfollowerscene` before every way out. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 
@@ -46,6 +47,8 @@ Some things differ from HeartGold and SoulSilver for now:
 - Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
+
+Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.
 
 ## The Sinnoh build
 

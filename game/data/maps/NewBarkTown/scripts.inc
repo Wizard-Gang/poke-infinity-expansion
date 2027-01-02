@@ -64,6 +64,7 @@ NewBarkTown_EventScript_HideAndSeek::
 
 NewBarkTown_EventScript_FriendSeesStarter::
 	lockall
+	startfollowerscene
 	applymovement LOCALID_NEW_BARK_TOWN_FRIEND, NewBarkTown_Movement_FriendPlays
 	applymovement LOCALID_NEW_BARK_TOWN_MARILL, NewBarkTown_Movement_MarillPlays
 	waitmovement LOCALID_NEW_BARK_TOWN_MARILL
@@ -88,6 +89,7 @@ NewBarkTown_EventScript_FriendSeesStarter::
 	waitmovement LOCALID_NEW_BARK_TOWN_MARILL
 	waitmovement LOCALID_NEW_BARK_TOWN_FRIEND
 	setvar VAR_NEW_BARK_TOWN_STATE, 4
+	endfollowerscene
 NewBarkTown_EventScript_FriendIsGone:
 	removeobject LOCALID_NEW_BARK_TOWN_MARILL
 	removeobject LOCALID_NEW_BARK_TOWN_FRIEND
@@ -105,6 +107,7 @@ NewBarkTown_EventScript_ShowMomEthan:
 @ The way to Route 29. It opens once the player has a Pokémon, the Pokégear and Elm's number.
 NewBarkTown_EventScript_WestExit::
 	lockall
+	startfollowerscene
 	goto_if_set FLAG_RECEIVED_POKEGEAR, NewBarkTown_EventScript_ElmsNumber
 	setvar VAR_0x8008, LOCALID_NEW_BARK_TOWN_WOMAN
 	setvar VAR_0x8007, 15
@@ -123,6 +126,7 @@ NewBarkTown_EventScript_WestExit::
 	applymovement LOCALID_NEW_BARK_TOWN_WOMAN, NewBarkTown_Movement_WomanGoesBack
 	applymovement LOCALID_PLAYER, NewBarkTown_Movement_StepRight
 	waitmovement LOCALID_NEW_BARK_TOWN_WOMAN
+	endfollowerscene
 	releaseall
 	end
 
@@ -162,6 +166,7 @@ NewBarkTown_EventScript_ElmsNumber:
 	playse SE_EXIT
 	removeobject LOCALID_NEW_BARK_TOWN_ELM
 	setvar VAR_NEW_BARK_TOWN_EXIT_STATE, 1
+	endfollowerscene
 	releaseall
 	end
 

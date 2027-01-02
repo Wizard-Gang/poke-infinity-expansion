@@ -60,7 +60,7 @@ No command sets the random number generator. Tests set their own seeds.
 
 ## Saves
 
-`SAVE_SCHEMA` in `include/constants/save.h` is **6**, the same for every cartridge. It is published in the catalog and kept in SaveBlock2. Bump it when the meaning or layout of a saved field changes, and choose a fresh save namespace. A native save can survive a compatible rebuild. An emulator checkpoint needs the exact ROM.
+`SAVE_SCHEMA` in `include/constants/save.h` is **7**, the same for every cartridge. It is published in the catalog and kept in SaveBlock2. Bump it when the meaning or layout of a saved field changes, and choose a fresh save namespace. A native save can survive a compatible rebuild. An emulator checkpoint needs the exact ROM.
 
 SaveBlock2, sector 0 of the save, starts its header at 0x90:
 

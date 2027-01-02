@@ -1,13 +1,13 @@
 # One save format for every game
 
-This page records how Emerald, FireRed / LeafGreen and later targets come to share one save format. It describes schema 6, which every target writes. [Saves and identity](saves.md) describes the slots and when a save is accepted.
+This page records how Emerald, FireRed / LeafGreen and later targets come to share one save format. It describes schema 7, which every target writes. Schema 6 was the first shared format. Schema 7 adds the calls at the end of SaveBlock1. [Saves and identity](saves.md) describes the slots and when a save is accepted.
 
 `tests/contracts.test.mjs` checks the mapping table below against the schema 5 sizes and the recorded layout, and the identity rules with synthetic saves.
 
 ## Decision
 
-1. **One layout.** Every target uses the common layout below. It is the schema 5 layout of Emerald with the fields that only FireRed has added at the end of SaveBlock1.
-2. **Start fresh.** Saves are not kept across a change of format. Nothing converts a schema 5 save and no reader for it remains. A release or a rollback may purge saves.
+1. **One layout.** Every target uses the common layout below. It is the schema 5 layout of Emerald with the fields that only FireRed has added at the end of SaveBlock1, followed by the fields that came later.
+2. **Start fresh.** Saves are not kept across a change of format. Nothing converts a save of an earlier schema and no reader for one remains. A release or a rollback may purge saves.
 3. **Identity stays separate.** A game ID, a slot and a cartridge ID still belong to one game. A shared layout never lets one game load the save of another.
 
 ### Alternatives
@@ -29,9 +29,9 @@ Replacing only the expected digest is refused. FireRed would read old variables 
 
 ## Common layout
 
-| Part | Emerald, schema 5 | FireRed, schema 5 | Common, schema 6 | Capacity | Left |
+| Part | Emerald, schema 5 | FireRed, schema 5 | Common, schema 7 | Capacity | Left |
 | --- | --- | --- | --- | --- | --- |
-| SaveBlock1 | 18112 | 15880 | 18172 | 27776 | 9604 |
+| SaveBlock1 | 18112 | 15880 | 18180 | 27776 | 9596 |
 | SaveBlock2 | 3884 | 3884 | 3884 | 3968 | 84 |
 | SaveBlock3 | 1412 | 1272 | 1412 | 1972 | 560 |
 | PokemonStorage | 34748 | 34748 | 34748 | 35712 | 964 |
@@ -40,7 +40,7 @@ The recorded HeartGold layout is the same as Emerald's.
 
 ### Flash
 
-This part is the same in both schemas. Numbers are little endian.
+This part is the same in every schema since 5. Numbers are little endian.
 
 | Sectors | Content |
 | --- | --- |
@@ -74,6 +74,7 @@ Every byte of SaveBlock1 and SaveBlock3 is in exactly one row, as `offset+size`.
 | Trainer Tower challenge | - | B1 15680+4 | B1 18112+4 | New for Emerald, zeros |
 | Trainer Tower records | - | B1 15684+48 | B1 18116+48 | New for Emerald, zeros |
 | Rival name | - | B1 15732+8 | B1 18164+8 | New for Emerald, zeros |
+| Calls | - | - | B1 18172+8 | New in schema 7, zeros |
 | Plaza to win streaks | B3 0+1272 | B3 0+1272 | B3 0+1272 | Same field |
 | Route 5 daycare | B3 1272+140 | B1 15740+140 | B3 1272+140 | Same field |
 
@@ -99,6 +100,14 @@ These are the fields of the row "Game statistics to Walda phrase" with their com
 | 14880 | Daycare | 18088 | Walda phrase |
 | 15168 | Link battle records | | |
 
+### Calls
+
+| Offset | Size | Content |
+| --- | --- | --- |
+| 18172 | 4 | Minute of the local clock from which a contact may call again |
+| 18176 | 2 | The contact whose call waits for a safe moment, plus 1. 0 means none. |
+| 18178 | 2 | Unused, 0 |
+
 ### Same place, own meaning
 
 One layout does not give a number one meaning. These values depend on the cartridge ID of the save.
@@ -110,20 +119,21 @@ One layout does not give a number one meaning. These values depend on the cartri
 | Map and warp numbers | They point into the maps of the build |
 | Rival name | Only FireRed reads it. A new FireRed game marks an empty name with `0xFF`. Zeros mean that the game has none. |
 | Trainer Tower | Emerald and HeartGold keep it in memory and lose it on reset. Storing it there is new behavior and needs its own issue. |
+| Waiting call | The number points into the contact list of the build. Kanto has no phone and leaves it at 0. |
 | Route 5 daycare | Same meaning in every game. FireRed's moves from SaveBlock1 to SaveBlock3. |
 
 This is why the cartridge ID, and not the layout, decides who may load a save.
 
 ## Versions and identity
 
-- Schema 6 names the common layout for every target. Any later change to a field, its size or its meaning raises the number for all targets at once and gives each game a new slot.
+- Schema 7 names the common layout for every target. Any later change to a field, its size or its meaning raises the number for all targets at once and gives each game a new slot.
 - A save of another schema is refused, never read in part. To undo a change of format, go back to the earlier release and its slots.
 - New shared fields go at the end of a block. Fields of one game stay reserved in all of them and are never given to another.
 - Every target must have the same schema and digest. The game ID, slot and cartridge ID must differ. The slot must refuse a save whose label was replaced, by the cartridge ID inside it.
-- Emerald uses the slot `emerald-v7` and FireRed / LeafGreen `gen1-frlg-v2`. HeartGold is not shipped and has no slot.
+- Emerald uses the slot `emerald-v8` and FireRed / LeafGreen `gen1-frlg-v3`. HeartGold is not shipped and has no slot.
 
 ## Evidence and limits
 
-Compiled with GCC 13.3.1, Emerald, FireRed and HeartGold all give 18172, 3884 and 1412 bytes and the digest `a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019`. A scratch copy of the headers and the real change both gave these values. A different digest means that the layout differs from this page.
+Compiled with GCC 13.3.1, Emerald, FireRed, HeartGold and Platinum all give 18180, 3884 and 1412 bytes and the digest `080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579`. A different digest means that the layout differs from this page.
 
 No real save was used. This page authorizes no purge of live data. That belongs to the release or rollback that needs it.
