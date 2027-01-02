@@ -20,6 +20,9 @@ extern const struct Tileset gTileset_Slateport;
 extern const struct Tileset gTileset_Dewford;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_Mossdeep;
+#if IS_DPPT
+extern const struct Tileset gTileset_SinnohLarkspire;
+#endif
 extern const struct Tileset gTileset_Sootopolis;
 extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_Pacifidlog;

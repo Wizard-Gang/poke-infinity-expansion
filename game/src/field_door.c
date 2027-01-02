@@ -492,6 +492,16 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_Mossdeep,
         .palettes = sDoorAnimPalettes_Mossdeep
     },
+#if IS_DPPT
+    {
+        .metatileNum = METATILE_Mossdeep_Door,
+        .tileset = &gTileset_SinnohLarkspire,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Mossdeep,
+        .palettes = sDoorAnimPalettes_Mossdeep
+    },
+#endif
     {
         .metatileNum = METATILE_Sootopolis_Door_PeakedRoof,
         .tileset = &gTileset_Sootopolis,

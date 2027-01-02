@@ -32,6 +32,8 @@
 #define VAR_COPPERWICK_BELL_STATE      (SINNOH_VARS_START + 11)
 // How many notes of the bell's song the floor plates have played, 0 to 3. Each one silences a pair of rods.
 #define VAR_COPPERWICK_GYM_SONG        (SINNOH_VARS_START + 12)
+// 0: the bell has no clapper, 1: Ansel told the player about it, 2: the bell rings and the Gym is open
+#define VAR_LARKSPIRE_STATE            (SINNOH_VARS_START + 22)
 
 // 176 to 181 belong to Hushwood and Fernhollow.
 // 0: nobody has asked for the clapper of the Dusk Bell, 1: Alder has, and the Hush wait in the hollow,

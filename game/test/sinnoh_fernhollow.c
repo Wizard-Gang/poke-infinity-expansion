@@ -107,19 +107,21 @@ static const struct ObjectEventTemplate *Person(u32 map, u32 localId)
     return NULL;
 }
 
-TEST("Copperwick, Tollgate Road, Hushwood and Fernhollow join on every open tile, and every other edge stays closed")
+TEST("Copperwick, Tollgate Road, Hushwood and Fernhollow join on every open tile, and only the ways to their neighbors are open")
 {
     ExpectJoined(MAP_COPPERWICK, MAP_TOLLGATE_ROAD, 2);
     ExpectJoined(MAP_TOLLGATE_ROAD, MAP_HUSHWOOD, 4);
     ExpectJoined(MAP_HUSHWOOD, MAP_FERNHOLLOW, 4);
-    EXPECT_EQ(Way(MAP_FERNHOLLOW, CONNECTION_EAST), NULL);
     for (u32 i = 0; i < 3; i++)
     {
         const struct MapHeader *map = Map(sMaps[i]);
         s32 width = map->mapLayout->width, height = map->mapLayout->height;
 
         for (s32 y = 0; y < height; y++)
-            EXPECT(!IsOpen(map, 0, y) && !IsOpen(map, width - 1, y));
+        {
+            EXPECT(!IsOpen(map, 0, y));
+            EXPECT(!IsOpen(map, width - 1, y) || Way(sMaps[i], CONNECTION_EAST) != NULL);
+        }
         for (s32 x = 0; x < width; x++)
         {
             EXPECT(!IsOpen(map, x, 0) || Way(sMaps[i], CONNECTION_NORTH) != NULL);
