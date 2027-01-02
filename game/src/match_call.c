@@ -165,9 +165,9 @@ static void PopulateSpeciesFromTrainerLocation(int, u8 *);
 static void PopulateSpeciesFromTrainerParty(int, u8 *);
 static void PopulateBattleFrontierFacilityName(int, u8 *);
 static void PopulateBattleFrontierStreak(int, u8 *);
-
 #define TEXT_ID(topic, id) (((topic) << 8) | ((id) & 0xFF))
-
+#include "data/contacts_johto.h"
+#if !IS_HGSS
 static const struct MatchCallTrainerTextInfo sMatchCallTrainers[] =
 {
     {
@@ -1021,7 +1021,7 @@ static const struct MatchCallText *const sMatchCallGeneralTopics[] =
     [GEN_TOPIC_B_PIKE - 1]        = sMatchCallBattlePikeTexts,
     [GEN_TOPIC_B_PYRAMID - 1]     = sMatchCallBattlePyramidTexts,
 };
-
+#endif // !IS_HGSS
 extern const u8 gBirchDexRatingText_AreYouCurious[];
 extern const u8 gBirchDexRatingText_SoYouveSeenAndCaught[];
 extern const u8 gBirchDexRatingText_OnANationwideBasis[];
@@ -1095,8 +1095,8 @@ const struct ContactProfile gContactProfile =
 {
     .contacts = gRematchTable,
 #if !IS_FRLG // Kanto has no phone. Only the Vs. Seeker finds rematches there, and the flags below hide items.
-    .count = REMATCH_TABLE_ENTRIES,
-    .callers = REMATCH_SPECIAL_TRAINER_START, // Not Wally, the Gym Leaders and the Elite Four
+    .count = IS_HGSS ? REMATCH_JOHTO_ENTRIES : REMATCH_TABLE_ENTRIES,
+    .callers = IS_HGSS ? REMATCH_JOHTO_ENTRIES : REMATCH_SPECIAL_TRAINER_START, // Not Wally, the Gym Leaders and the Elite Four
     .flags = TRAINER_REGISTERED_FLAGS_START,
 #endif
     .cooldown = 10,
@@ -1690,7 +1690,7 @@ static const struct MatchCallText *GetGeneralMatchCallText(int matchCallId, u8 *
     u16 rand;
 
     rand = Random();
-    if (!(rand & 1))
+    if (!IS_HGSS && !(rand & 1)) // Johto has no Battle Frontier yet
     {
         // Count the number of facilities with a win streak
         for (count = 0, i = 0; i < NUM_FRONTIER_FACILITIES; i++)
@@ -1907,7 +1907,7 @@ static bool32 ShouldTrainerRequestBattle(int matchCallId)
     int numRematchTrainersFought;
     int max, rand, n;
 
-    if (GetNumOwnedBadges() < 5)
+    if (GetNumOwnedBadges() < 5 || !HasRematchTeam(gRematchTable, matchCallId))
         return FALSE;
 
     dayCount = RtcGetLocalDayCount();

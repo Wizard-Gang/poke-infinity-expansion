@@ -58,6 +58,9 @@ typedef union PACKED TrainerBattleParameter
 
 extern const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES];
 
+// In the HeartGold and SoulSilver build, a trainer who still has only his first team asks for no rematch.
+#define HasRematchTeam(table, id) (!IS_HGSS || (table)[id].trainerIds[1] != TRAINER_NONE)
+
 extern TrainerBattleParameter gTrainerBattleParameter;
 extern u16 gPartnerTrainerId;
 
