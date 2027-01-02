@@ -1220,7 +1220,12 @@
     "Fernhollow",
     "WindrowPass",
     "WindrowTunnel",
-    "Larkspire"
+    "Larkspire",
+    "Gullwater",
+    "Mistfen",
+    "Mistfen_BellHouse_1F",
+    "Mistfen_BellHouse_2F",
+    "Stillwater"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1249,6 +1254,11 @@
     "Larkspire_Mart",
     "Larkspire_House1",
     "Larkspire_House2",
-    "Larkspire_Gym"
+    "Larkspire_Gym",
+    "Stillwater_PokemonCenter_1F",
+    "Stillwater_Mart",
+    "Stillwater_House1",
+    "Stillwater_House2",
+    "Stillwater_Gym"
   ]
 }

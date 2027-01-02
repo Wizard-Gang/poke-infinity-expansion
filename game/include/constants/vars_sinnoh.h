@@ -40,4 +40,10 @@
 // 0: one of the Hush waits at the way to Fernhollow, 1: the player has won against them
 #define VAR_HUSHWOOD_STATE             (SINNOH_VARS_START + 17)
 
+// Gullwater, Mistfen and Stillwater: 194 to 199
+// 0: the Fog Bell is silent, the marsh is in fog and the Gym is closed, 1: the bell rings and the Gym is open, 2: the player has the Badge
+#define VAR_STILLWATER_STATE           (SINNOH_VARS_START + 34)
+// How many bells ring in Stillwater's Gym, 0 to 3
+#define VAR_STILLWATER_GYM_BELLS       (SINNOH_VARS_START + 35)
+
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H

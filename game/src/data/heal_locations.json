@@ -437,6 +437,17 @@
       "respawn_x": 7,
       "respawn_y": 7,
       "respawn_npc": "LOCALID_LARKSPIRE_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "only_in": "IS_DPPT",
+      "id": "HEAL_LOCATION_STILLWATER",
+      "map": "MAP_STILLWATER",
+      "x": 12,
+      "y": 13,
+      "respawn_map": "MAP_STILLWATER_POKEMON_CENTER_1F",
+      "respawn_x": 7,
+      "respawn_y": 7,
+      "respawn_npc": "LOCALID_STILLWATER_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }
