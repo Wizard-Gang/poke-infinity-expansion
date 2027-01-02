@@ -149,7 +149,10 @@ TEST("The ways to Route 202 and Route 219 stay closed")
 TEST("Nobody leaves Twinleaf Town or passes the lake before the story allows it")
 {
     const struct MapHeader *town = Map(MAP_TWINLEAF_TOWN), *route = Map(MAP_ROUTE201);
+    s32 width = route->mapLayout->width, height = route->mapLayout->height;
     u32 open = 0;
+    bool8 *reached;
+    bool32 changed;
 
     NewGameInitData();
     EXPECT_EQ(VarGet(VAR_TWINLEAF_TOWN_EXIT_STATE), 1);
@@ -163,15 +166,27 @@ TEST("Nobody leaves Twinleaf Town or passes the lake before the story allows it"
     }
     EXPECT_GT(open, 0);
 
-    open = 0;
-    for (s32 y = 0; y < route->mapLayout->height; y++)
+    // Walk from the grass where the professor was to every place that no scene turns away from.
+    reached = AllocZeroed(width * height);
+    reached[24 * width + 14] = TRUE;
+    do
     {
-        if (IsWall(route, 19, y))
-            continue;
-        open++;
-        EXPECT(HasTrigger(route, 19, y, VAR_ROUTE201_STATE, 3));
-    }
-    EXPECT_GT(open, 0);
+        changed = FALSE;
+        for (s32 i = 0; i < width * height; i++)
+        {
+            s32 x = i % width, y = i / width;
+
+            if (reached[i] || IsWall(route, x, y) || HasTrigger(route, x, y, VAR_ROUTE201_STATE, 3))
+                continue;
+            if ((x > 0 && reached[i - 1]) || (x < width - 1 && reached[i + 1])
+                || (y > 0 && reached[i - width]) || (y < height - 1 && reached[i + width]))
+                reached[i] = changed = TRUE;
+        }
+    } while (changed);
+    EXPECT(reached[20 * width]); // The way to the lake
+    for (s32 y = 0; y < height; y++)
+        EXPECT(!reached[y * width + width - 1]); // The way to Sandgem Town
+    Free(reached);
 }
 
 TEST("Rowan's briefcase holds Turtwig, Chimchar and Piplup")

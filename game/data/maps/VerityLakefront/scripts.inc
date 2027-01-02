@@ -39,6 +39,7 @@ VerityLakefront_EventScript_WalkToLakeVerity:
 
 VerityLakefront_EventScript_WarpToLakeVerity:
 	setvar VAR_VERITY_LAKEFRONT_STATE, 1
+	setflag FLAG_HIDE_VERITY_LAKEFRONT_RIVAL
 	releaseall
 	playse SE_EXIT
 	fadescreen FADE_TO_BLACK
