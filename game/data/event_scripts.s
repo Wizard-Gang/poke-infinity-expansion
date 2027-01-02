@@ -74,6 +74,7 @@
 #include "constants/trainer_card.h"
 #include "constants/tv.h"
 #include "constants/union_room.h"
+#include "constants/mom_savings.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
@@ -1873,6 +1874,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 #endif
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
+.if IS_HGSS
+	.include "data/text/oak_speech_johto.inc"
+.endif
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"

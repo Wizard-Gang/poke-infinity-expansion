@@ -19,10 +19,15 @@
 // 0: the rival is with the Elder, 1: he left
 #define VAR_SPROUT_TOWER_STATE        (JOHTO_VARS_START + 40)
 // 0: Elm waits, 1: the player chooses a Pokémon, 2: the assistant has Potions, 3: on the way to Mr. Pokémon,
-// 4: on the way back with the Egg, 5: Elm has the Egg, 6: his assistant brings it to Violet City, 7: the player has it
+// 4: on the way back with the Egg, 5: Elm has the Egg, 6: his assistant brings it to Violet City, 7: the player has it,
+// 8: Elm saw what hatched and gave the Everstone
 #define VAR_ELMS_LAB_STATE            (JOHTO_VARS_START + 112)
 // One bit for each Apricorn tree that was picked today. Both are cleared every day.
 #define VAR_JOHTO_APRICORN_TREES_1    (JOHTO_VARS_START + 143)
 #define VAR_JOHTO_APRICORN_TREES_2    (JOHTO_VARS_START + 144)
+// What Mom saves for the player, in two halves. See mom_savings.h for the states.
+#define VAR_MOM_SAVINGS_LOW           (JOHTO_VARS_START + 145)
+#define VAR_MOM_SAVINGS_HIGH          (JOHTO_VARS_START + 146)
+#define VAR_MOM_SAVINGS_STATE         (JOHTO_VARS_START + 147)
 
 #endif // GUARD_CONSTANTS_VARS_JOHTO_H

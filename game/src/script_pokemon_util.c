@@ -556,3 +556,19 @@ void Script_GiveRandomBerry(struct ScriptContext *ctx)
 
     gSpecialVar_Result = BerryTypeToItemId(RandomUniform(RNG_RANDOM_BERRY, loBerry, hiBerry));
 }
+
+#if IS_HGSS
+// The Pokémon from the Mystery Egg. Unlike CheckPartyHasSpecies, this does not count an Egg.
+void CheckPartyForHatchedTogepi(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1);
+    gSpecialVar_Result = FALSE;
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+
+        if (species == SPECIES_TOGEPI || species == SPECIES_TOGETIC || species == SPECIES_TOGEKISS)
+            gSpecialVar_Result = TRUE;
+    }
+}
+#endif
