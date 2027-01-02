@@ -2034,6 +2034,30 @@
       "y": 5,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_GULLWATER",
+      "name": "GULLWATER",
+      "x": 14,
+      "y": 11,
+      "width": 5,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MISTFEN",
+      "name": "MISTFEN",
+      "x": 19,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_STILLWATER",
+      "name": "STILLWATER",
+      "x": 20,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }

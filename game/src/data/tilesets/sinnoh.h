@@ -646,4 +646,33 @@ const struct Tileset gTileset_SinnohLarkspireGym =
     .callback = NULL,
 };
 
+// The wooden rooms of the Abandoned Ship, with a bell drawn for this house
+static const u32 sTiles_SinnohMistfenBellHouse[] = INCGFX_U32("data/tilesets/secondary/sinnoh/mistfen_bell_house/tiles.png", ".4bpp.smol");
+static const u16 sMetatiles_SinnohMistfenBellHouse[] = INCBIN_U16("data/tilesets/secondary/sinnoh/mistfen_bell_house/metatiles.bin");
+static const u16 sMetatileAttributes_SinnohMistfenBellHouse[] = INCBIN_U16("data/tilesets/secondary/sinnoh/mistfen_bell_house/metatile_attributes.bin");
+const struct Tileset gTileset_SinnohMistfenBellHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_SinnohMistfenBellHouse,
+    .palettes = gTilesetPalettes_InsideShip,
+    .metatiles = sMetatiles_SinnohMistfenBellHouse,
+    .metatileAttributes = sMetatileAttributes_SinnohMistfenBellHouse,
+    .callback = NULL,
+};
+
+// The gravestones of Mt. Pyre. Two more hold a bell, one silent and one that rings.
+static const u16 sMetatiles_SinnohStillwaterGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh/stillwater_gym/metatiles.bin");
+static const u16 sMetatileAttributes_SinnohStillwaterGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh/stillwater_gym/metatile_attributes.bin");
+const struct Tileset gTileset_SinnohStillwaterGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Facility,
+    .palettes = gTilesetPalettes_Facility,
+    .metatiles = sMetatiles_SinnohStillwaterGym,
+    .metatileAttributes = sMetatileAttributes_SinnohStillwaterGym,
+    .callback = NULL,
+};
+
 #endif // IS_DPPT

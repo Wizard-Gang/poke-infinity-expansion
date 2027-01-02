@@ -1211,6 +1211,16 @@ gStdScripts_End::
 	.include "data/maps/Larkspire_House1/scripts.inc"
 	.include "data/maps/Larkspire_House2/scripts.inc"
 	.include "data/maps/Larkspire_Gym/scripts.inc"
+	.include "data/maps/Gullwater/scripts.inc"
+	.include "data/maps/Mistfen/scripts.inc"
+	.include "data/maps/Mistfen_BellHouse_1F/scripts.inc"
+	.include "data/maps/Mistfen_BellHouse_2F/scripts.inc"
+	.include "data/maps/Stillwater/scripts.inc"
+	.include "data/maps/Stillwater_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Stillwater_Mart/scripts.inc"
+	.include "data/maps/Stillwater_House1/scripts.inc"
+	.include "data/maps/Stillwater_House2/scripts.inc"
+	.include "data/maps/Stillwater_Gym/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif

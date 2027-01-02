@@ -96,6 +96,19 @@ This part is original. Nothing in it is converted from Diamond, Pearl or Platinu
 - The state of the story is `VAR_FERNHOLLOW_STATE`. People who come and go with it are hidden by temporary flags that each map sets when the player arrives.
 - In the Gym, each Chingling wakes one kind of cocoon and lets the two others fall asleep. The ledge always leads back to the entrance, and the cocoons sleep again when the player returns.
 
+### Gullwater, Mistfen and Stillwater
+
+This part is original too. Gullwater is a sea route east of Saltmere. It leads to Mistfen, a marsh in fog, and on to Stillwater, whose Ghost Gym is the fifth one. The sea west of Gullwater stays closed until Saltmere joins, and the road north of Stillwater until Cinder Road does.
+
+- `VAR_STILLWATER_STATE` keeps the story. At 0 the Fog Bell in Mistfen's Bell House is silent, the marsh is in fog and the Gym is closed. At 1 the bell rings again and the Gym is open. At 2 the player has the Wisp Badge.
+- In the fog, notched posts mark the way. A wrong turn leads back to the start of the marsh. The turns stop working once the bell rings.
+- Fog on the map starts Misty Terrain in every battle there, because `B_OVERWORLD_FOG` follows the latest games.
+- The Gym has three bells. They ring from the lowest voice to the highest and then the middle one, as the stone at the entrance says. Each right bell brings light, and a wrong one silences them all. `VAR_STILLWATER_GYM_BELLS` counts them, and the map draws them and the stones in front of Isolde when it loads.
+- The officer in the Bell House also has the clapper of Saltmere. The player keeps it for the bell keeper there.
+- Spiritomb waits at the cairn in Mistfen for the Odd Keystone from Gullwater. Rotom waits in the drum of the Bell House once the bell rings. Both come back until they are caught.
+- Two people shut the road north of Stillwater until the player has the Wisp Badge, because the Gyms are played in order.
+- Gullwater has a margin, because its second tileset differs from Mistfen's. Mistfen and Stillwater use the same one.
+
 ## Adding a game
 
 1. Claim the cartridge ID and the identifiers that the region needs.

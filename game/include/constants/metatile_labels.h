@@ -1096,4 +1096,14 @@
 #define METATILE_SinnohLarkspireGym_RedArrow_Left    0x272
 #define METATILE_SinnohLarkspireGym_RedArrow_Up      0x273
 
+// gTileset_SinnohMistfenBellHouse, which also has every metatile of gTileset_InsideShip
+#define METATILE_SinnohMistfenBellHouse_ClapperLeft  0x300
+#define METATILE_SinnohMistfenBellHouse_ClapperRight 0x301
+
+// gTileset_SinnohStillwaterGym, which has the first metatiles of gTileset_Facility
+#define METATILE_SinnohStillwaterGym_Floor           0x2E6
+#define METATILE_SinnohStillwaterGym_Floor_ShadeLeft 0x2E7
+#define METATILE_SinnohStillwaterGym_BellSilent      0x328
+#define METATILE_SinnohStillwaterGym_BellRings       0x329
+
 #endif // GUARD_METATILE_LABELS_H

@@ -10216,6 +10216,73 @@
       "border_filepath": "data/layouts/Larkspire_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Larkspire_Gym/map.bin",
       "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_GULLWATER",
+      "name": "Gullwater_Layout",
+      "width": 78,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/Gullwater/border.bin",
+      "blockdata_filepath": "data/layouts/Gullwater/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/Gullwater/margin.bin"
+    },
+    {
+      "id": "LAYOUT_MISTFEN",
+      "name": "Mistfen_Layout",
+      "width": 50,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Mistfen/border.bin",
+      "blockdata_filepath": "data/layouts/Mistfen/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_MISTFEN_BELL_HOUSE_1F",
+      "name": "Mistfen_BellHouse_1F_Layout",
+      "width": 18,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SinnohMistfenBellHouse",
+      "border_filepath": "data/layouts/Mistfen_BellHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Mistfen_BellHouse_1F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_MISTFEN_BELL_HOUSE_2F",
+      "name": "Mistfen_BellHouse_2F_Layout",
+      "width": 14,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SinnohMistfenBellHouse",
+      "border_filepath": "data/layouts/Mistfen_BellHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Mistfen_BellHouse_2F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_STILLWATER",
+      "name": "Stillwater_Layout",
+      "width": 44,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Stillwater/border.bin",
+      "blockdata_filepath": "data/layouts/Stillwater/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_STILLWATER_GYM",
+      "name": "Stillwater_Gym_Layout",
+      "width": 23,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SinnohStillwaterGym",
+      "border_filepath": "data/layouts/Stillwater_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Stillwater_Gym/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }
