@@ -20,12 +20,14 @@
 #include "constants/heal_locations.h"
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
+#include "constants/vars.h"
 #include "test/test.h"
 
 // Run with BUILD=platinum. The other games have none of these maps.
 #if IS_DPPT
 
 extern const u8 Copperwick_OnTransition[];
+extern const u8 Fernhollow_OnTransition[];
 
 static const u16 sMaps[] =
 {
@@ -184,6 +186,40 @@ TEST("The way from Copperwick to Tollgate Road opens with the Chime Badge")
     EXPECT_EQ(guarded, badge ? 0 : 2);
     FlagClear(FLAG_TEMP_11);
     FlagClear(FLAG_SINNOH_BADGE01_GET);
+}
+
+TEST("The way from Fernhollow to Windrow Pass opens with the Frond Badge")
+{
+    const struct MapHeader *town = Map(MAP_FERNHOLLOW);
+    u32 open = 0, guarded = 0;
+    bool32 badge;
+
+    PARAMETRIZE { badge = FALSE; }
+    PARAMETRIZE { badge = TRUE; }
+
+    VarSet(VAR_TEMP_1, 0);
+    FlagClear(FLAG_SINNOH_BADGE02_GET);
+    if (badge)
+        FlagSet(FLAG_SINNOH_BADGE02_GET);
+    RunScriptImmediately(Fernhollow_OnTransition);
+    // Every way east crosses this column, and the woodcutter stops the player there.
+    for (s32 y = 0; y < town->mapLayout->height; y++)
+    {
+        if (!IsOpen(town, 33, y))
+            continue;
+        open++;
+        for (u32 i = 0; i < town->events->coordEventCount; i++)
+        {
+            const struct CoordEvent *stop = &town->events->coordEvents[i];
+
+            guarded += stop->x == 33 && stop->y == y && VarGet(stop->trigger) == stop->index;
+        }
+        EXPECT(IsOpen(town, 32, y)); // The player steps back onto open ground.
+    }
+    EXPECT_EQ(open, 4);
+    EXPECT_EQ(guarded, badge ? 0 : 4);
+    VarSet(VAR_TEMP_1, 0);
+    FlagClear(FLAG_SINNOH_BADGE02_GET);
 }
 
 TEST("Every door in Fernhollow leads back and has room in front of it")

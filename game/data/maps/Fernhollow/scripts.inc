@@ -2,9 +2,15 @@ Fernhollow_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Fernhollow_OnTransition
 	.byte 0
 
-Fernhollow_OnTransition:
+Fernhollow_OnTransition::
 	call_if_ge VAR_FERNHOLLOW_STATE, 3, Fernhollow_EventScript_OpenGym
+	call_if_set FLAG_SINNOH_BADGE02_GET, Fernhollow_EventScript_OpenEastRoad
 	end
+
+@ VAR_TEMP_1 is 0 while the woodcutter stops the player on the road east.
+Fernhollow_EventScript_OpenEastRoad:
+	setvar VAR_TEMP_1, 1
+	return
 
 Fernhollow_EventScript_OpenGym:
 	setflag FLAG_TEMP_11
@@ -41,8 +47,31 @@ Fernhollow_EventScript_BoyBell:
 	end
 
 Fernhollow_EventScript_Woodcutter::
-	msgbox Fernhollow_Text_Woodcutter, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_SINNOH_BADGE02_GET, Fernhollow_EventScript_WoodcutterRoadOpen
+	msgbox Fernhollow_Text_WoodcutterRoadShut, MSGBOX_DEFAULT
+	release
 	end
+
+Fernhollow_EventScript_WoodcutterRoadOpen:
+	msgbox Fernhollow_Text_Woodcutter, MSGBOX_DEFAULT
+	release
+	end
+
+Fernhollow_EventScript_EastRoad::
+	lockall
+	applymovement LOCALID_FERNHOLLOW_WOODCUTTER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_FERNHOLLOW_WOODCUTTER
+	msgbox Fernhollow_Text_WoodcutterRoadShut, MSGBOX_DEFAULT
+	applymovement LOCALID_PLAYER, Fernhollow_Movement_StepBack
+	waitmovement LOCALID_PLAYER
+	releaseall
+	end
+
+Fernhollow_Movement_StepBack:
+	walk_left
+	step_end
 
 Fernhollow_EventScript_TownSign::
 	msgbox Fernhollow_Text_TownSign, MSGBOX_SIGN
@@ -88,6 +117,13 @@ Fernhollow_Text_BoyBell:
 	.string "One man has been lost for three\n"
 	.string "days, but he wants to stay with the\l"
 	.string "bugs!$"
+
+Fernhollow_Text_WoodcutterRoadShut:
+	.string "Stop! A tree is down on the road to\n"
+	.string "Larkspire, and I’m still cutting.\p"
+	.string "Past it the wind is rough. Only\n"
+	.string "people with Tamsin’s Frond Badge may\l"
+	.string "climb over.$"
 
 Fernhollow_Text_Woodcutter:
 	.string "The road east goes over Windrow Pass\n"
