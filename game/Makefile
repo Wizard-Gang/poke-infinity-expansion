@@ -363,6 +363,11 @@ HOST_C_SRCS := $(C_SUBDIR)/host_interface.c $(C_SUBDIR)/host_platform.c $(C_SUBD
 ifeq ($(HOST)$(TEST),00)
   C_SRCS := $(filter-out $(HOST_C_SRCS),$(C_SRCS))
 endif
+# Link these only into HeartGold and SoulSilver. Even an empty object reorders the linker's helper stubs and changes the other ROMs.
+HGSS_C_SRCS := $(C_SUBDIR)/mom_savings.c
+ifneq ($(BUILD_NAME),heartgold)
+  C_SRCS := $(filter-out $(HGSS_C_SRCS),$(C_SRCS))
+endif
 C_OBJS := $(patsubst $(C_SUBDIR)/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 
 TEST_SRCS_IN := $(wildcard $(TEST_SUBDIR)/*.c $(TEST_SUBDIR)/*/*.c $(TEST_SUBDIR)/*/*/*.c)
