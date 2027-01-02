@@ -1080,4 +1080,20 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_SinnohLarkspire, which also has every metatile of gTileset_Mossdeep
+#define METATILE_SinnohLarkspire_BellLeft            0x3DE
+#define METATILE_SinnohLarkspire_BellRight           0x3DF
+#define METATILE_SinnohLarkspire_ClapperLeft         0x3E0
+#define METATILE_SinnohLarkspire_ClapperRight        0x3E1
+
+// gTileset_SinnohLarkspireGym
+#define METATILE_SinnohLarkspireGym_BlueArrow_Right  0x258
+#define METATILE_SinnohLarkspireGym_BlueArrow_Down   0x259
+#define METATILE_SinnohLarkspireGym_BlueArrow_Left   0x25A
+#define METATILE_SinnohLarkspireGym_BlueArrow_Up     0x25B
+#define METATILE_SinnohLarkspireGym_RedArrow_Right   0x270
+#define METATILE_SinnohLarkspireGym_RedArrow_Down    0x271
+#define METATILE_SinnohLarkspireGym_RedArrow_Left    0x272
+#define METATILE_SinnohLarkspireGym_RedArrow_Up      0x273
+
 #endif // GUARD_METATILE_LABELS_H

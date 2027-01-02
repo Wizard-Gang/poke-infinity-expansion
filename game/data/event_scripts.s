@@ -1203,6 +1203,14 @@ gStdScripts_End::
 	.include "data/maps/Fernhollow_Gym/scripts.inc"
 	.include "data/maps/Fernhollow_Belfry/scripts.inc"
 	.include "data/maps/Fernhollow_House/scripts.inc"
+	.include "data/maps/WindrowPass/scripts.inc"
+	.include "data/maps/WindrowTunnel/scripts.inc"
+	.include "data/maps/Larkspire/scripts.inc"
+	.include "data/maps/Larkspire_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Larkspire_Mart/scripts.inc"
+	.include "data/maps/Larkspire_House1/scripts.inc"
+	.include "data/maps/Larkspire_House2/scripts.inc"
+	.include "data/maps/Larkspire_Gym/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif

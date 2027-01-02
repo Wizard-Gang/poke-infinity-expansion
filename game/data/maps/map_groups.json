@@ -1217,7 +1217,10 @@
     "Copperwick",
     "TollgateRoad",
     "Hushwood",
-    "Fernhollow"
+    "Fernhollow",
+    "WindrowPass",
+    "WindrowTunnel",
+    "Larkspire"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1241,6 +1244,11 @@
     "Fernhollow_Mart",
     "Fernhollow_Gym",
     "Fernhollow_Belfry",
-    "Fernhollow_House"
+    "Fernhollow_House",
+    "Larkspire_PokemonCenter_1F",
+    "Larkspire_Mart",
+    "Larkspire_House1",
+    "Larkspire_House2",
+    "Larkspire_Gym"
   ]
 }

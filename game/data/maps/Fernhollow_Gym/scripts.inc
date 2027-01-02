@@ -254,8 +254,8 @@ Fernhollow_Gym_Text_TamsinNext:
 	.string "the Hush. Ours isn’t the only bell\l"
 	.string "they came for.\p"
 	.string "Larkspire, east of here, has gone\n"
-	.string "quiet as well. Once the road is\l"
-	.string "clear, please look in on them.$"
+	.string "quiet as well. The road is clear\l"
+	.string "now, so please look in on them.$"
 
 Fernhollow_Gym_Text_Guide:
 	.string "Welcome to Fernhollow’s Gym! The\n"
