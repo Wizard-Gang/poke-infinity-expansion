@@ -59,11 +59,15 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 ## The Sinnoh build
 
-`make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Coal Badge. It covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town, Route 202, Jubilife City, Route 203, Oreburgh Gate, Oreburgh City, Oreburgh Mine and their buildings. The ways to Routes 204, 207, 218 and 219 stay closed until those maps arrive. Up to Sandgem Town, this part follows Platinum where the originals differ. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+`make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Parcel that Barry's mother hands over. That part covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town and their buildings. The way to Route 219 stays closed. Where the originals differ, this part follows Platinum.
+
+North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Copperwick has no way on yet. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+
+Fernway leads north from Copperwick to Larkmoor, a city at a crossing. Drover Road goes east from there, and Lantern Pass goes through the hill to Slatehaven, a town of stone cutters with a quarry below it. Barry battles the player a second time on Drover Road. Marl leads the Gym in Slatehaven and gives the Slate Badge, the first badge in the shared table. The school and the museum share the layout of a house in Sandgem Town.
 
 The maps, texts and scenes up to Sandgem Town come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
 
-Some things differ from Platinum for now:
+Some things in that part differ from Platinum for now:
 
 - Barry doesn't walk behind the player to the lake. He runs ahead and waits there, and he calls out when the player goes the other way. A partner who follows would change the saves of every game.
 - The rival is always called Barry. The player names him in the introduction, which is still Emerald's.
@@ -74,9 +78,7 @@ Some things differ from Platinum for now:
 - Two items are missing, because the player can't reach them yet: the hidden Odd Keystone at tile 11, 29 in Twinleaf Town and TM38 at tile 25, 54 on the west bank of Lake Verity. The part that brings Surf adds them.
 - The encounter rate in the grass is 20 where Platinum has 30. Platinum turns away 60% of the tries first, so its 30 means a battle on about 12% of the steps. This engine has no such rule, and its 20 means about 11%. 30 would mean about 17%.
 
-From Route 202 on, the layouts, people, dialogue, scenes, trainer teams and wild Pokémon are written for this project. They keep the names and the order of the places, and use tilesets that the engine already has. The Gym Leader in Oreburgh City is Marl. The school and the museum share the layout of a house in Sandgem Town.
-
-The teams of Barry and the other trainers are in `game/src/data/trainers_sinnoh.party`, which only this build includes.
+The trainers' teams are in `game/src/data/trainers_sinnoh.party`, which only this build includes.
 
 ## Adding a game
 
