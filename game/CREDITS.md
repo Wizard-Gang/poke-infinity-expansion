@@ -139,3 +139,4 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
 - [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion) and [the sources that it credits](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md), for the words of Professor Oak that open the HeartGold / SoulSilver build
 - [pokeemerald](https://github.com/pret/pokeemerald/)
+- [Pokémon Heart & Soul](https://github.com/Wizard-Gang/pokehns-expansion) and everyone in [its credits](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md): the picture and the squares of the Johto region map
