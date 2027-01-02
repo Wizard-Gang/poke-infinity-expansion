@@ -30,4 +30,11 @@ void AddMoneyLabelObject(u16 x, u16 y);
 void RemoveMoneyLabelObject(void);
 u32 CalculateMoneyTextHorizontalPosition(u32 amount);
 
+// Mom takes a part of the winnings in Johto.
+#if IS_HGSS
+u32 SendWinningsToMom(u32 winnings);
+#else
+#define SendWinningsToMom(winnings) 0
+#endif
+
 #endif // GUARD_MONEY_H
