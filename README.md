@@ -26,6 +26,6 @@ One public repository for engineering decisions, independent review and release 
 
 ## Local checks
 
-Use Node.js 22 or later and npm. The governance tools have no external package dependencies. Run `npm run check` from a checkout. Run `npm run build` to build both games and the site from a clean commit, as [the platform guide](platform/README.md#build) describes. Run `npm run audit:github` separately to compare the live public rules with the expected configuration. No game, service or provider credentials are needed for the source checks.
+Use Node.js 22 or later and npm. The governance tools have no external package dependencies. Run `npm run check` from a checkout. Run `npm run build` to build every supported game and the site from a clean commit, as [the platform guide](platform/README.md#build) describes. Run `npm run audit:github` separately to compare the live public rules with the expected configuration. No game, service or provider credentials are needed for the source checks.
 
 [The publication boundaries](SECURITY.md#approved-product-source) say which game content belongs here. This repository does not run a production deployment yet.

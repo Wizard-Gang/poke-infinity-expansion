@@ -18,7 +18,7 @@ These contracts were compared with the live Emerald-only release and with the re
 
 [targets.json](targets.json) names every game that a release ships, and what the platform relies on for each. `tools/checks/games.mjs` checks registration before staging, then compares a fresh build with it.
 
-Run `node --test tests/games.test.mjs tests/contracts.test.mjs` without building a game. Each release profile must resolve to one engine target, host build, pinned handoff, site choice and save slot. Games share the schema and layout digest but have distinct game IDs, cartridge numbers and save IDs. Engine-only names stay outside the release. The third profile in the test exists only in memory and reserves no ID.
+Run `node --test tests/games.test.mjs tests/contracts.test.mjs` without building a game. Each release profile must resolve to one engine target, host build, pinned handoff, site choice and save slot. Games share the schema and layout digest but have distinct game IDs, cartridge numbers and save IDs. Engine-only names stay outside the release. The extra profile in the test exists only in memory and reserves no ID.
 
 | Field | Meaning |
 | --- | --- |
@@ -28,6 +28,6 @@ Run `node --test tests/games.test.mjs tests/contracts.test.mjs` without building
 | `capabilities` | Exact host capability bits. 7935 is every bit that `game/include/host_interface.h` defines, 0 to 7 and 9 to 12. Bit 8 is reserved. |
 | `catalog` | Battle Plaza catalog version, or `null` for a game without one |
 | `saveSchema`, `saveLayoutSha256` | Save format that the save slot holds |
-| `tests` | Name prefixes of the native tests to run. Each must select at least one test. |
+| `tests` | Name prefixes or files of the native tests to run. Each must select at least one test. |
 
 A pull request that changes one of these values changes the contract, so its issue needs the decision first. A new game also needs a native check in the receipt job of `.github/workflows/release.yml`. The required `games` job checks target coverage on each PR and main push.

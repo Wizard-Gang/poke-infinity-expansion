@@ -130,13 +130,13 @@ test('a release, a rollback and its record, each from the command line', async t
   const release = p.request(100, 'v1.0.0', one, first), next = p.request(101, 'v1.1.0', two, 'v1.0.0');
   assert.equal(await p.run('approve', release, one.dir), 'approved');
   // The owner reads the summary of the report before typing.
-  assert.match(said[0], new RegExp('Package ' + one.manifest.digest + '[^]*Live    https://example\\.test[^]*To send: 6 files and the service, [0-9]+ bytes\\. Reused: 0 files[^]*type: publish ' + one.manifest.digest.slice(0, 12)));
+  assert.match(said[0], new RegExp('Package ' + one.manifest.digest + '[^]*Live    https://example\\.test[^]*To send: ' + (2 * Object.keys(targets).length + 2) + ' files and the service, [0-9]+ bytes\\. Reused: 0 files[^]*type: publish ' + one.manifest.digest.slice(0, 12)));
   assert.deepEqual(world.writes, []);
   assert.equal(await p.run('publish', release, one.dir), 'live');
   assert.deepEqual(world.writes, ['session', 'files', 'version', 'activate']);
   await p.run('approve', next, two.dir);
   // Now the provider has the files that did not change.
-  assert.match(said.at(-2), /To send: 2 files and the service, \d+ bytes\. Reused: 4 files/);
+  assert.match(said.at(-2), new RegExp('To send: 2 files and the service, [0-9]+ bytes\\. Reused: ' + 2 * Object.keys(targets).length + ' files'));
   assert.equal(await p.run('publish', next, two.dir), 'live');
   assert.equal(p.visited, two.manifest.commit);
 

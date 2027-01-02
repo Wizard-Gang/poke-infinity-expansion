@@ -39,7 +39,7 @@ One game never loads the save of another. The cartridge ID in the save is what t
 
 ## The HeartGold / SoulSilver build
 
-`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
+`make -C game heartgold` builds HeartGold and SoulSilver as one game. It is registered for the site as `gen2-hgss`, although its story is not complete. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
 
 Some things differ from HeartGold and SoulSilver for now:
 

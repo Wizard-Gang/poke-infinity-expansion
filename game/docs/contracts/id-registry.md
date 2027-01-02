@@ -124,7 +124,7 @@ No overlap was found between the regions' trainers or reserved variables.
 
 ## Active profiles
 
-Run `node tools/checks/identifiers.mjs` from the repository root. The following ranges describe the two shipped profiles and the unreleased heartgold and platinum builds, which still use Emerald's numbers. All bounds are inclusive. Schema 6 reserves the same storage in every cartridge, but only the declarations of the active profile give a saved number its meaning. The regional claims above remain reservations even where no current target uses them.
+Run `node tools/checks/identifiers.mjs` from the repository root. The following ranges describe the three shipped profiles and the unreleased platinum build. heartgold and platinum still use Emerald's numbers. All bounds are inclusive. Schema 6 reserves the same storage in every cartridge, but only the declarations of the active profile give a saved number its meaning. The regional claims above remain reservations even where no current target uses them.
 
 | Target | Flag count | Variable count | Trainer capacity | Daily start | Reserved flag start | Reserved variable start | Cartridge |
 | --- | --- | --- | --- | --- | --- | --- | --- |

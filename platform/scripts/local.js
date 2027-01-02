@@ -31,7 +31,7 @@ import { acquire, alive, cleanLane, claimPorts, descendants, home, kill, process
 const modes = ['dev', 'test', 'npcs', 'matches', 'login', 'story', 'cartridges'];
 const [mode, ...args] = process.argv.slice(2);
 const say = (text) => console.log('local: ' + text);
-// The story check plays FireRed unless ROM_PROFILE names another cartridge, and the cartridges check needs a build of two.
+// The story check plays FireRed unless ROM_PROFILE names another cartridge, and the cartridges check needs a build of two or more.
 if (mode === 'story') process.env.ROM_PROFILE ||= 'profiles/gen1-frlg.json';
 if (mode === 'cartridges') process.env.ROM_PROFILE ||= 'profiles/emerald.json,profiles/gen1-frlg.json';
 if (!modes.includes(mode)) {

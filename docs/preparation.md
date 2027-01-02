@@ -5,7 +5,7 @@ Preparation has no publishing permission. Follow the [release gates](releases.md
 1. Confirm the previous live record independently. For the first release from this repository use `live-2b549ae87a797268` and a version above v1.0.0, as explained in [release records](releases.md#first-release-from-this-repository). Thereafter use the tag of the version that is live, which is an earlier one after a rollback. `npm run release:record -- show` lists every attempt, and the last verified one is live. Put the same record into `live` in the Mac's `trust.json`. The new version must be higher than every earlier one, also than one that was rolled back. Complete the [tag safeguards](tag-safeguards.md) before preparing another release after the first. The job stops while the tag of a verified release is pending.
 2. Assign the open RELEASE issue to the authorized operator alone. The operator must dispatch **Prepare release record** once from protected main with the issue number and the previous record. Do not rerun an attempt. A new candidate needs a new dispatch.
 3. Inspect the summary. Selection walks first parents from the dispatch commit, ignoring any tip whose main verification or fast game contract checks had not succeeded by the request time. It never follows later merges. The summary lists the excluded hashes, the check runs, every included PR and issue since the live version or the empty root, tool versions, omissions and rollback reference. A matching live version is a no-op. No change can be picked individually.
-4. For a new candidate, the second job checks out the SHA in the frozen receipt, which can precede the dispatch commit. It stages both games once, tests each native target and runs every [service group](setup.md#service-and-save-checks) with only loopback available. Missing or failed checks stop preparation. Correct the cause through review and make a fresh request. Only an already-live no-op skips the suite.
+4. For a new candidate, the second job checks out the SHA in the frozen receipt, which can precede the dispatch commit. It stages every game once, tests each native target and runs every [service group](setup.md#service-and-save-checks) with only loopback available. Missing or failed checks stop preparation. Correct the cause through review and make a fresh request. Only an already-live no-op skips the suite.
 5. The Mac requires both jobs to finish successfully before it accepts the structured receipt. The issue title and body are bound by a digest. Changing either, closing the issue, changing its assignment or blocking it invalidates the handoff. The receipt carries no commands or approval.
 
 ## Offline shared engine rehearsal
@@ -30,8 +30,9 @@ positive totals and all tests passing. The counts below are synthetic.
 | --- | --- | --- |
 | Emerald | Host, Plaza, Save, Avatar, Clock, Follower | 2/2 each |
 | FireRed | Host, Save, Avatar, Clock, Follower | 2/2 each, no Plaza |
+| HeartGold / SoulSilver | The same as FireRed and the Johto test files | 2/2 each, no Plaza |
 | Services | Account, checkpoint, keyboard and world | 12/12 |
-| Slots | Both isolated game slots | 2/2 |
+| Slots | Every isolated game slot | 3/3 |
 | Login | Reconnect and World admission | 1/1 group |
 | Matches | Duel, restore and pause | 3/3 |
 
@@ -52,8 +53,8 @@ rehearsal. This fixture does not run the full suite or grant approval.
 
 ### Party follower rehearsal
 
-Run the Follower filter on both targets. Both shipped profiles keep party
-followers off. Disposable enabled and disabled profiles exercise leader
+Run the Follower filter on every target. Emerald and FireRed keep party
+followers off. HeartGold / SoulSilver has them on. Disposable enabled and disabled profiles exercise leader
 selection, collision, movement restrictions, escort priority and reactions.
 The warp fixture creates two live party objects before refreshing and
 requires just one afterwards. It tests the refresh and removal hooks
@@ -61,9 +62,9 @@ without playing through a map transition or enabling saved NPC state.
 
 ### Clock rehearsal
 
-Use the Clock filter on both targets. The shipped phase boundaries remain
+Use the Clock filter on every target. The shipped phase boundaries remain
 06:00, 10:00, 19:00 and 20:00 local time. Tint transitions stay separate.
-Time-specific encounters remain disabled and evolution uses the current phase.
+Time-specific encounters are on in HeartGold / SoulSilver only, and evolution uses the current phase.
 No new event content or weekly rewards are enabled by default.
 
 Each slot keeps its existing saved day. The scheduler does nothing before

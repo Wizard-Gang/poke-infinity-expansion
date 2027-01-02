@@ -2,18 +2,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { failure, groups, passed, verify } from '../tools/checks/services.mjs';
+import { releaseProfiles } from '../platform/scripts/candidate.js';
 import { startFailures, waitForServer } from '../platform/test/wait-server.js';
 
 const ok = {
   service: '# tests 12\n# pass 12',
-  slots: '# tests 2\n# pass 2',
+  slots: '# tests ' + releaseProfiles.length + '\n# pass ' + releaseProfiles.length,
   login: 'A lost connection paused the game, and it rejoined.\nA full World refused play before the cartridge loaded, and Try again admitted.',
   matches: '\nduel {}\nrestore {}\nSnapshot unavailable, host paused safely.\npause {}',
 };
 
 test('service checks reject empty, skipped and partial results even after a zero exit', () => {
   for (const name of Object.keys(ok)) assert.equal(passed(name, ''), 0);
-  assert.equal(passed('slots', '# tests 1\n# pass 1'), 0);
+  for (const count of [releaseProfiles.length - 1, releaseProfiles.length + 1]) assert.equal(passed('slots', '# tests ' + count + '\n# pass ' + count), 0);
   assert.equal(passed('service', '# tests 3\n# pass 2'), 0);
   assert.equal(passed('matches', ok.matches.replace('restore', '')), 0);
   assert.equal(passed('login', ok.login.split('\n')[0]), 0);
@@ -30,7 +31,7 @@ test('every failed command stops verification without printing browser data', ()
   }
 });
 
-test('the required service check runs both slots, World admission and three match modes', () => {
+test('the required service check runs every slot, World admission and three match modes', () => {
   const calls = {}, results = [];
   verify((name, args) => {
     calls[name] = args;
@@ -41,7 +42,7 @@ test('the required service check runs both slots, World admission and three matc
   assert.deepEqual(calls.login, ['login']);
   assert.deepEqual(calls.matches, ['matches', 'duel', 'restore', 'pause']);
   assert.deepEqual(results, [
-    'service: 12/12 passed', 'slots: 2/2 passed', 'login: 1/1 passed', 'matches: 3/3 passed',
+    'service: 12/12 passed', 'slots: 3/3 passed', 'login: 1/1 passed', 'matches: 3/3 passed',
   ]);
 });
 

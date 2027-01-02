@@ -38,7 +38,7 @@ const store = async (build, sav, saveId) => inspect(await checkpoint(build, sav)
 test('each shipped game has one contract, one save profile and one accepted layout', () => {
   const header = read('game/include/constants/save.h'), accepted = json('game/tools/host/save_layouts.json');
   const claimed = new Map([...read('game/docs/contracts/id-registry.md').matchAll(/^\| (\d+) \| (.+?) \| Claimed \|$/gm)].map(([, id, name]) => [Number(id), name]));
-  const constant = { emerald: 'CARTRIDGE_EMERALD', firered: 'CARTRIDGE_FRLG' };
+  const constant = { emerald: 'CARTRIDGE_EMERALD', firered: 'CARTRIDGE_FRLG', heartgold: 'CARTRIDGE_HGSS' };
   const shipped = releaseProfiles.map(file => json('platform/' + file));
   assert.deepEqual(shipped.map(({ artifact }) => buildKey(artifact, 'a'.repeat(40)).target).sort(), [...names].sort());
   for (const profile of shipped) {
@@ -167,7 +167,7 @@ test('the shared format gives every stored byte of both games one place', () => 
 });
 
 test('games that share a layout still load only their own save', async () => {
-  // A made-up third game beside the two real ones, with its own slot and cartridge ID.
+  // A made-up game beside the real ones, with its own slot and cartridge ID.
   const synthetic = { ...targets.emerald, game: 'synthetic', cartridge: 65535, saveId: 'synthetic' };
   const rules = saveProfiles[targets.emerald.saveId], profile = { ...rules, cartridge: { ...rules.cartridge, value: synthetic.cartridge } };
   const games = [...Object.values(targets).map(target => [target, saveProfiles[target.saveId]]), [synthetic, profile]];

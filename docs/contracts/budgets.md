@@ -4,20 +4,20 @@ Use `node --test tests/budgets.test.mjs` for disposable boundary checks.
 The numbers in those tests are synthetic. They do not certify a build.
 Only collect actual measurements during a prerelease or authorized local run.
 
-## Collect one pair
+## Collect one set
 
-Build the supported Emerald and FireRed targets at one clean commit with
+Build every supported target at one clean commit with
 the [pinned toolchain](../toolchain.md). Keep one final GNU linker
 `--print-memory-usage` table per target from the build log. Exclude test
 links. Copy the matching host manifest's `romBytes` from the ROM end
 symbol. Do not strip trailing bytes or substitute the padded file length.
 
-Supply a JSON array of two objects as in the `pair()` fixture in
+Supply a JSON array with one object per target as in the `pair()` fixture in
 [the tests](../../tests/budgets.test.mjs). Each object has these fields.
 
 | Field | Meaning |
 | --- | --- |
-| target | Contract key `emerald` or `firered` |
+| target | Contract key, such as `emerald` |
 | revision | Full lowercase commit SHA |
 | compiler, flags | Exact compiler version and common build flags, excluding target selection |
 | runner, emulator | Machine class, OS, power settings, emulator version and settings as two strings |
@@ -33,7 +33,7 @@ monotonic clock. Repeat three times per target from reset. Use identical
 settings and record the trace as `neutral-boot-v1`. This measures host
 execution cost for that trace only. Do not infer gameplay or hardware
 performance. For each run report the median and nearest-rank p95.
-If timing is unavailable omit runs on both targets and retain pending status.
+If timing is unavailable omit runs on every target and retain pending status.
 
 ## Interpret the report
 
@@ -57,5 +57,5 @@ Pending timing exits 2 even if all memory checks are within bounds.
   before timing can pass. No runtime gate is added to routine CI.
 
 On suspect measurements hold dependent rehearsal, restore the last reviewed
-contract through a revert PR and repeat both target checks. No save or
+contract through a revert PR and repeat every target check. No save or
 cartridge identifiers change.

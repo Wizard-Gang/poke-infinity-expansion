@@ -4,7 +4,7 @@ Open a RELEASE issue with a version such as `v1.2.3` as its summary. The resulti
 
 On explicit request, follow [the preparation procedure](preparation.md) with the issue number and verified previous live record. The job freezes the latest main ancestor with both required check runs successful by dispatch time, including the dispatch commit if eligible. It checks every first-parent change since the version that is live, or since the empty base for the first release. After a rollback this includes the changes of the version that was rolled back. No selection or cherry-picking. A change without a matching completed issue and merged PR blocks preparation.
 
-The main checks establish eligibility for selection. For a new candidate, the receipt job builds both games at the selected SHA and runs native, browser, service and save checks. The Mac accepts only a successful, pinned preparation. A failed candidate needs a correction and a new request. Publication remains a separate owner decision.
+The main checks establish eligibility for selection. For a new candidate, the receipt job builds every supported game at the selected SHA and runs native, browser, service and save checks. The Mac accepts only a successful, pinned preparation. A failed candidate needs a correction and a new request. Publication remains a separate owner decision.
 
 The job summary contains the version, frozen commit, previous tag, release issue and included change IDs with their original subjects. Example entry:
 
@@ -14,7 +14,7 @@ The job summary contains the version, frozen commit, previous tag, release issue
 
 These checks run once for each candidate and not for each change. All of them must pass before the owner decides on publication.
 
-1. **Emerald and FireRed are unchanged.** The receipt job builds both at the frozen commit and compares them with their pins. No check on a pull request or on main does this, so a regression first shows here. An included change must explain each difference. Record an intended one with `npm run pin` through a reviewed pull request.
+1. **Every supported game matches its pin.** The receipt job builds each one at the frozen commit and compares it with its pin. No check on a pull request or on main does this, so a regression first shows here. An included change must explain each difference. Record an intended one with `npm run pin` through a reviewed pull request.
 2. **The built games work when played.** Play every line of the [play list #26](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/26) for the games in the candidate. Play each new slice from its start to its end, then save and reload. Replay the affected gameplay and host rows of the [expansion contract](contracts/expansion.md#evidence-for-each-change).
 
 File each failure as its own issue and link it on its line. A failed or unplayed line for an included game blocks publication. After a correction, prepare a new candidate and repeat the checks on it.

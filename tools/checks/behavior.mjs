@@ -1,6 +1,6 @@
 // Shared native assertions at the reviewed product baseline. See docs/contracts/behavior.md.
 const baseline = 'b7dbe48b69520f1e6b6a67aebbef8efeadcb001b';
-const profiles = new Map([['emerald', 'emerald'], ['firered', 'gen1-frlg']]);
+const profiles = new Map([['emerald', 'emerald'], ['firered', 'gen1-frlg'], ['heartgold', 'gen2-hgss']]);
 // The native runner selects by title prefix. This case is identical in the pinned expansion.
 export const battleCase = 'Sonic Boom deals fixed damage';
 const scenarios = [

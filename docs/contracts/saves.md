@@ -4,13 +4,13 @@ How the site decides which game a save belongs to. `tests/contracts.test.mjs` ch
 
 ## Each game's identity
 
-| | Emerald | FireRed / LeafGreen |
-| --- | --- | --- |
-| Build target | `emerald` | `firered` |
-| Game ID on the site | `emerald` | `gen1-frlg` |
-| Save slot (`saveId`) | `emerald-v8` | `gen1-frlg-v3` |
-| Cartridge ID inside the save | 3 | 1 |
-| Save schema | 7 | 7 |
+| | Emerald | FireRed / LeafGreen | HeartGold / SoulSilver |
+| --- | --- | --- | --- |
+| Build target | `emerald` | `firered` | `heartgold` |
+| Game ID on the site | `emerald` | `gen1-frlg` | `gen2-hgss` |
+| Save slot (`saveId`) | `emerald-v8` | `gen1-frlg-v3` | `gen2-hgss-v1` |
+| Cartridge ID inside the save | 3 | 1 | 2 |
+| Save schema | 7 | 7 | 7 |
 
 [targets.json](targets.json) holds these with the save layout digest. All targets have the same schema and layout. Two games never share a game ID, a slot or a cartridge ID, so one game never loads the save of another.
 

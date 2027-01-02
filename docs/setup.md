@@ -18,7 +18,7 @@ Run these from the repository root. Commit a change in `game/` first, because a 
 | Goal | Command |
 | --- | --- |
 | Build Emerald for local use | `npm run stage` |
-| Build both games and package the site | `npm run build` |
+| Build every game and package the site | `npm run build` |
 | Serve the site until Ctrl-C | `npm --prefix platform run dev > build/dev.log 2>&1` |
 | Serve it beside another session | `npm --prefix platform run dev -- --beside` |
 
@@ -42,7 +42,7 @@ Find callers with `git grep -n` on the symbol. A change to the host interface in
 
 ### Reproduce the two-game save check
 
-In a separate checkout at the PR head, run `node --test tests/contracts.test.mjs` from the repository root. The suite makes disposable saves for Emerald and FireRed. It reloads each save with a simulated change of build hash and checks that each game rejects the other game's save. No ROM or personal profile is needed.
+In a separate checkout at the PR head, run `node --test tests/contracts.test.mjs` from the repository root. The suite makes disposable saves for every supported game. It reloads each save with a simulated change of build hash and checks that each game rejects the saves of the others. No ROM or personal profile is needed.
 
 Report the commit, passed and total counts, and any skipped checks. If either the reload or cross-game rejection test is missing or skipped, stop and rerun the unfiltered command at the reviewed commit. Repeat the check after any push to the PR. This check covers the save contract. Browser gameplay is checked separately.
 
@@ -84,7 +84,7 @@ The required PR and main `games` job runs `node --test tests/games.test.mjs test
 Use a clean checkout with Google Chrome, the game compiler and the locked platform packages. Run `npm run build`, then `node tools/checks/services.mjs`. Add group names, such as `slots`, to run only those. The second command uses the staged games and starts a separate local Worker with scratch storage for each group. Run only trusted revisions on a personal machine.
 
 1. Run the account, checkpoint, keyboard and World tests.
-2. Sign in with a separate disposable browser profile for each game. Select the cartridge, leave the starting tile, save, reload and return to the saved tile. The other slot must stay empty after receiving both the original save and one with a substituted header. An unknown slot must refuse the write.
+2. Sign in with a separate disposable browser profile for each game. Select the cartridge, leave the starting tile, save, reload and return to the saved tile. The other slots must stay empty after receiving both the original save and one with a substituted header. An unknown slot must refuse the write.
 3. Check sign-in, reconnect and full World refusal with `check:login`.
 4. Run duel, restore and pause with `check:matches`.
 
