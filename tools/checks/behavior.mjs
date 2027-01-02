@@ -67,6 +67,6 @@ export function compareBehavior(target, game, revision, logs) {
   return [
     'Behavior ' + game + ' (' + target + ') at ' + revision + ' against ' + baseline,
     ...results,
-    'Open: separate edition playthroughs, regional warps, browser parity and calls (#11).',
+    'Open: separate edition playthroughs, regional warps, browser parity and calls in play.',
   ];
 }

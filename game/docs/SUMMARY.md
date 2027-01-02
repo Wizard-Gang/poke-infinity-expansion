@@ -48,6 +48,7 @@
   - [Struct Pokemon Generation](tutorials/mon_generation.md)
   - [How to use FRLG](tutorials/how_to_frlg.md)
     - [FireRed and LeafGreen exclusives in one ROM](frlg-exclusives.md)
+  - [HeartGold and SoulSilver exclusives in one ROM](hgss-exclusives.md)
   - [Ruby and Sapphire exclusives in one ROM](rs-exclusives.md)
   - [Emerald gap audit](emerald-gap-audit.md)
   - [How to delete vanilla maps](tutorials/how_to_delete_vanilla_maps.md)

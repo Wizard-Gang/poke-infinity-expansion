@@ -64,7 +64,7 @@ test('a package holds both games and gets the same digest each time', async t =>
   assert.equal(one.manifest.digest, two.manifest.digest);
   assert.notEqual((await seal(t, undefined, { page: 'other' })).manifest.digest, one.manifest.digest);
   assert.deepEqual(one.manifest.games.map(({ id, main, file, saveId }) => [id, main, file, saveId]),
-    [['emerald', true, 'game.gz', 'emerald-v7'], ['gen1-frlg', false, 'gen1-frlg.gz', 'gen1-frlg-v2']]);
+    [['emerald', true, 'game.gz', 'emerald-v8'], ['gen1-frlg', false, 'gen1-frlg.gz', 'gen1-frlg-v3']]);
   assert.deepEqual(verifyPackage(one.dir), one.manifest);
   assert.equal(statSync(join(one.dir, 'site/game.gz')).mode & 0o777, 0o400);
   assert.equal(statSync(one.dir).mode & 0o777, 0o500);
@@ -80,14 +80,14 @@ test('a changed service setting changes the digest, and no setting names a live 
 });
 
 const wrong = [
-  ['a missing game', build => { build.others = []; delete build.saveProfiles['gen1-frlg-v2']; }, /Expected firered once/],
+  ['a missing game', build => { build.others = []; delete build.saveProfiles['gen1-frlg-v3']; }, /Expected firered once/],
   ['an extra game', build => { build.others.push({ ...build.others[0], id: 'other', saveId: 'other' }); }, /Unsupported game other/],
   ['a game twice', build => { build.others.push(build.others[0]); }, /Expected firered once/],
   ['a shared slot', build => { build.others[0].saveId = build.saveId; }, /share a save slot/],
   ['a wrong slot', build => { build.saveId = 'emerald-v5'; }, /saveId is emerald-v5/],
-  ['an unknown schema', build => { build.saveSchema = 7; }, /saveSchema is 7/],
+  ['an unknown schema', build => { build.saveSchema = 8; }, /saveSchema is 8/],
   ['a wrong layout', build => { build.others[0].saveLayoutSha256 = '0'.repeat(64); }, /saveLayoutSha256/],
-  ['a profile that refuses its own saves', build => { build.saveProfiles['emerald-v7'].layouts = []; }, /refuses its own saves/],
+  ['a profile that refuses its own saves', build => { build.saveProfiles['emerald-v8'].layouts = []; }, /refuses its own saves/],
   ['a profile for another slot', build => { build.saveProfiles.other = {}; }, /do not match the games/],
   ['a changed game', (build, files) => { files['gen1-frlg.gz'] = gzipSync('other'); }, /gen1-frlg: the download is not the game/],
   ['a missing game file', (build, files) => { delete files['gen1-frlg.gz']; }, /gen1-frlg: the download is not the game/],
@@ -227,7 +227,7 @@ test('the plan digest changes with the destination, its version and the package'
 test('a fresh start is named before approval, and saves that cannot load block it', async t => {
   const pack = await seal(t), { others, ...emerald } = buildOf(pack.dir);
   const old = destinationOf(pack, { digest: null, build: { ...emerald, saveId: 'emerald-v5', saveSchema: 4 } }), result = report(pack, old);
-  assert.deepEqual(result.saves, [{ id: 'emerald', from: 'emerald-v5', to: 'emerald-v7', effect: 'fresh' }, { id: 'gen1-frlg', from: null, to: 'gen1-frlg-v2', effect: 'new' }]);
+  assert.deepEqual(result.saves, [{ id: 'emerald', from: 'emerald-v5', to: 'emerald-v8', effect: 'fresh' }, { id: 'gen1-frlg', from: null, to: 'gen1-frlg-v3', effect: 'new' }]);
   assert(result.warnings.some(text => /Every emerald trainer starts a new game/.test(text)));
   assert.equal(result.ready, true);
   const blocked = live => report(pack, destinationOf(pack, { build: live })).problems.join();

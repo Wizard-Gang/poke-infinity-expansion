@@ -2603,6 +2603,21 @@
 	.2byte \wait
 	.endm
 
+	@ Takes the follower Pokémon off the map for a scene where it would stand in the way. It stays away
+	@ until endfollowerscene or the next map, even if the screen reloads during the scene.
+	.macro startfollowerscene
+	hidefollower
+	setflag FLAG_TEMP_HIDE_FOLLOWER
+	updatefollowingmon
+	.endm
+
+	@ Brings the follower back after startfollowerscene. It appears when the player takes a step.
+	@ Every way out of the scene needs this, before releaseall.
+	.macro endfollowerscene
+	clearflag FLAG_TEMP_HIDE_FOLLOWER
+	updatefollowingmon
+	.endm
+
 	.macro increasedifficulty
 	callnative Script_IncreaseDifficulty, requests_effects=1
 	.endm

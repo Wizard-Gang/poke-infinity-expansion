@@ -8,9 +8,9 @@ How the site decides which game a save belongs to. `tests/contracts.test.mjs` ch
 | --- | --- | --- |
 | Build target | `emerald` | `firered` |
 | Game ID on the site | `emerald` | `gen1-frlg` |
-| Save slot (`saveId`) | `emerald-v7` | `gen1-frlg-v2` |
+| Save slot (`saveId`) | `emerald-v8` | `gen1-frlg-v3` |
 | Cartridge ID inside the save | 3 | 1 |
-| Save schema | 6 | 6 |
+| Save schema | 7 | 7 |
 
 [targets.json](targets.json) holds these with the save layout digest. All targets have the same schema and layout. Two games never share a game ID, a slot or a cartridge ID, so one game never loads the save of another.
 
@@ -43,8 +43,9 @@ The ROM hash is recorded and does not decide. A rebuilt game keeps its players' 
 | --- | --- | --- |
 | `emerald-v5`, from the Emerald-only release | 4 | The checksums do not cover every byte, and there is no cartridge ID |
 | `emerald-v6`, `gen1-frlg` | 5 | Each game had its own layout |
+| `emerald-v7`, `gen1-frlg-v2` | 6 | The layout has no room for the waiting call and the time of the next one |
 
-- Trainers keep their account and start a new game in `emerald-v7` and `gen1-frlg-v2`.
+- Trainers keep their account and start a new game in `emerald-v8` and `gen1-frlg-v3`.
 - The earlier slots are not offered. Nothing converts them, and a release or a rollback may purge them.
 - Returning to an earlier release offers its own slots again, with whatever they still hold. All releases use the same account storage.
 

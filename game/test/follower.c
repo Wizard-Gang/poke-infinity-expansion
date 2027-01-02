@@ -4,12 +4,16 @@
 #include "constants/flags.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "load_save.h"
 #include "pokemon.h"
 #include "script.h"
 #include "sprite.h"
+#include "task.h"
+#include "test/overworld_script.h"
 #include "test/test.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/map_groups.h"
 
 #define PARTY gParties[B_TRAINER_PLAYER]
 static const u8 sReaction[] = {0};
@@ -65,7 +69,7 @@ TEST("Follower refresh preserves exits, restrictions and scripted escort ownersh
 {
     SetupFollower();
     UpdateFollowingPokemon();
-    EXPECT_EQ(PartyObjects(), 0);
+    EXPECT_EQ(PartyObjects(), GAME_HAS_FOLLOWERS ? 1 : 0);
     RefreshPartyFollower(&sOn, FALSE);
     EXPECT_EQ(PartyObjects(), 1);
     struct ObjectEvent *follower = GetFollowerObject();
@@ -139,3 +143,142 @@ TEST("Follower warp and reload remove duplicate objects and leave no stale sprit
     EXPECT_EQ(PartyObjects(), 0);
     EXPECT(!gSprites[sprite].inUse);
 }
+
+// Run with BUILD=heartgold. The other games have followers off.
+#if GAME_HAS_FOLLOWERS
+
+asm(".set FLAG_TEMP_HIDE_FOLLOWER, " STR(FLAG_TEMP_HIDE_FOLLOWER) "\n");
+
+static bool32 FollowerIs(enum Species species)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    return PartyObjects() == 1 && OW_SPECIES(follower) == species && gSprites[follower->spriteId].inUse;
+}
+
+static void PlacePlayer(u32 map)
+{
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(map);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(map);
+    gObjectEvents[0].active = TRUE;
+    gObjectEvents[0].localId = OBJ_EVENT_ID_PLAYER;
+}
+
+static const u8 *StartScene(void)
+{
+    return OVERWORLD_SCRIPT(startfollowerscene;);
+}
+
+static void RunFrames(const u8 *script)
+{
+    ScriptContext_SetupScript(script);
+    for (u32 i = 0; i < 300 && ScriptContext_RunScript(); i++)
+    {
+        RunTasks();
+        AnimateSprites();
+    }
+    EXPECT(!ScriptContext_IsEnabled()); // The script came to its end.
+}
+
+TEST("Follower in this game matches the lead after a refresh, a warp and a reload")
+{
+    SetupFollower();
+    PlacePlayer(MAP_NEW_BARK_TOWN);
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+
+    // A warp starts with no objects.
+    ResetSpriteData();
+    ResetObjectEvents();
+    PlacePlayer(MAP_ROUTE29);
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+
+    // The save keeps the objects, and the reload makes their sprites again.
+    SaveObjectEvents();
+    ResetSpriteData();
+    ResetObjectEvents();
+    LoadObjectEvents();
+    SpawnObjectEventsOnReturnToField(0, 0);
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+
+    PARTY[0].hp = 0;
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TORCHIC));
+}
+
+TEST("Follower in this game does not exist without a healthy Pokemon")
+{
+    SetupFollower();
+    PlacePlayer(MAP_NEW_BARK_TOWN);
+    ZeroMonData(&PARTY[0]);
+    ZeroMonData(&PARTY[1]);
+    UpdateFollowingPokemon();
+    EXPECT_EQ(PartyObjects(), 0);
+    RunFrames(StartScene());
+    EXPECT_EQ(PartyObjects(), 0);
+    RUN_OVERWORLD_SCRIPT(endfollowerscene;);
+    EXPECT_EQ(PartyObjects(), 0);
+}
+
+TEST("Follower stays away during a scene, also when the field refreshes, and returns after it")
+{
+    u32 sprite, visible;
+
+    PARAMETRIZE { visible = FALSE; }
+    PARAMETRIZE { visible = TRUE; }
+
+    SetupFollower();
+    PlacePlayer(MAP_NEW_BARK_TOWN);
+    UpdateFollowingPokemon();
+    EXPECT_EQ(PartyObjects(), 1);
+    sprite = GetFollowerObject()->spriteId;
+    GetFollowerObject()->invisible = !visible; // A visible one goes back into its Poke Ball first.
+
+    RunFrames(StartScene());
+    EXPECT_EQ(PartyObjects(), 0);
+    EXPECT(!gSprites[sprite].inUse);
+    UpdateFollowingPokemon();
+    EXPECT_EQ(PartyObjects(), 0);
+
+    RunFrames(OVERWORLD_SCRIPT(endfollowerscene; releaseall;));
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+    EXPECT(GetFollowerObject()->invisible); // It appears with the player's next step.
+    EXPECT(!GetFollowerObject()->frozen);
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+}
+
+void GetFollowerAction(struct ScriptContext *ctx); // Scripts call it by name, so no header has it.
+
+TEST("Follower in this game answers with one of the engine's reactions")
+{
+    struct ScriptContext ctx = {0};
+
+    SetupFollower();
+    PlacePlayer(MAP_NEW_BARK_TOWN);
+    UpdateFollowingPokemon();
+    GetFollowerAction(&ctx);
+    EXPECT(ctx.scriptPtr != NULL);
+}
+
+TEST("Follower gives way when every object slot is taken")
+{
+    SetupFollower();
+    PlacePlayer(MAP_NEW_BARK_TOWN);
+    for (u32 i = 1; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        gObjectEvents[i].active = TRUE;
+        gObjectEvents[i].localId = i;
+    }
+    UpdateFollowingPokemon();
+    EXPECT_EQ(PartyObjects(), 0);
+    gObjectEvents[OBJECT_EVENTS_COUNT - 1].active = FALSE;
+    UpdateFollowingPokemon();
+    EXPECT(FollowerIs(SPECIES_TREECKO));
+}
+
+#endif // GAME_HAS_FOLLOWERS

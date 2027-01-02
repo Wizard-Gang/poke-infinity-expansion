@@ -29,6 +29,7 @@ Johto_EventScript_ElmCallsAboutEgg::
 @ She waits outside the Poké Mart when the player comes out with the Egg.
 VioletCitySouth_EventScript_KimonoGirl::
 	lockall
+	startfollowerscene
 	setvar VAR_VIOLET_CITY_STATE, 4
 	playbgm MUS_ENCOUNTER_FEMALE, FALSE
 	applymovement LOCALID_VIOLET_CITY_KIMONO_GIRL, VioletCitySouth_Movement_KimonoGirlComes
@@ -51,6 +52,7 @@ VioletCitySouth_EventScript_KimonoGirl::
 	waitmovement 0
 	fadedefaultbgm
 	removeobject LOCALID_VIOLET_CITY_KIMONO_GIRL
+	endfollowerscene
 	releaseall
 	end
 
