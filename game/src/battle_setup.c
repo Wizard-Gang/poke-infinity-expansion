@@ -161,18 +161,18 @@ static const u8 sBattleTransitionTable_BattleDome[] =
     .mapGroup = MAP_GROUP(map),                                         \
     .mapNum = MAP_NUM(map),                                             \
 }
-
 #define REMATCH_FRLG(trainer1, trainer2, trainer3, trainer4, trainer5, trainer6, map) \
 {                                                                                    \
     .trainerIds = {trainer1, trainer2, trainer3, trainer4, trainer5, trainer6},      \
     .mapGroup = MAP_GROUP(map),                                                      \
     .mapNum = MAP_NUM(map),                                                          \
 }
-
 const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
 {
 #if IS_FRLG
 #include "data/rematches_frlg.h"
+#elif IS_HGSS
+#include "data/rematches_johto.h"
 #else
     [REMATCH_ROSE] = REMATCH(TRAINER_ROSE_1, TRAINER_ROSE_2, TRAINER_ROSE_3, TRAINER_ROSE_4, TRAINER_ROSE_5, MAP_ROUTE118),
     [REMATCH_ANDRES] = REMATCH(TRAINER_ANDRES_1, TRAINER_ANDRES_2, TRAINER_ANDRES_3, TRAINER_ANDRES_4, TRAINER_ANDRES_5, MAP_ROUTE105),
@@ -1922,7 +1922,7 @@ bool32 UpdateRandomTrainerRematches(const struct ContactProfile *profile, u16 ma
 
     for (i = 0; i < profile->callers; i++)
     {
-        if (!DoesCurrentMapMatchRematchTrainerMap(i, profile->contacts, mapGroup, mapNum) || IsRematchForbidden(i))
+        if (!DoesCurrentMapMatchRematchTrainerMap(i, profile->contacts, mapGroup, mapNum) || IsRematchForbidden(i) || !HasRematchTeam(profile->contacts, i))
             continue; // Only check permitted trainers within the current map.
 
         if (gSaveBlock1Ptr->trainerRematches[i] != 0)
@@ -2044,7 +2044,7 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
 
 static void RegisterTrainerInMatchCall(void)
 {
-    if (FlagGet(FLAG_HAS_MATCH_CALL))
+    if (!IS_HGSS && FlagGet(FLAG_HAS_MATCH_CALL)) // In Johto they ask first.
         ContactRegister(&gContactProfile, TRAINER_BATTLE_PARAM.opponentA);
 }
 
