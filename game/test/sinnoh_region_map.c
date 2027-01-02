@@ -120,8 +120,10 @@ TEST("The Pokédex shows where Sinnoh's Pokémon live")
     u32 species, routes, markers, route, marker;
 
     route = marker = MAPSEC_NONE;
-    PARAMETRIZE { species = SPECIES_KRICKETOT; routes = 1; markers = 0; route = MAPSEC_ROUTE_201; }
-    PARAMETRIZE { species = SPECIES_STARLY; routes = 1; markers = 1; route = MAPSEC_ROUTE_201; marker = MAPSEC_LAKE_VERITY; }
+    // The test gets the number of routes and the last one. Two routes are Route 201 and Briar Lane.
+    PARAMETRIZE { species = SPECIES_SHINX; routes = 1; markers = 0; route = MAPSEC_BRIAR_LANE; }
+    PARAMETRIZE { species = SPECIES_KRICKETOT; routes = 2; markers = 0; route = MAPSEC_BRIAR_LANE; }
+    PARAMETRIZE { species = SPECIES_STARLY; routes = 2; markers = 1; route = MAPSEC_BRIAR_LANE; marker = MAPSEC_LAKE_VERITY; }
     PARAMETRIZE { species = SPECIES_TREECKO; routes = 0; markers = 0; }
 
     gMapHeader.regionMapSectionId = MAPSEC_TWINLEAF_TOWN;

@@ -119,8 +119,36 @@ Route30_EventScript_Don::
 	end
 
 Route30_EventScript_Joey::
-	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_JOEY, Route30_Text_JoeyIntro, Route30_Text_JoeyDefeat
+	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_JOEY, Route30_Text_JoeyIntro, Route30_Text_JoeyDefeat, Route30_EventScript_JoeyAfterBattle
+	goto_if_unset FLAG_HAS_MATCH_CALL, Route30_EventScript_JoeyPost
+	goto_if_unset FLAG_REGISTERED_JOEY, Route30_EventScript_JoeyAsksForNumber
+Route30_EventScript_JoeyPost:
 	msgbox Route30_Text_JoeyPost, MSGBOX_AUTOCLOSE
+	end
+
+Route30_EventScript_JoeyAfterBattle::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	goto_if_set FLAG_HAS_MATCH_CALL, Route30_EventScript_JoeyAsksForNumber
+	release
+	end
+
+Route30_EventScript_JoeyAsksForNumber:
+	msgbox Route30_Text_JoeyAsksForNumber, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route30_EventScript_JoeyNoNumber
+	setvar VAR_0x8004, TRAINER_JOHTO_YOUNGSTER_JOEY
+	special SetMatchCallRegisteredFlag
+	playfanfare MUS_REGISTER_MATCH_CALL
+	message Route30_Text_JoeyRegistered
+	waitmessage
+	waitfanfare
+	msgbox Route30_Text_JoeyWillCall, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_EventScript_JoeyNoNumber:
+	msgbox Route30_Text_JoeyNoNumber, MSGBOX_DEFAULT
+	release
 	end
 
 Route30_EventScript_Mikey::
@@ -284,3 +312,20 @@ Route30_Text_MikeyPost:
 	.string "Becoming a good Trainer is really tough.\n"
 	.string "I’m going to battle other people to get\l"
 	.string "better.$"
+
+Route30_Text_JoeyAsksForNumber:
+	.string "You’re good! My Rattata and I want to\n"
+	.string "tell you how our training goes.\p"
+	.string "Can we trade phone numbers?$"
+
+Route30_Text_JoeyRegistered:
+	.string "{PLAYER} saved Joey’s number in the\n"
+	.string "Pokégear!$"
+
+Route30_Text_JoeyWillCall:
+	.string "All right! Keep your Pokégear close.\n"
+	.string "I always have news about my Rattata!$"
+
+Route30_Text_JoeyNoNumber:
+	.string "Oh... That’s okay. Come back if you\n"
+	.string "change your mind!$"

@@ -64,10 +64,28 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
 // const rom data
 static const u16 sUnusedUnknownPal[] = INCGFX_U16("graphics/title_screen/unused.pal", ".gbapal");
 
-static const u32 sTitleScreenRayquazaGfx[] = INCGFX_U32("graphics/title_screen/rayquaza.png", ".4bpp.smol");
-static const u32 sTitleScreenRayquazaTilemap[] = INCGFX_U32("graphics/title_screen/rayquaza.bin", ".smolTM");
+// What the title shows behind the logo, and the version banner under it. TITLE_IS_STILL is for a
+// scene without the clouds and the glowing marks. Its tilemap uses palettes 14 and 15.
+#if IS_HGSS
+#define TITLE_IS_STILL     TRUE
+#define TITLE_VERSION_GFX  sTitleScreenVersionGfx
+#define TITLE_VERSION_PAL  sTitleScreenVersionPal
+static const u32 sTitleScreenSceneGfx[] = INCGFX_U32("graphics/title_screen/johto/scene.png", ".4bpp.smol");
+static const u32 sTitleScreenSceneTilemap[] = INCGFX_U32("graphics/title_screen/johto/scene.bin", ".smolTM");
+static const u16 sTitleScreenScenePal[] = INCGFX_U16("graphics/title_screen/johto/scene.pal", ".gbapal");
+static const u32 sTitleScreenVersionGfx[] = INCGFX_U32("graphics/title_screen/johto/version.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
+static const u16 sTitleScreenVersionPal[] = INCGFX_U16("graphics/title_screen/johto/version.png", ".gbapal");
+#else
+#define TITLE_IS_STILL     FALSE
+#define TITLE_VERSION_GFX  gTitleScreenEmeraldVersionGfx
+#define TITLE_VERSION_PAL  gTitleScreenEmeraldVersionPal
+static const u32 sTitleScreenSceneGfx[] = INCGFX_U32("graphics/title_screen/rayquaza.png", ".4bpp.smol");
+static const u32 sTitleScreenSceneTilemap[] = INCGFX_U32("graphics/title_screen/rayquaza.bin", ".smolTM");
+#endif
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.smol");
+#if !TITLE_IS_STILL
 static const u32 sTitleScreenCloudsGfx[] = INCGFX_U32("graphics/title_screen/clouds.png", ".4bpp.smol");
+#endif
 
 
 
@@ -187,7 +205,7 @@ static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
 static const struct CompressedSpriteSheet sSpriteSheet_EmeraldVersion[] =
 {
     {
-        .data = gTitleScreenEmeraldVersionGfx,
+        .data = TITLE_VERSION_GFX,
         .size = 0x1000,
         .tag = TAG_VERSION
     },
@@ -601,11 +619,15 @@ void CB2_InitTitleScreen(void)
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 15 * PLTT_SIZE_4BPP);
         // bg3
-        DecompressDataWithHeaderVram(sTitleScreenRayquazaGfx, (void *)(BG_CHAR_ADDR(2)));
-        DecompressDataWithHeaderVram(sTitleScreenRayquazaTilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(sTitleScreenSceneGfx, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(sTitleScreenSceneTilemap, (void *)(BG_SCREEN_ADDR(26)));
+#if TITLE_IS_STILL
+        LoadPalette(sTitleScreenScenePal, BG_PLTT_ID(14), 2 * PLTT_SIZE_4BPP);
+#else
         // bg1
         DecompressDataWithHeaderVram(sTitleScreenCloudsGfx, (void *)(BG_CHAR_ADDR(3)));
         DecompressDataWithHeaderVram(gTitleScreenCloudsTilemap, (void *)(BG_SCREEN_ADDR(27)));
+#endif
         ScanlineEffect_Stop();
         ResetTasks();
         ResetSpriteData();
@@ -614,7 +636,7 @@ void CB2_InitTitleScreen(void)
         LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
         LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
-        LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
+        LoadPalette(TITLE_VERSION_PAL, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
         gMain.state = 2;
         break;
@@ -754,7 +776,7 @@ static void Task_TitleScreenPhase2(u8 taskId)
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
                                     | DISPCNT_OBJ_1D_MAP
                                     | DISPCNT_BG0_ON
-                                    | DISPCNT_BG1_ON
+                                    | (TITLE_IS_STILL ? 0 : DISPCNT_BG1_ON)
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
@@ -832,7 +854,8 @@ static void Task_TitleScreenPhase3(u8 taskId)
             gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
             gBattle_BG1_X = 0;
         }
-        UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
+        if (!TITLE_IS_STILL)
+            UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);

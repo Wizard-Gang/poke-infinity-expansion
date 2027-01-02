@@ -1970,6 +1970,22 @@
       "y": 12,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_BRIAR_LANE",
+      "name": "BRIAR LANE",
+      "x": 8,
+      "y": 10,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_COPPERWICK",
+      "name": "COPPERWICK",
+      "x": 8,
+      "y": 9,
+      "width": 1,
+      "height": 1
     }
   ]
 }

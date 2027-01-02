@@ -264,6 +264,8 @@ static void Phone(u32 frames, u32 keys)
     }
 }
 
+#define PHONE_CONTACT (IS_HGSS ? TRAINER_JOHTO_YOUNGSTER_JOEY : TRAINER_AMY_AND_LIV_1)
+
 static bool32 WalkUntilCall(void)
 {
     for (u32 step = 0; step < 20; step++)
@@ -317,9 +319,9 @@ TEST("Match call is declined with B and answered with A, and a scripted one is a
     else
     {
         FlagSet(FLAG_HAS_MATCH_CALL);
-        // This pair wants a rematch on the player's route. The test build has no party or name for other trainers.
-        EXPECT(ContactRegister(&gContactProfile, TRAINER_AMY_AND_LIV_1));
-        contact = ContactFind(&gContactProfile, TRAINER_AMY_AND_LIV_1);
+        // They want a rematch on the player's route. The test build has no party or name for other trainers.
+        EXPECT(ContactRegister(&gContactProfile, PHONE_CONTACT));
+        contact = ContactFind(&gContactProfile, PHONE_CONTACT);
         gMapHeader.regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(gContactProfile.contacts[contact].mapGroup, gContactProfile.contacts[contact].mapNum)->regionMapSectionId;
         gSaveBlock1Ptr->trainerRematches[contact] = 1;
         gSaveBlock1Ptr->calls.waiting = contact + 1;
