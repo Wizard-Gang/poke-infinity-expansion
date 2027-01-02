@@ -835,8 +835,8 @@ static void CheckStartMenu(const u8 *const *want, u32 count)
     }
 }
 
-// FireRed / LeafGreen has no Pokénav.
-#if IS_FRLG
+// FireRed / LeafGreen has no Pokénav. Johto's Pokégear waits for its first card.
+#if IS_FRLG || IS_HGSS
 #define POKENAV_ROW
 #else
 #define POKENAV_ROW gText_MenuPokenav,
