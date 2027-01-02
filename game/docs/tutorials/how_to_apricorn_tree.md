@@ -6,8 +6,8 @@
 
 To add a new tree, first increase the tree count and expand the tree list in `include/constants/apricorn_tree.h`.
 
-Note that each tree will take a bit in the savegame's `SaveBlock3` struct so increasing `APRICORN_TREE_COUNT` **breaks the savegame**.
-Due to this, pokeemerald-expansion doesn't have any trees set up by default to prevent breaking downstream savegames.
+Each game has its own list. A picked tree is one bit in the saved variables from `APRICORN_TREE_VARS_START` on, so new trees don't change the save format. The variables belong to the region of the game and need a claim in the [ID registry](../contracts/id-registry.md). One variable holds 16 numbers, and number 0 is not a tree.
+Only the HeartGold and SoulSilver build has trees.
 The trees support random yields and properly use plural case on plural yields.
 
 ```diff

@@ -230,6 +230,17 @@ Route29_EventScript_FriendLeads18:
 	applymovement LOCALID_PLAYER, Route29_Movement_PlayerFollows18
 	return
 
+@ Every Apricorn tree in Johto. The player needs the Apricorn Box from Route 30 first.
+Johto_EventScript_ApricornTree::
+	goto_if_set FLAG_RECEIVED_APRICORN_BOX, ApricornTreeScript
+	msgbox Johto_Text_ApricornTreeWithoutBox, MSGBOX_SIGN
+	end
+
+Johto_Text_ApricornTreeWithoutBox:
+	.string "It’s an Apricorn tree!\p"
+	.string "You have nothing to carry\n"
+	.string "Apricorns in.$"
+
 Route29_Text_WaitsForDay:
 	.string "I’m waiting for Pokémon that appear\n"
 	.string "only in the daytime.$"
