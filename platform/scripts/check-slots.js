@@ -76,7 +76,7 @@ for (const [index, game] of games.entries()) {
     const start = d.at();
     for (const direction of [0, 2, 3, 1]) {
       await d.step(direction, 200);
-      await d.until(d.inField, 'field did not settle');
+      await d.play('field did not settle', 120); // The first step can start a scene, as Barry's does in Sinnoh.
       if (d.at().join() !== start.join()) break;
     }
     assert.notDeepEqual(d.at(), start);
