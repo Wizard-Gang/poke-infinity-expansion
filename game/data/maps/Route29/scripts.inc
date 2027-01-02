@@ -258,6 +258,18 @@ Route29_EventScript_FriendLeads18:
 	applymovement LOCALID_PLAYER, Route29_Movement_PlayerFollows18
 	return
 
+Route29_Text_WaitsForDay:
+	.string "I’m waiting for Pokémon that appear\n"
+	.string "only in the daytime.$"
+
+Route29_Text_WaitsForNight:
+	.string "I’m waiting for Pokémon that appear\n"
+	.string "only at night.$"
+
+Route29_Text_WaitsForMorning:
+	.string "I’m waiting for Pokémon that appear\n"
+	.string "only in the morning.$"
+
 Route29_Text_TuscanyOfTuesday:
 	.string "Please allow me to introduce myself.\n"
 	.string "I am Tuscany of Tuesday.\p"
@@ -274,18 +286,6 @@ Route29_Text_TuesdayIsOver:
 	.string "Tuscany: Tuesday was over before\n"
 	.string "I even noticed…\p"
 	.string "I’ll see you again next Tuesday…$"
-
-Route29_Text_WaitsForDay:
-	.string "I’m waiting for Pokémon that appear\n"
-	.string "only in the daytime.$"
-
-Route29_Text_WaitsForNight:
-	.string "I’m waiting for Pokémon that appear\n"
-	.string "only at night.$"
-
-Route29_Text_WaitsForMorning:
-	.string "I’m waiting for Pokémon that appear\n"
-	.string "only in the morning.$"
 
 Route29_Text_TallGrass:
 	.string "Hey, how are your Pokémon?\p"
