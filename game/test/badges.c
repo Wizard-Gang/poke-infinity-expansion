@@ -29,8 +29,13 @@ static void SetBadges(const u16 *badgeFlags, u32 count)
 
 TEST("Badge table names the eight badges of the running game")
 {
+#if IS_DPPT
+    const u16 own[] = { FLAG_SINNOH_BADGE01_GET, FLAG_SINNOH_BADGE02_GET, FLAG_SINNOH_BADGE03_GET, FLAG_SINNOH_BADGE04_GET,
+                        FLAG_SINNOH_BADGE05_GET, FLAG_SINNOH_BADGE06_GET, FLAG_SINNOH_BADGE07_GET, FLAG_SINNOH_BADGE08_GET };
+#else
     const u16 own[] = { FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET, FLAG_BADGE04_GET,
                         FLAG_BADGE05_GET, FLAG_BADGE06_GET, FLAG_BADGE07_GET, FLAG_BADGE08_GET };
+#endif
     EXPECT_EQ(ARRAY_COUNT(own), NUM_BADGES);
     for (u32 i = 0; i < NUM_BADGES; i++)
         EXPECT_EQ(gBadgeFlags[i], own[i]);
