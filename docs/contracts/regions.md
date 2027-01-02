@@ -49,6 +49,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - In the catching lesson on Route 29, the friend's Marill is at level 5 and the wild Rattata at level 4. The public guides give no levels.
 - Professor Oak opens a new game with the picture that the engine already has, and the music of the scene is still Emerald's. Before him the game offers help with the controls and the adventure. That text is our own, because the originals describe the touch screen. Oak's first line follows the clock, and is the one of midday if the clock does not work.
+- The title screen shows a scene that was drawn for this build, with Ho-Oh, Lugia and Suicune around a lighthouse, and its banner names both games. The title song is still Emerald's.
 - The Vs. Recorder and its scene are missing.
 - Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys gifts from it, which a delivery man hands over in the Poké Marts while some wait. Five of a Berry are always of one kind. She does not call about them, and mentions them at home.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
