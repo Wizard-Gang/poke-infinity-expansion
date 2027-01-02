@@ -1182,7 +1182,7 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
+    [DEX_MODE_HOENN]    = {GAME_REGION == REGION_JOHTO ? COMPOUND_STRING("JOHTO region's POKéDEX") : COMPOUND_STRING("HOENN region's POKéDEX"), GAME_REGION == REGION_JOHTO ? COMPOUND_STRING("JOHTO DEX") : COMPOUND_STRING("HOENN DEX")},
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
     {},
 };
@@ -4539,7 +4539,7 @@ u32 GetRegionalPokedexCount(u8 caseID)
 {
     if (IS_FRLG)
         return GetKantoPokedexCount(caseID);
-    return GetHoennPokedexCount(caseID);
+    return GAME_REGION == REGION_JOHTO ? GetJohtoPokedexCount(caseID) : GetHoennPokedexCount(caseID);
 }
 
 u16 GetHoennPokedexCount(u8 caseID)
@@ -4588,7 +4588,7 @@ bool16 HasAllRegionalMons(void)
 {
     if (IS_FRLG)
         return HasAllKantoMons();
-    return HasAllHoennMons();
+    return GAME_REGION == REGION_JOHTO ? HasAllJohtoMons() : HasAllHoennMons();
 }
 
 bool16 HasAllHoennMons(void)
