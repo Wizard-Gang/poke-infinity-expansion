@@ -1873,6 +1873,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 #endif
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
+.if IS_HGSS
+	.include "data/text/oak_speech_johto.inc"
+.endif
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"

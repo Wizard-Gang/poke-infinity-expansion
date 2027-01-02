@@ -137,4 +137,5 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - Some icons ripped from [Pokemon Gaia](https://www.pokecommunity.com/showthread.php?t=326118)
 - [Data Files](https://www.pokecommunity.com/showthread.php?t=417909)
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
+- [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion) and [the sources that it credits](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md), for the words of Professor Oak that open the HeartGold / SoulSilver build
 - [pokeemerald](https://github.com/pret/pokeemerald/)
