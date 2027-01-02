@@ -163,12 +163,24 @@ void ResetMenuAndMonGlobals(void)
     ResetPokeblockScrollPositions();
 }
 
+#if GAME_USES_MACHINE_CLOCK
+// The game goes by the clock of the machine, so a new game leaves a working one alone.
+bool32 NewGameResetsClock(u16 errors)
+{
+    return !ClockWorks(0, errors);
+}
+#endif
+
 void NewGameInitData(void)
 {
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
+#if GAME_USES_MACHINE_CLOCK
+    if (NewGameResetsClock(RtcGetErrorStatus()))
+#else
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+#endif
         RtcReset();
 
 #if IS_FRLG
@@ -244,6 +256,10 @@ void NewGameInitData(void)
     ClearFollowerNPCData();
     if (GAME_START_HEAL != HEAL_LOCATION_NONE)
         SetLastHealLocationWarp(GAME_START_HEAL);
+#if GAME_USES_MACHINE_CLOCK
+    memset(&gSaveBlock2Ptr->localTimeOffset, 0, sizeof(gSaveBlock2Ptr->localTimeOffset));
+    InitTimeBasedEvents();
+#endif
 }
 
 static void ResetMiniGamesRecords(void)

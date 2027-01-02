@@ -10,6 +10,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_START_MAP`, `GAME_START_X`, `GAME_START_Y` | Where a new game begins. -1 for both is the middle of the map. |
 | `GAME_START_IN_TRUCK` | Whether the moving truck scene plays first |
 | `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
+| `GAME_USES_MACHINE_CLOCK` | Whether the game goes by the clock of the machine. A new game then starts the daily events itself, and resets the clock only if it does not work. In the other games a new game on an empty save resets the clock, and the story starts the daily events. |
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
 | `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
@@ -44,6 +45,7 @@ Some things differ from HeartGold and SoulSilver for now:
 
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
 - Of the seven siblings of the weekdays only Tuscany is here, because the others stand on maps that are not built. On Tuesdays she waits on Route 29, once the player has the first Badge. Her Shock Ribbon needs all seven.
+- The game goes by the clock of the machine, as on the DS, and a new game starts the daily events. Nothing in the game sets the time.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - In the catching lesson on Route 29, the friend's Marill is at level 5 and the wild Rattata at level 4. The public guides give no levels.
 - Professor Oak opens a new game with the picture that the engine already has, and the music of the scene is still Emerald's. Before him the game offers help with the controls and the adventure. That text is our own, because the originals describe the touch screen. Oak's first line follows the clock, and is the one of midday if the clock does not work.
