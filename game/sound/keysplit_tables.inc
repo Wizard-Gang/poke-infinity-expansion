@@ -33,3 +33,7 @@ keysplit tuba, 24
 keysplit french_horn, 36
 	split 0, 66
 	split 1, 108
+
+#ifdef HEARTGOLD
+.include "sound/johto_keysplit_tables.inc"
+#endif

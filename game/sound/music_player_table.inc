@@ -1,5 +1,9 @@
 	.equiv TRACK_SIZE, 0x50
+#ifdef HEARTGOLD
+	.equiv NUM_TRACKS_BGM, 14 @ The songs of Johto have up to 14 tracks.
+#else
 	.equiv NUM_TRACKS_BGM, 10
+#endif
 	.equiv NUM_TRACKS_SE1, 3
 	.equiv NUM_TRACKS_SE2, 9
 	.equiv NUM_TRACKS_SE3, 1

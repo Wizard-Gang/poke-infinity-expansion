@@ -380,6 +380,10 @@ DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
 DATA_ASM_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(DATA_ASM_BUILDDIR)/%.o,$(DATA_ASM_SRCS))
 
 MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
+# Only HeartGold / SoulSilver has the songs of Johto.
+ifneq ($(REGION_DEFINE),HEARTGOLD)
+  MID_SRCS := $(filter-out $(MID_SUBDIR)/mus_hg_%.mid,$(MID_SRCS))
+endif
 MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
 
 OBJS     := $(C_OBJS) $(C_ASM_OBJS) $(ASM_OBJS) $(DATA_ASM_OBJS) $(MID_OBJS)

@@ -6,6 +6,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "regions.h"
 #include "constants/cries.h"
 #include "constants/songs.h"
 #include "task.h"
@@ -36,6 +37,7 @@ extern struct ToneData gCryTable_Reverse[];
 static void Task_Fanfare(u8 taskId);
 static void CreateFanfareTask(void);
 static void RestoreBGMVolumeAfterPokemonCry(void);
+static u16 GetSongForRegion(u16 songNum);
 
 // The 1st argument in the table is the length of the fanfare, measured in frames. This is calculated by taking the duration of the midi file, multiplying by 59.72750056960583, and rounding up to the next nearest integer.
 static const struct Fanfare sFanfares[] = {
@@ -266,6 +268,7 @@ void FadeInNewBGM(u16 songNum, u8 speed)
         songNum = 0;
     if (songNum == MUS_NONE)
         songNum = 0;
+    songNum = GetSongForRegion(songNum);
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_BGM);
     m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0);
@@ -561,7 +564,7 @@ void PlayBGM(u16 songNum)
         songNum = 0;
     if (songNum == MUS_NONE)
         songNum = 0;
-    m4aSongNumStart(songNum);
+    m4aSongNumStart(GetSongForRegion(songNum));
 }
 
 void PlaySE(u16 songNum)
@@ -624,4 +627,43 @@ bool8 IsSpecialSEPlaying(void)
     if (!(gMPlayInfo_SE3.status & MUSICPLAYER_STATUS_TRACK))
         return FALSE;
     return TRUE;
+}
+
+// Themes that the whole engine shares, such as the one for a wild battle, and what Johto plays
+// instead. A place with a theme of its own names it in its map.json. A later part of Johto that
+// needs another theme adds its song and a row here.
+static const u16 sJohtoSongs[][2] =
+{
+    {MUS_POKE_CENTER,         MUS_HG_POKE_CENTER},
+    {MUS_POKE_MART,           MUS_HG_POKE_MART},
+    {MUS_GYM,                 MUS_HG_GYM},
+    {MUS_VS_WILD,             MUS_HG_VS_WILD},
+    {MUS_VS_TRAINER,          MUS_HG_VS_TRAINER},
+    {MUS_VS_GYM_LEADER,       MUS_HG_VS_GYM_LEADER},
+    {MUS_VS_RIVAL,            MUS_HG_VS_RIVAL},
+    {MUS_VICTORY_WILD,        MUS_HG_VICTORY_WILD},
+    {MUS_VICTORY_TRAINER,     MUS_HG_VICTORY_TRAINER},
+    {MUS_VICTORY_GYM_LEADER,  MUS_HG_VICTORY_GYM_LEADER},
+    {MUS_CAUGHT,              MUS_HG_CAUGHT},
+    {MUS_ENCOUNTER_MALE,      MUS_HG_ENCOUNTER_BOY_1},
+    {MUS_ENCOUNTER_COOL,      MUS_HG_ENCOUNTER_BOY_2},
+    {MUS_ENCOUNTER_FEMALE,    MUS_HG_ENCOUNTER_GIRL_1},
+    {MUS_ENCOUNTER_INTENSE,   MUS_HG_ENCOUNTER_SAGE}, // Only Sages have it so far.
+    {MUS_RG_ENCOUNTER_RIVAL,  MUS_HG_ENCOUNTER_RIVAL},
+    {MUS_RG_RIVAL_EXIT,       MUS_HG_RIVAL_EXIT},
+    {MUS_RG_FOLLOW_ME,        MUS_HG_FOLLOW_ME_1},
+    {MUS_RG_OAK,              MUS_HG_OAK},
+};
+
+static u16 GetSongForRegion(u16 songNum)
+{
+    if (GAME_REGION != REGION_JOHTO || GetCurrentRegion() != REGION_JOHTO)
+        return songNum;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sJohtoSongs); i++)
+    {
+        if (sJohtoSongs[i][0] == songNum)
+            return sJohtoSongs[i][1];
+    }
+    return songNum;
 }

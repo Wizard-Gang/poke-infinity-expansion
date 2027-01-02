@@ -2,7 +2,7 @@
   "id": "MAP_NEW_BARK_TOWN_ELMS_LAB_2F",
   "name": "NewBarkTown_ElmsLab_2F",
   "layout": "LAYOUT_NEW_BARK_TOWN_ELMS_LAB_2F",
-  "music": "MUS_BIRCH_LAB",
+  "music": "MUS_HG_ELM_LAB",
   "region": "REGION_JOHTO",
   "region_map_section": "MAPSEC_NEW_BARK_TOWN",
   "requires_flash": false,

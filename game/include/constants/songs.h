@@ -491,7 +491,11 @@
 #define MUS_RG_SLOW_PALLET          557 // MUS_RG_SLOWMASARA
 #define MUS_RG_TEACHY_TV_MENU       558 // MUS_RG_TVNOIZE
 
+#ifdef HEARTGOLD
+#define END_MUS                     MUS_HG_OAK
+#else
 #define END_MUS                     558
+#endif
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
@@ -546,6 +550,34 @@
 #define PH_NURSE_BLEND              607
 #define PH_NURSE_HELD               608
 #define PH_NURSE_SOLO               609
+
+// Songs of Johto. Only HeartGold / SoulSilver has them, so no other game may play them.
+#define MUS_HG_NEW_BARK             610
+#define MUS_HG_CHERRYGROVE          611
+#define MUS_HG_VIOLET               612
+#define MUS_HG_ROUTE29              613
+#define MUS_HG_ROUTE30              614
+#define MUS_HG_ELM_LAB              615
+#define MUS_HG_POKE_CENTER          616
+#define MUS_HG_POKE_MART            617
+#define MUS_HG_GYM                  618
+#define MUS_HG_SPROUT_TOWER         619
+#define MUS_HG_VS_WILD              620
+#define MUS_HG_VS_TRAINER           621
+#define MUS_HG_VS_GYM_LEADER        622
+#define MUS_HG_VS_RIVAL             623
+#define MUS_HG_VICTORY_WILD         624
+#define MUS_HG_VICTORY_TRAINER      625
+#define MUS_HG_VICTORY_GYM_LEADER   626
+#define MUS_HG_CAUGHT               627
+#define MUS_HG_ENCOUNTER_BOY_1      628
+#define MUS_HG_ENCOUNTER_BOY_2      629
+#define MUS_HG_ENCOUNTER_GIRL_1     630
+#define MUS_HG_ENCOUNTER_SAGE       631
+#define MUS_HG_ENCOUNTER_RIVAL      632
+#define MUS_HG_RIVAL_EXIT           633
+#define MUS_HG_FOLLOW_ME_1          634
+#define MUS_HG_OAK                  635
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -617,6 +617,10 @@ gSongTable::
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
 
+#ifdef HEARTGOLD
+.include "sound/johto_song_table.inc"
+#endif
+
 	.align 2
 dummy_song_header:
 	.byte 0, 0, 0, 0

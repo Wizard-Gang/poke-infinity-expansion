@@ -130,6 +130,12 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [larryturbo](https://www.deviantart.com/larryturbo)
 - [kidkatt](https://www.deviantart.com/kidkatt)
 
+### Music of Johto
+The songs and instruments of the HeartGold / SoulSilver build (`mus_hg_*.mid`, `game/sound/voicegroups/johto.inc`, the other `johto_*` sound files and their samples) are adapted from [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/tree/167aa6d537b109bb229c231ddce4616974c4da71).
+- Lead developer: LIL DILL
+- Developers: TixoRebel, InfiniteBacon42, Exclsior, Phantonomy, DaniRainbow, Resetes, Jozuno, leob0505, Skeletonkey36, MearaTheDigger and Grintoul
+- It builds on pokeemerald by pret, Modern Emerald by Resetes12 and pokeemerald-expansion by RHH, and names no separate author for its music.
+
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
 - [DS Style Gen VI Sprites](https://www.pokecommunity.com/showthread.php?t=314422)
