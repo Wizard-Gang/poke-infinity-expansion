@@ -7,6 +7,9 @@ Route29_OnTransition:
 	call_if_eq VAR_RESULT, MALE, Route29_EventScript_FriendIsLyra
 	call_if_eq VAR_RESULT, FEMALE, Route29_EventScript_FriendIsEthan
 	call_if_ne VAR_ROUTE29_STATE, 1, Route29_EventScript_HideFriend
+	call_if_unset FLAG_BADGE01_GET, Route29_EventScript_HideTuscany
+	callnative BufferJohtoWeekday
+	call_if_ne VAR_RESULT, WEEKDAY_TUE, Route29_EventScript_HideTuscany
 	end
 
 Route29_EventScript_FriendIsLyra:
@@ -20,6 +23,31 @@ Route29_EventScript_FriendIsEthan:
 Route29_EventScript_HideFriend:
 	setflag FLAG_TEMP_11
 	return
+
+Route29_EventScript_HideTuscany:
+	setflag FLAG_TEMP_13
+	return
+
+@ Tuesday can end while the player is on the route, so she looks at the day again.
+Route29_EventScript_Tuscany::
+	lock
+	faceplayer
+	callnative BufferJohtoWeekday
+	goto_if_ne VAR_RESULT, WEEKDAY_TUE, Route29_EventScript_TuesdayIsOver
+	goto_if_set FLAG_RECEIVED_TWISTED_SPOON_TUSCANY, Route29_EventScript_TuscanyGaveSpoon
+	msgbox Route29_Text_TuscanyOfTuesday, MSGBOX_DEFAULT
+	giveitem ITEM_TWISTED_SPOON
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TWISTED_SPOON_TUSCANY
+Route29_EventScript_TuscanyGaveSpoon:
+	msgbox Route29_Text_TwistedSpoon, MSGBOX_DEFAULT
+	release
+	end
+
+Route29_EventScript_TuesdayIsOver:
+	msgbox Route29_Text_TuesdayIsOver, MSGBOX_DEFAULT
+	release
+	end
 
 Route29_EventScript_TimeOfDay::
 	lock
@@ -229,6 +257,23 @@ Route29_EventScript_FriendLeads18:
 	applymovement LOCALID_ROUTE29_MARILL, Route29_Movement_MarillLeads18
 	applymovement LOCALID_PLAYER, Route29_Movement_PlayerFollows18
 	return
+
+Route29_Text_TuscanyOfTuesday:
+	.string "Please allow me to introduce myself.\n"
+	.string "I am Tuscany of Tuesday.\p"
+	.string "By way of introduction, please\n"
+	.string "accept this gift.$"
+
+Route29_Text_TwistedSpoon:
+	.string "Tuscany: Wouldn’t you agree that it\n"
+	.string "is most adorable?\p"
+	.string "It strengthens Psychic-type moves.\n"
+	.string "I am certain it will be of use.$"
+
+Route29_Text_TuesdayIsOver:
+	.string "Tuscany: Tuesday was over before\n"
+	.string "I even noticed…\p"
+	.string "I’ll see you again next Tuesday…$"
 
 Route29_Text_WaitsForDay:
 	.string "I’m waiting for Pokémon that appear\n"

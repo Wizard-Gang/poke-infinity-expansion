@@ -354,7 +354,10 @@
 #define FLAG_VIOLET_CITY_NPC_TRADE_COMPLETED                         (JOHTO_FLAGS_START + 0x155)
 #define FLAG_RECEIVED_TM51_VIOLET_CITY                               (JOHTO_FLAGS_START + 0x156)
 
-// 0x157 to 0x2FF are free.
+// The people of one weekday.
+#define FLAG_RECEIVED_TWISTED_SPOON_TUSCANY                          (JOHTO_FLAGS_START + 0x157)
+
+// 0x158 to 0x2FF are free.
 #define NUM_JOHTO_FLAGS 768 // Keep this a multiple of 8.
 
 #endif // GUARD_CONSTANTS_FLAGS_JOHTO_H

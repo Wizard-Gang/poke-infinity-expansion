@@ -5795,4 +5795,11 @@ void NameJohtoRival(struct ScriptContext *ctx)
     StringCopy(gSaveBlock1Ptr->rivalName, sDefaultName);
     DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
+
+// Johto's people of one weekday. A new special would move the numbers of every game's table.
+void BufferJohtoWeekday(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1);
+    gSpecialVar_Result = GetDayOfWeek();
+}
 #endif
