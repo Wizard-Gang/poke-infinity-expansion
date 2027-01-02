@@ -91,6 +91,7 @@ This part is original. Nothing in it is converted from Diamond, Pearl or Platinu
 
 - The maps use Hoenn's outdoor tiles, and the rooms use layouts from Sandgem Town and Twinleaf Town.
 - Copperwick and Tollgate Road have different second tilesets. Within seven rows of their border, both use tiles of the first one only, because the engine draws a neighbor with the tiles of the current map.
+- A woodcutter lets nobody onto the road east of Fernhollow before the Frond Badge, so the Gyms are played in order.
 - East of Fernhollow a strip of forest joins it to Windrow Pass. It uses tiles of the first tileset only, for the same reason.
 - The state of the story is `VAR_FERNHOLLOW_STATE`. People who come and go with it are hidden by temporary flags that each map sets when the player arrives.
 - In the Gym, each Chingling wakes one kind of cocoon and lets the two others fall asleep. The ledge always leads back to the entrance, and the cocoons sleep again when the player returns.

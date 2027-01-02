@@ -63,7 +63,7 @@ Numbers count from `RESERVED_VARS_START` (16720). 640 are reserved (0-639) since
 | Offsets | Owner | Checked |
 | --- | --- | --- |
 | 0-159 | Johto | Confirmed; 0-150 and 153-156 named. 143-144 hold the Apricorn trees that were picked today, and 145-150 Mom's savings and gifts. The name at 156 is the start of four variables, 156-159 |
-| 160-319 | Sinnoh | Confirmed; 160-315 used. The base already has 160-171, the first story states and the errand in Copperwick, and 176-177. 176-181 belong to Hushwood and Fernhollow. It also has 182 of the range 182-187 for Windrow Pass to Larkspire. 194-199 belong to Gullwater, Mistfen and Stillwater, and the base has 194-195 |
+| 160-319 | Sinnoh | Confirmed; 160-315 used. The base already has 160-172, the first story states and the errand and the Gym in Copperwick, and 176-177. 176-181 belong to Hushwood and Fernhollow. It also has 182 of the range 182-187 for Windrow Pass to Larkspire. 194-199 belong to Gullwater, Mistfen and Stillwater, and the base has 194-195 |
 | 320-479 | Unova | Confirmed; all used |
 | 480-639 | Free | Confirmed; 480-511 were held for Sinnoh in notes only and no code uses them, so #223 released them |
 

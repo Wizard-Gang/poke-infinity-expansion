@@ -13,7 +13,13 @@ Copperwick_Foundry_EventScript_Maren::
 	end
 
 Copperwick_Foundry_EventScript_MarenThanks:
+	goto_if_set FLAG_SINNOH_BADGE01_GET, Copperwick_Foundry_EventScript_MarenRope
 	msgbox Copperwick_Foundry_Text_MarenThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Copperwick_Foundry_EventScript_MarenRope:
+	msgbox Copperwick_Foundry_Text_MarenRope, MSGBOX_DEFAULT
 	release
 	end
 
@@ -87,6 +93,16 @@ Copperwick_Foundry_Text_BellRings:
 Copperwick_Foundry_Text_MarenThanks:
 	.string "Maren: I listen for the bell at noon\n"
 	.string "and think of you, {PLAYER}.$"
+
+Copperwick_Foundry_Text_MarenRope:
+	.string "Maren: Garrick showed me the rope.\n"
+	.string "Who would want to silence a bell?\p"
+	.string "There was somebody in gray by the\n"
+	.string "cart that day. I said hello.\p"
+	.string "They only put a finger to their\n"
+	.string "lips.\p"
+	.string "I’ve told Pip that it wasn’t his\n"
+	.string "knot. He still practices.$"
 
 Copperwick_Foundry_Text_PipSorry:
 	.string "Pip: I tied the knot on that cart.\n"
