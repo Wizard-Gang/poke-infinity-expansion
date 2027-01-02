@@ -43,6 +43,7 @@ One game never loads the save of another. The cartridge ID in the save is what t
 Some things differ from HeartGold and SoulSilver for now:
 
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
+- Of the seven siblings of the weekdays only Tuscany is here, because the others stand on maps that are not built. On Tuesdays she waits on Route 29, once the player has the first Badge. Her Shock Ribbon needs all seven.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
