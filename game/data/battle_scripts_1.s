@@ -1582,6 +1582,12 @@ BattleScript_LocalBattleWonReward::
 	getmoneyreward
 	printstring STRINGID_PLAYERGOTMONEY
 	waitmessage B_WAIT_TIME_LONG
+#if IS_HGSS
+	callnative BS_JumpIfNothingSentToMom
+	.4byte BattleScript_PayDayMoneyAndPickUpItems
+	printstring STRINGID_TRAINERSLIDE
+	waitmessage B_WAIT_TIME_LONG
+#endif
 BattleScript_PayDayMoneyAndPickUpItems::
 	givepaydaymoney
 	pickup
