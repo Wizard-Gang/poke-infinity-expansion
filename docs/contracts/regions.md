@@ -47,6 +47,8 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
+Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.
+
 ## The Sinnoh build
 
 `make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. It has no Sinnoh content yet. A new game starts in `SinnohTestRoom`, a made-up room on a layout that Emerald already has, and fainting leads back there. It uses Emerald's numbers for flags, variables and trainers until Sinnoh's claims arrive. Remove the room and its respawn point when Sinnoh has its own first map.
