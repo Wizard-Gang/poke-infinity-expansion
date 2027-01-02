@@ -206,13 +206,19 @@ static u32 WidestLine(const u8 *text)
 
 TEST("A new Johto game suggests Ethan for a boy and Lyra for a girl")
 {
-    gSaveBlock2Ptr->playerGender = FEMALE;
-    NewGameBirchSpeech_SetDefaultPlayerName(0);
-    EXPECT_EQ(StringCompare(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Lyra")), 0);
+    // The bytes after the name are 0 and the last one ends the string.
+    static const u8 lyra[PLAYER_NAME_LENGTH] = _("Lyra"), ethan[PLAYER_NAME_LENGTH] = _("Ethan");
+    u32 gender;
 
-    gSaveBlock2Ptr->playerGender = MALE;
+    PARAMETRIZE { gender = FEMALE; }
+    PARAMETRIZE { gender = MALE; }
+
+    memset(gSaveBlock2Ptr->playerName, 0x55, sizeof(gSaveBlock2Ptr->playerName));
+    gSaveBlock2Ptr->playerGender = gender;
     NewGameBirchSpeech_SetDefaultPlayerName(0);
-    EXPECT_EQ(StringCompare(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Ethan")), 0);
+    EXPECT_EQ(memcmp(gSaveBlock2Ptr->playerName, gender == MALE ? ethan : lyra, PLAYER_NAME_LENGTH), 0);
+    EXPECT_EQ(gSaveBlock2Ptr->playerName[PLAYER_NAME_LENGTH], EOS);
+    gSaveBlock2Ptr->playerGender = MALE;
 }
 
 TEST("Every line of Professor Oak's speech fits in its box with the widest name")

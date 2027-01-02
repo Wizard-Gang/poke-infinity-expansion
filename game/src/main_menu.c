@@ -478,8 +478,11 @@ static const struct MenuAction sMenuActions_Gender[] = {
 };
 
 #if IS_HGSS
-static const u8 *const sMalePresetNames[] = { COMPOUND_STRING("Ethan") };
-static const u8 *const sFemalePresetNames[] = { COMPOUND_STRING("Lyra") };
+// Whoever sets the name copies PLAYER_NAME_LENGTH bytes, past the end of a short name.
+static const u8 sEthan[PLAYER_NAME_LENGTH] = _("Ethan");
+static const u8 sLyra[PLAYER_NAME_LENGTH] = _("Lyra");
+static const u8 *const sMalePresetNames[] = { sEthan };
+static const u8 *const sFemalePresetNames[] = { sLyra };
 #else
 static const u8 *const sMalePresetNames[] = {
     COMPOUND_STRING("STU"),
