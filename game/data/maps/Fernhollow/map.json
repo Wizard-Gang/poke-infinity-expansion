@@ -1,0 +1,166 @@
+{
+  "id": "MAP_FERNHOLLOW",
+  "name": "Fernhollow",
+  "layout": "LAYOUT_FERNHOLLOW",
+  "music": "MUS_FORTREE",
+  "region": "REGION_SINNOH",
+  "region_map_section": "MAPSEC_FERNHOLLOW",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HUSHWOOD",
+      "offset": -4,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_WINDROW_PASS",
+      "offset": -10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_FERNHOLLOW_GYM_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 19,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Fernhollow_EventScript_GymGuard",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_FERNHOLLOW_GARDENER",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 8,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Fernhollow_EventScript_Gardener",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FERNHOLLOW_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 22,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Fernhollow_EventScript_Boy",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FERNHOLLOW_WOODCUTTER",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 31,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Fernhollow_EventScript_Woodcutter",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_FERNHOLLOW_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_FERNHOLLOW_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_FERNHOLLOW_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_FERNHOLLOW_BELFRY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_FERNHOLLOW_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Fernhollow_EventScript_TownSign"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Fernhollow_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Fernhollow_EventScript_BelfrySign"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Fernhollow_EventScript_HouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    }
+  ]
+}

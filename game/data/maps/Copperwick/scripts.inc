@@ -1,5 +1,15 @@
 Copperwick_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Copperwick_OnTransition
 	.byte 0
+
+@ The two road workers leave once the player has the Chime Badge.
+Copperwick_OnTransition::
+	call_if_set FLAG_SINNOH_BADGE01_GET, Copperwick_EventScript_OpenNorthRoad
+	end
+
+Copperwick_EventScript_OpenNorthRoad:
+	setflag FLAG_TEMP_11
+	return
 
 Copperwick_EventScript_Gardener::
 	lock
@@ -43,6 +53,18 @@ Copperwick_EventScript_RouteSign::
 	msgbox Copperwick_Text_RouteSign, MSGBOX_SIGN
 	end
 
+Copperwick_EventScript_NorthSign::
+	msgbox Copperwick_Text_NorthSign, MSGBOX_SIGN
+	end
+
+Copperwick_EventScript_RoadKit::
+	msgbox Copperwick_Text_RoadKit, MSGBOX_NPC
+	end
+
+Copperwick_EventScript_RoadJody::
+	msgbox Copperwick_Text_RoadJody, MSGBOX_NPC
+	end
+
 Copperwick_EventScript_HouseSign::
 	msgbox Copperwick_Text_HouseSign, MSGBOX_SIGN
 	end
@@ -82,6 +104,21 @@ Copperwick_Text_FoundrySign:
 Copperwick_Text_RouteSign:
 	.string "South: Briar Lane\n"
 	.string "Mind the thorns!$"
+
+Copperwick_Text_NorthSign:
+	.string "North: Tollgate Road$"
+
+Copperwick_Text_RoadKit:
+	.string "We’re raking Tollgate Road, so it’s\n"
+	.string "closed to beginners today.\p"
+	.string "Garrick’s Chime Badge tells us that\n"
+	.string "you can look after yourself.$"
+
+Copperwick_Text_RoadJody:
+	.string "Past the old tollgate the wood\n"
+	.string "begins, and it’s easy to get lost.\p"
+	.string "Win the Chime Badge first, and\n"
+	.string "we’ll let you through.$"
 
 Copperwick_Text_HouseSign:
 	.string "A note is pinned to the sign.\p"

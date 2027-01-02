@@ -10130,9 +10130,53 @@
       "layout_version": "sinnoh"
     },
     {
+      "id": "LAYOUT_TOLLGATE_ROAD",
+      "name": "TollgateRoad_Layout",
+      "width": 28,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/TollgateRoad/border.bin",
+      "blockdata_filepath": "data/layouts/TollgateRoad/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_HUSHWOOD",
+      "name": "Hushwood_Layout",
+      "width": 44,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Hushwood/border.bin",
+      "blockdata_filepath": "data/layouts/Hushwood/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_FERNHOLLOW",
+      "name": "Fernhollow_Layout",
+      "width": 40,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Fernhollow/border.bin",
+      "blockdata_filepath": "data/layouts/Fernhollow/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_FERNHOLLOW_GYM",
+      "name": "Fernhollow_Gym_Layout",
+      "width": 21,
+      "height": 29,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Fernhollow_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Fernhollow_Gym/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
       "id": "LAYOUT_WINDROW_PASS",
       "name": "WindrowPass_Layout",
-      "width": 52,
+      "width": 60,
       "height": 40,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Fallarbor",

@@ -63,9 +63,9 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 `make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Parcel that Barry's mother hands over. That part covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town and their buildings. The way to Route 219 stays closed. Where the originals differ, this part follows Platinum.
 
-North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Barry takes the Parcel there after a second battle, and Garrick leads the Steel Gym and gives the Chime Badge. Sinnoh's eight Badges have flags of their own, while the Trainer Card still shows the pictures of Hoenn's. Copperwick has no way on yet.
+North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Barry takes the Parcel there after a second battle, and Garrick leads the Steel Gym and gives the Chime Badge. Sinnoh's eight Badges have flags of their own, while the Trainer Card still shows the pictures of Hoenn's. With that Badge, two road workers open the way north to Tollgate Road.
 
-Windrow Pass, Windrow Tunnel and Larkspire are the third part of the original region: a mountain path, a cave with the Hush in a side hall, and a town whose bell guides flying Pokémon home. The Gym opens once the bell rings again. Its arrows carry the player from floor to floor, and two switches turn them around. Ansel gives the Updraft Badge there. The ways to Fernhollow and Saltmere stay closed until those maps arrive, so nobody can walk to this part yet. Its maps use tiles of Hoenn, and only the bell tower is drawn for it. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+Windrow Pass, Windrow Tunnel and Larkspire are the third part of the original region: a mountain path, a cave with the Hush in a side hall, and a town whose bell guides flying Pokémon home. The Gym opens once the bell rings again. Its arrows carry the player from floor to floor, and two switches turn them around. Ansel gives the Updraft Badge there. The way south to Saltmere stays closed until that map arrives. Its maps use tiles of Hoenn, and only the bell tower is drawn for it. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
 
 The maps, texts and scenes up to Sandgem Town come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
 
@@ -84,6 +84,16 @@ Some things in that part differ from Platinum for now:
 - The encounter rate in the grass is 20 where Platinum has 30. Platinum turns away 60% of the tries first, so its 30 means a battle on about 12% of the steps. This engine has no such rule, and its 20 means about 11%. 30 would mean about 17%.
 
 The trainers' teams are in `game/src/data/trainers_sinnoh.party`, which only this build includes.
+
+### Tollgate Road, Hushwood and Fernhollow
+
+This part is original. Nothing in it is converted from Diamond, Pearl or Platinum. Tollgate Road leads north through Hushwood to Fernhollow, whose Dusk Bell used to call people home through the wood. A group called the Hush has taken its clapper. The player wins it back in Hushwood, Alder rings the bell, and the Gym opens. Its Leader Tamsin uses Bug types and gives the Frond Badge.
+
+- The maps use Hoenn's outdoor tiles, and the rooms use layouts from Sandgem Town and Twinleaf Town.
+- Copperwick and Tollgate Road have different second tilesets. Within seven rows of their border, both use tiles of the first one only, because the engine draws a neighbor with the tiles of the current map.
+- East of Fernhollow a strip of forest joins it to Windrow Pass. It uses tiles of the first tileset only, for the same reason.
+- The state of the story is `VAR_FERNHOLLOW_STATE`. People who come and go with it are hidden by temporary flags that each map sets when the player arrives.
+- In the Gym, each Chingling wakes one kind of cocoon and lets the two others fall asleep. The ledge always leads back to the entrance, and the cocoons sleep again when the player returns.
 
 ## Adding a game
 

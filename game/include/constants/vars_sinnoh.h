@@ -33,4 +33,11 @@
 // 0: the bell has no clapper, 1: Ansel told the player about it, 2: the bell rings and the Gym is open
 #define VAR_LARKSPIRE_STATE            (SINNOH_VARS_START + 22)
 
+// 176 to 181 belong to Hushwood and Fernhollow.
+// 0: nobody has asked for the clapper of the Dusk Bell, 1: Alder has, and the Hush wait in the hollow,
+// 2: the player has the clapper, 3: the bell rings and the Gym is open
+#define VAR_FERNHOLLOW_STATE           (SINNOH_VARS_START + 16)
+// 0: one of the Hush waits at the way to Fernhollow, 1: the player has won against them
+#define VAR_HUSHWOOD_STATE             (SINNOH_VARS_START + 17)
+
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H

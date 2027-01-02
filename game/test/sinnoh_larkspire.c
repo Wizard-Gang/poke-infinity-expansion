@@ -178,9 +178,70 @@ TEST("This build has the sprite of everybody from Windrow Pass to Larkspire")
     }
 }
 
-TEST("The ways to Fernhollow and Saltmere stay closed")
+static u32 Tile(const struct MapLayout *layout, s32 x, s32 y)
 {
-    for (u32 i = 0; i < ARRAY_COUNT(sMaps); i++)
+    return layout->map[y * layout->width + x];
+}
+
+static const struct MapConnection *Way(u32 map, u32 direction)
+{
+    const struct MapConnections *ways = Map(map)->connections;
+
+    for (u32 i = 0; ways != NULL && i < ways->count; i++)
+    {
+        if (ways->connections[i].direction == direction)
+            return &ways->connections[i];
+    }
+    return NULL;
+}
+
+TEST("The road joins Fernhollow and Windrow Pass in both directions, on every open tile")
+{
+    const struct MapConnection *east = Way(MAP_FERNHOLLOW, CONNECTION_EAST), *west = Way(MAP_WINDROW_PASS, CONNECTION_WEST);
+    const struct MapLayout *town = Map(MAP_FERNHOLLOW)->mapLayout, *pass = Map(MAP_WINDROW_PASS)->mapLayout;
+    u32 open = 0;
+
+    EXPECT(east != NULL && west != NULL);
+    EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(east->mapGroup, east->mapNum), Map(MAP_WINDROW_PASS));
+    EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(west->mapGroup, west->mapNum), Map(MAP_FERNHOLLOW));
+    EXPECT_EQ(east->offset, -west->offset);
+    for (s32 y = 0; y < pass->height; y++)
+    {
+        s32 townY = y - west->offset;
+        bool32 passOpen = UNPACK_COLLISION(Tile(pass, 0, y)) == 0;
+        bool32 townOpen = townY >= 0 && townY < town->height && UNPACK_COLLISION(Tile(town, town->width - 1, townY)) == 0;
+
+        EXPECT_EQ(passOpen, townOpen);
+        if (passOpen)
+        {
+            EXPECT_EQ(UNPACK_ELEVATION(Tile(pass, 0, y)), UNPACK_ELEVATION(Tile(town, town->width - 1, townY)));
+            open++;
+        }
+    }
+    EXPECT_EQ(open, 4);
+}
+
+// The engine draws a neighbor with the second tileset of the current map.
+TEST("Fernhollow and Windrow Pass show each other only tiles that both have")
+{
+    const struct MapLayout *town = Map(MAP_FERNHOLLOW)->mapLayout, *pass = Map(MAP_WINDROW_PASS)->mapLayout;
+
+    EXPECT_EQ(town->primaryTileset, pass->primaryTileset);
+    for (s32 x = 0; x < MAP_OFFSET; x++)
+    {
+        for (s32 y = 0; y < town->height; y++)
+            EXPECT_LT(UNPACK_METATILE(Tile(town, town->width - 1 - x, y)), NUM_METATILES_IN_PRIMARY);
+    }
+    for (s32 x = 0; x < MAP_OFFSET + 1; x++)
+    {
+        for (s32 y = 0; y < pass->height; y++)
+            EXPECT_LT(UNPACK_METATILE(Tile(pass, x, y)), NUM_METATILES_IN_PRIMARY);
+    }
+}
+
+TEST("The way from Larkspire to Saltmere stays closed")
+{
+    for (u32 i = 1; i < ARRAY_COUNT(sMaps); i++)
         EXPECT(Map(sMaps[i])->connections == NULL || Map(sMaps[i])->connections->count == 0);
 }
 
@@ -215,6 +276,8 @@ TEST("No place from Windrow Pass to Larkspire traps the player, and every door, 
     Walk(back, TRUE);
     for (s32 i = 0; i < size; i++)
         EXPECT(!reached[i] || back[i]);
+    if (map == MAP_WINDROW_PASS) // The way to Fernhollow
+        EXPECT(reached[26 * width]);
     for (u32 i = 0; i < gMapHeader.events->warpCount; i++)
     {
         const struct WarpEvent *warp = &gMapHeader.events->warps[i];
