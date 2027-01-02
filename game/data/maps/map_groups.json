@@ -1214,7 +1214,10 @@
     "VerityLakefront",
     "SandgemTown",
     "BriarLane",
-    "Copperwick"
+    "Copperwick",
+    "TollgateRoad",
+    "Hushwood",
+    "Fernhollow"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1233,6 +1236,11 @@
     "Copperwick_Mart",
     "Copperwick_Foundry",
     "Copperwick_House",
-    "Copperwick_Gym"
+    "Copperwick_Gym",
+    "Fernhollow_PokemonCenter_1F",
+    "Fernhollow_Mart",
+    "Fernhollow_Gym",
+    "Fernhollow_Belfry",
+    "Fernhollow_House"
   ]
 }

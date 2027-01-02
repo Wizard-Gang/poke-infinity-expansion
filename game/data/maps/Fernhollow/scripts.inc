@@ -1,0 +1,111 @@
+Fernhollow_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Fernhollow_OnTransition
+	.byte 0
+
+Fernhollow_OnTransition:
+	call_if_ge VAR_FERNHOLLOW_STATE, 3, Fernhollow_EventScript_OpenGym
+	end
+
+Fernhollow_EventScript_OpenGym:
+	setflag FLAG_TEMP_11
+	return
+
+Fernhollow_EventScript_GymGuard::
+	msgbox Fernhollow_Text_GymGuard, MSGBOX_NPC
+	end
+
+Fernhollow_EventScript_Gardener::
+	lock
+	faceplayer
+	goto_if_ge VAR_FERNHOLLOW_STATE, 3, Fernhollow_EventScript_GardenerBell
+	msgbox Fernhollow_Text_GardenerQuiet, MSGBOX_DEFAULT
+	release
+	end
+
+Fernhollow_EventScript_GardenerBell:
+	msgbox Fernhollow_Text_GardenerBell, MSGBOX_DEFAULT
+	release
+	end
+
+Fernhollow_EventScript_Boy::
+	lock
+	faceplayer
+	goto_if_ge VAR_FERNHOLLOW_STATE, 3, Fernhollow_EventScript_BoyBell
+	msgbox Fernhollow_Text_BoyQuiet, MSGBOX_DEFAULT
+	release
+	end
+
+Fernhollow_EventScript_BoyBell:
+	msgbox Fernhollow_Text_BoyBell, MSGBOX_DEFAULT
+	release
+	end
+
+Fernhollow_EventScript_Woodcutter::
+	msgbox Fernhollow_Text_Woodcutter, MSGBOX_NPC
+	end
+
+Fernhollow_EventScript_TownSign::
+	msgbox Fernhollow_Text_TownSign, MSGBOX_SIGN
+	end
+
+Fernhollow_EventScript_GymSign::
+	msgbox Fernhollow_Text_GymSign, MSGBOX_SIGN
+	end
+
+Fernhollow_EventScript_BelfrySign::
+	msgbox Fernhollow_Text_BelfrySign, MSGBOX_SIGN
+	end
+
+Fernhollow_EventScript_HouseSign::
+	msgbox Fernhollow_Text_HouseSign, MSGBOX_SIGN
+	end
+
+Fernhollow_Text_GymGuard:
+	.string "The Gym is closed. Tamsin went into\n"
+	.string "Hushwood to look for a missing\l"
+	.string "child.\p"
+	.string "Alder up in the belfry knows more.$"
+
+Fernhollow_Text_GardenerQuiet:
+	.string "The ferns here used to open when the\n"
+	.string "Dusk Bell rang.\p"
+	.string "They’ve been closed for days, the\n"
+	.string "poor things.$"
+
+Fernhollow_Text_GardenerBell:
+	.string "Look at them! Every single fern is\n"
+	.string "open again.$"
+
+Fernhollow_Text_BoyQuiet:
+	.string "My brother went to pick berries and\n"
+	.string "came back a day later!\p"
+	.string "He says he walked past the same tree\n"
+	.string "nine times.$"
+
+Fernhollow_Text_BoyBell:
+	.string "Everybody’s home! Even the man who\n"
+	.string "has been lost for three days!$"
+
+Fernhollow_Text_Woodcutter:
+	.string "The road east goes to Larkspire, but\n"
+	.string "a tree has come down across it.\p"
+	.string "It’ll take me a while. It’s a very\n"
+	.string "big tree, and I have a very small\l"
+	.string "axe.$"
+
+Fernhollow_Text_TownSign:
+	.string "Fernhollow\p"
+	.string "The town that calls you home$"
+
+Fernhollow_Text_GymSign:
+	.string "Fernhollow Pokémon Gym\p"
+	.string "Leader: Tamsin\p"
+	.string "Listen first, then step!$"
+
+Fernhollow_Text_BelfrySign:
+	.string "Belfry of the Dusk Bell\p"
+	.string "Rung every evening for all who are\n"
+	.string "still in the wood$"
+
+Fernhollow_Text_HouseSign:
+	.string "The mapmaker’s house$"
