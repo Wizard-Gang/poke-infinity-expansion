@@ -1229,6 +1229,9 @@ EventScript_AfterWhiteOutHealMsg::
 	return
 
 EventScript_AfterWhiteOutMomHeal::
+.if IS_DPPT
+	goto Sinnoh_EventScript_AfterWhiteOutMomHeal
+.endif
 	lockall
 	textcolor NPC_TEXT_COLOR_FEMALE
 	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_WalkInPlaceFasterDown
