@@ -48,7 +48,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
 - Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
 - The Vs. Recorder and its scene are missing.
-- Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys no gifts yet and cannot be called about it.
+- Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys gifts from it, which a delivery man hands over in the Poké Marts while some wait. Five of a Berry are always of one kind. She does not call about them, and mentions them at home.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
 - The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. Players read it in the Pokégear, once the Guide Gent has given them the Map Card, and on the area page of the Pokédex. The Pokégear has no other screen yet, and the PokéNav is not in this build's menu.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
