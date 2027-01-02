@@ -10,6 +10,9 @@ void SetTrainerId(u32 trainerId, u8 *dst);
 u32 GetTrainerId(u8 *trainerId);
 void CopyTrainerId(u8 *dst, u8 *src);
 void NewGameInitData(void);
+#if GAME_USES_MACHINE_CLOCK
+bool32 NewGameResetsClock(u16 errors);
+#endif
 void ResetMenuAndMonGlobals(void);
 void Sav2_ClearSetDefault(void);
 
