@@ -1,5 +1,10 @@
 CherrygroveCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CherrygroveCity_OnTransition
 	.byte 0
+
+CherrygroveCity_OnTransition:
+	setflag FLAG_TEMP_11 @ The rival only comes for his scene.
+	end
 
 CherrygroveCity_EventScript_GuideGent::
 	lockall
@@ -154,6 +159,66 @@ CherrygroveCity_EventScript_CitySign::
 CherrygroveCity_EventScript_GentsHouseSign::
 	msgbox CherrygroveCity_Text_GentsHouseSign, MSGBOX_SIGN
 	end
+
+CherrygroveCity_EventScript_Rival::
+	lockall
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_PlayerNotices
+	waitmovement 0
+	playbgm MUS_RG_ENCOUNTER_RIVAL, FALSE
+	getplayerxy VAR_0x8004, VAR_0x8005
+	setobjectxyperm LOCALID_CHERRYGROVE_CITY_RIVAL, 71, VAR_0x8005
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_CHERRYGROVE_CITY_RIVAL
+	applymovement LOCALID_CHERRYGROVE_CITY_RIVAL, CherrygroveCity_Movement_RivalComes
+	waitmovement 0
+	msgbox CherrygroveCity_Text_RivalIntro, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_STARTER_MON, 0, CherrygroveCity_EventScript_RivalCyndaquil
+	call_if_eq VAR_STARTER_MON, 1, CherrygroveCity_EventScript_RivalTotodile
+	call_if_eq VAR_STARTER_MON, 2, CherrygroveCity_EventScript_RivalChikorita
+	@ The story goes on after a defeat too.
+	setvar VAR_CHERRYGROVE_CITY_STATE, 4
+	playbgm MUS_RG_RIVAL_EXIT, FALSE
+	msgbox CherrygroveCity_Text_RivalGreatest, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SLIDING_DOOR
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 14, CherrygroveCity_EventScript_RivalPushesDown
+	call_if_ne VAR_0x8005, 14, CherrygroveCity_EventScript_RivalPushesUp
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_CHERRYGROVE_CITY_RIVAL
+	msgbox CherrygroveCity_Text_RivalTrainerCard, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CHERRYGROVE_CITY_RIVAL, CherrygroveCity_Movement_RivalLeaves
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_PlayerLooksAfterRival
+	waitmovement LOCALID_CHERRYGROVE_CITY_RIVAL
+	waitmovement LOCALID_PLAYER
+	removeobject LOCALID_CHERRYGROVE_CITY_RIVAL
+	fadedefaultbgm
+	releaseall
+	end
+
+CherrygroveCity_EventScript_RivalCyndaquil:
+	trainerbattle_earlyrival TRAINER_JOHTO_RIVAL_CYNDAQUIL, RIVAL_BATTLE_HEAL_AFTER, CherrygroveCity_Text_RivalDefeat, CherrygroveCity_Text_RivalVictory
+	return
+
+CherrygroveCity_EventScript_RivalTotodile:
+	trainerbattle_earlyrival TRAINER_JOHTO_RIVAL_TOTODILE, RIVAL_BATTLE_HEAL_AFTER, CherrygroveCity_Text_RivalDefeat, CherrygroveCity_Text_RivalVictory
+	return
+
+CherrygroveCity_EventScript_RivalChikorita:
+	trainerbattle_earlyrival TRAINER_JOHTO_RIVAL_CHIKORITA, RIVAL_BATTLE_HEAL_AFTER, CherrygroveCity_Text_RivalDefeat, CherrygroveCity_Text_RivalVictory
+	return
+
+CherrygroveCity_EventScript_RivalPushesDown:
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_PushedDown
+	applymovement LOCALID_CHERRYGROVE_CITY_RIVAL, CherrygroveCity_Movement_RivalPassesAbove
+	return
+
+CherrygroveCity_EventScript_RivalPushesUp:
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_PushedUp
+	applymovement LOCALID_CHERRYGROVE_CITY_RIVAL, CherrygroveCity_Movement_RivalPassesBelow
+	return
 
 CherrygroveCity_Movement_GentNotices:
 	emote_exclamation_mark
@@ -656,3 +721,125 @@ CherrygroveCity_Text_CitySign:
 CherrygroveCity_Text_GentsHouseSign:
 	.string "Guide Gent’s House\n"
 	.string "Full-of-Energy, High-Speed Old Man$"
+
+CherrygroveCity_Movement_PlayerNotices:
+	emote_exclamation_mark
+	step_end
+
+CherrygroveCity_Movement_RivalComes:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+CherrygroveCity_Movement_PushedDown:
+	face_up
+	lock_facing_direction
+	walk_fast_down
+	unlock_facing_direction
+	step_end
+
+CherrygroveCity_Movement_PushedUp:
+	face_down
+	lock_facing_direction
+	walk_fast_up
+	unlock_facing_direction
+	step_end
+
+CherrygroveCity_Movement_RivalPassesAbove:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	emote_exclamation_mark
+	walk_in_place_fast_down
+	delay_16
+	walk_in_place_fast_up
+	delay_16
+	walk_in_place_fast_down
+	delay_16
+	walk_in_place_right
+	delay_16
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_in_place_down
+	step_end
+
+CherrygroveCity_Movement_RivalPassesBelow:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	emote_exclamation_mark
+	walk_in_place_fast_down
+	delay_16
+	walk_in_place_fast_up
+	delay_16
+	walk_in_place_fast_down
+	delay_16
+	walk_in_place_right
+	delay_16
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_in_place_up
+	step_end
+
+CherrygroveCity_Movement_RivalLeaves:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+CherrygroveCity_Movement_PlayerLooksAfterRival:
+	delay_16
+	delay_16
+	walk_in_place_left
+	step_end
+
+CherrygroveCity_Text_RivalIntro:
+	.string "...\p"
+	.string "You got a Pokémon at the Lab. What a\n"
+	.string "waste.\p"
+	.string "That’s a Pokémon that’s too good for a\n"
+	.string "wimp like you.\p"
+	.string "... Don’t you get what I’m saying?\p"
+	.string "Well, I too have a good Pokémon. I’ll\n"
+	.string "show you what I mean!$"
+
+CherrygroveCity_Text_RivalDefeat:
+	.string "...Humph! Are you happy you won?$"
+
+CherrygroveCity_Text_RivalVictory:
+	.string "...Humph! That was a waste of time.$"
+
+CherrygroveCity_Text_RivalGreatest:
+	.string "...\p"
+	.string "Do you want to know who I am? ...\p"
+	.string "I’m going to be the world’s greatest\n"
+	.string "Pokémon Trainer.$"
+
+CherrygroveCity_Text_RivalTrainerCard:
+	.string "Give it back! That’s my Trainer Card!\p"
+	.string "Oh no! You saw my name...$"

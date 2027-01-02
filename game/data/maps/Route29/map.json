@@ -116,6 +116,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_POTION",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE29_POTION"
+    },
+    {
+      "local_id": "LOCALID_ROUTE29_FRIEND",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 85,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_ROUTE29_MARILL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MARILL)",
+      "x": 84,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
@@ -134,7 +162,71 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 90,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_ROUTE29_STATE",
+      "var_value": "1",
+      "script": "Route29_EventScript_CatchingLesson"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

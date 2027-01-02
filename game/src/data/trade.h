@@ -1175,7 +1175,25 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
-    }
+    },
+#if IS_HGSS
+    [INGAME_TRADE_ONIX] =
+    {
+        .nickname = _("Rocky"),
+        .species = SPECIES_ONIX,
+        .ivs = {20, 20, 20, 20, 20, 20},
+        .abilityNum = 0,
+        .otId = 48926,
+        .conditions = {5, 5, 5, 5, 30},
+        .personality = 0x1f2e3d4c,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("Kyle"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_BELLSPROUT
+    },
+#endif
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

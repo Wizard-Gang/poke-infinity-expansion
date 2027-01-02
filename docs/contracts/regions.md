@@ -12,6 +12,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_START_HEAL` | Where the player wakes after fainting until a script sets another place. `HEAL_LOCATION_NONE` when a script in the first map sets it. |
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
+| `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 
@@ -21,7 +22,7 @@ Other parts of a region already have one source. Do not copy them into the descr
 | Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
 | Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
 | Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. |
-| Wild Pokémon | The guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py` |
+| Wild Pokémon | `game/src/data/wild_encounters.json`, and the guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py`. A label that ends in `_Morning`, `_Day`, `_Evening` or `_Night` is the table for that time. A map without an evening table uses the day's, and any other missing time uses the morning's. A label without a time counts as the morning's. |
 | Trainers, flags, variables and items | [Shared identifiers](../../game/docs/contracts/id-registry.md), checked by `tools/checks/identifiers.mjs` |
 | Site profile, slot and cartridge ID | [targets.json](targets.json) and `platform/profiles` |
 
@@ -35,7 +36,15 @@ One game never loads the save of another. The cartridge ID in the save is what t
 
 ## The HeartGold / SoulSilver build
 
-`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The first part ends in Cherrygrove City. It covers New Bark Town, Route 29, Cherrygrove City and their buildings. The ways to Routes 27, 30 and 46 stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
+`make -C game heartgold` builds HeartGold and SoulSilver as one unreleased game. A new game starts in the player's bedroom in New Bark Town. The story goes on to the first badge. It covers New Bark Town, Cherrygrove City, Violet City, Routes 29 to 31, Sprout Tower, the Gym and the buildings. The ways to Routes 27, 32, 36 and 46 and to Dark Cave stay closed until those maps arrive. People use sprites that the engine already has, because object graphics have the same numbers in every game. Read [#7](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/7) for the next parts.
+
+Some things differ from HeartGold and SoulSilver for now:
+
+- The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
+- The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
+- The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
+- The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
+- The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 ## The Sinnoh build
 

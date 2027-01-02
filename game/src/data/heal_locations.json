@@ -373,6 +373,17 @@
       "respawn_npc": "LOCALID_CHERRYGROVE_CITY_NURSE"
     },
     {
+      "only_in": "IS_HGSS",
+      "id": "HEAL_LOCATION_VIOLET_CITY",
+      "map": "MAP_VIOLET_CITY_SOUTH",
+      "x": 49,
+      "y": 16,
+      "respawn_map": "MAP_VIOLET_CITY_POKEMON_CENTER_1F",
+      "respawn_x": 7,
+      "respawn_y": 14,
+      "respawn_npc": "LOCALID_VIOLET_CITY_NURSE"
+    },
+    {
       "only_in": "IS_DPPT",
       "id": "HEAL_LOCATION_SINNOH_TEST_ROOM",
       "map": "MAP_SINNOH_TEST_ROOM",

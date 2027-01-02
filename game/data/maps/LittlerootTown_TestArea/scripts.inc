@@ -146,21 +146,8 @@ Plaza_Teams:
 	goto Plaza_Leave
 
 Plaza_ChangeTeam:
-	message Plaza_WhichTeamText
-	waitmessage
-	special PlazaPushTeams
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_PLAZA_TEAM
-	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Plaza_Teams
-	copyvar VAR_TEMP_1, VAR_RESULT
-	special PlazaGate
-	goto_if_ne VAR_RESULT, 2, Plaza_TakeTeam
-	msgbox Plaza_UnsavedText, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Plaza_ChangeTeam
-Plaza_TakeTeam:
-	copyvar VAR_RESULT, VAR_TEMP_1
-	special PlazaTakeTeam
-	goto_if_eq VAR_RESULT, FALSE, Plaza_ChangeTeam
-	playse SE_EXP_MAX
+	call Plaza_PickTeam
+	goto_if_eq VAR_RESULT, FALSE, Plaza_Teams
 	goto Plaza_Leave
 
 Plaza_Swap:
@@ -235,6 +222,7 @@ LittlerootTown_TestArea_EventScript_Gate::
 #endif
 	goto_if_ne VAR_RESULT, 0, Plaza_GateOut
 	call Plaza_PickTeam
+	closemessage
 	goto_if_eq VAR_RESULT, FALSE, Plaza_GateSouth
 Plaza_GateNorth:
 	applymovement LOCALID_PLAYER, Plaza_Movement_North
@@ -280,17 +268,24 @@ LittlerootTown_TestArea_EventScript_Attendant::
 	faceplayer
 	call Plaza_OpenDesk
 	call Plaza_PickTeam
-	release
-	end
+	goto Plaza_Leave
 
-@ VAR_RESULT is FALSE when the player backs out.
+@ The one team choice of the gate, the attendant and the clerk. It asks before unsaved
+@ changes are lost (PlazaGate 2). The caller closes the message. VAR_RESULT is FALSE
+@ when the player backs out.
 Plaza_PickTeam:
 	message Plaza_WhichTeamText
 	waitmessage
 	special PlazaPushTeams
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_PLAZA_TEAM
-	closemessage
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Plaza_NoTeam
+	copyvar VAR_TEMP_1, VAR_RESULT
+	special PlazaGate
+	goto_if_ne VAR_RESULT, 2, Plaza_TakeTeam
+	msgbox Plaza_UnsavedText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Plaza_PickTeam
+Plaza_TakeTeam:
+	copyvar VAR_RESULT, VAR_TEMP_1
 	special PlazaTakeTeam
 	goto_if_eq VAR_RESULT, FALSE, Plaza_PickTeam
 	playse SE_EXP_MAX

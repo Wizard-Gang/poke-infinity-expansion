@@ -1,0 +1,86 @@
+/*
+Teams of the HeartGold and SoulSilver story. The other games leave them out.
+The pictures stand in until the characters have their own.
+*/
+
+=== TRAINER_JOHTO_RIVAL_CHIKORITA ===
+Name: ???
+Class: Rival
+Pic: Rival Early Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CHIKORITA
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_RIVAL_CYNDAQUIL ===
+Name: ???
+Class: Rival
+Pic: Rival Early Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_CYNDAQUIL
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_RIVAL_TOTODILE ===
+Name: ???
+Class: Rival
+Pic: Rival Early Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_TOTODILE
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_ELDER_LI ===
+Name: LI
+Class: Sage Johto
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+SPECIES_BELLSPROUT
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLSPROUT
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_HOOTHOOT
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_LEADER_FALKNER ===
+Name: FALKNER
+Class: Leader
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+SPECIES_PIDGEY
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_TACKLE
+- MOVE_SAND_ATTACK
+
+SPECIES_PIDGEOTTO
+Level: 13
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_TACKLE
+- MOVE_ROOST
+- MOVE_GUST
