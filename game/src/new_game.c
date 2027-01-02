@@ -257,7 +257,8 @@ void NewGameInitData(void)
     if (GAME_START_HEAL != HEAL_LOCATION_NONE)
         SetLastHealLocationWarp(GAME_START_HEAL);
 #if GAME_USES_MACHINE_CLOCK
-    memset(&gSaveBlock2Ptr->localTimeOffset, 0, sizeof(gSaveBlock2Ptr->localTimeOffset));
+    // The clock counts 2000-01-01 as day 1 and the calendar as day 0.
+    gSaveBlock2Ptr->localTimeOffset = (struct Time){ .days = 1 };
     InitTimeBasedEvents();
 #endif
 }
