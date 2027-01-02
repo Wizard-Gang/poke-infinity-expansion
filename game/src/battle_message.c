@@ -3553,6 +3553,8 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                         textStart = StringCopy(textStart, COMPOUND_STRING("POKé DUDE"));
                     else if (IS_FRLG)
                         textStart = StringCopy(textStart, COMPOUND_STRING("The old man"));
+                    else if (IS_HGSS)
+                        textStart = StringCopy(textStart, JOHTO_FRIEND_GENDER == MALE ? COMPOUND_STRING("Ethan") : COMPOUND_STRING("Lyra"));
                     else
                         textStart = StringCopy(textStart, COMPOUND_STRING("WALLY"));
                 }
