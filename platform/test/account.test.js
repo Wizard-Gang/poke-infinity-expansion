@@ -616,10 +616,10 @@ test('the vault refuses a save that is not whole or not this cartridge\u2019s, a
     assert.equal(refused.status, 422);
     assert.match((await refused.json()).error, reason);
   }
-  for (const other of [{ saveId: 'gen1-frlg-v2' }, { saveLayoutSha256: 'f'.repeat(64) }, { saveLayoutSha256: undefined }, { saveSchema: 0 }])
+  for (const other of [{ saveId: 'gen1-frlg-v3' }, { saveLayoutSha256: 'f'.repeat(64) }, { saveLayoutSha256: undefined }, { saveSchema: 0 }])
     assert.equal((await put({ ...build, ...other }, good)).status, 422);
   assert.equal((await dev(path, Uint8Array.of(0, 0, 0, 1, 9), { 'X-Revision': '1' })).status, 422);
-  assert.equal((await dev('slots/gen1-frlg-v2', await checkpoint(6), { 'X-Revision': '0' })).status, 404);
+  assert.equal((await dev('slots/gen1-frlg-v3', await checkpoint(6), { 'X-Revision': '0' })).status, 404);
   const kept = await dev(path);
   assert.equal(kept.headers.get('x-revision'), '1');
   assert.deepEqual((await unpack(await kept.blob())).sav, nativeSave(5));

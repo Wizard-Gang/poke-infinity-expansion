@@ -120,7 +120,7 @@ test('only protected preparation checks out the selected game candidate for the 
   const targets = [...receipt.matchAll(/^ +node tools\/checks\/games\.mjs (\w+)$/gm)].map(m => m[1]);
   assert.deepEqual(targets.sort(), Object.keys(live.targets).sort());
   assert.deepEqual([...groups].sort(), ['login', 'matches', 'service', 'slots']);
-  const required = { emerald: ['Host', 'Plaza', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs'], firered: ['Host', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs'] };
+  const required = { emerald: ['Host', 'Plaza', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'], firered: ['Host', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'] };
   assert.deepEqual(targets.sort(), Object.keys(required).sort());
   for (const [target, filters] of Object.entries(required)) {
     const configured = live.targets[target].tests;

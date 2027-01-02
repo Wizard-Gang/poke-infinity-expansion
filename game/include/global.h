@@ -1126,6 +1126,14 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// The calls of one save. See ContactCall in match_call.c.
+struct ContactCalls
+{
+    u32 next;    // Minute of the local clock from which a contact may call again.
+    u16 waiting; // Number of the contact whose call waits for a better moment, plus 1. 0: none.
+    u16 unused;
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1242,6 +1250,8 @@ struct SaveBlock1
     struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
 #endif //FREE_TRAINER_TOWER
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
+    // Every build uses the fields below.
+    struct ContactCalls calls;
     // sizeof: 0x3???
 };
 

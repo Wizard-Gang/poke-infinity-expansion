@@ -4,59 +4,59 @@
       "HallofFameTeam": 144,
       "PokemonStorage": 34748,
       "RecordedBattleSave": 4092,
-      "SaveBlock1": 18172,
+      "SaveBlock1": 18180,
       "SaveBlock2": 3884,
       "SaveBlock3": 1412,
       "SaveSector": 4096,
       "TrainerHillChallenge": 8,
       "TrainerHillFloor": 952
     },
-    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
-    "saveSchema": 6
+    "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
+    "saveSchema": 7
   },
   "firered": {
     "saveBytes": {
       "HallofFameTeam": 144,
       "PokemonStorage": 34748,
       "RecordedBattleSave": 4092,
-      "SaveBlock1": 18172,
+      "SaveBlock1": 18180,
       "SaveBlock2": 3884,
       "SaveBlock3": 1412,
       "SaveSector": 4096,
       "TrainerHillChallenge": 8,
       "TrainerHillFloor": 952
     },
-    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
-    "saveSchema": 6
+    "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
+    "saveSchema": 7
   },
   "heartgold": {
     "saveBytes": {
       "HallofFameTeam": 144,
       "PokemonStorage": 34748,
       "RecordedBattleSave": 4092,
-      "SaveBlock1": 18172,
+      "SaveBlock1": 18180,
       "SaveBlock2": 3884,
       "SaveBlock3": 1412,
       "SaveSector": 4096,
       "TrainerHillChallenge": 8,
       "TrainerHillFloor": 952
     },
-    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
-    "saveSchema": 6
+    "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
+    "saveSchema": 7
   },
   "platinum": {
     "saveBytes": {
       "HallofFameTeam": 144,
       "PokemonStorage": 34748,
       "RecordedBattleSave": 4092,
-      "SaveBlock1": 18172,
+      "SaveBlock1": 18180,
       "SaveBlock2": 3884,
       "SaveBlock3": 1412,
       "SaveSector": 4096,
       "TrainerHillChallenge": 8,
       "TrainerHillFloor": 952
     },
-    "saveLayoutSha256": "a9a16cb048331ac029de03b8e129d2efe6caba2703827c490d5b3b541c310019",
-    "saveSchema": 6
+    "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
+    "saveSchema": 7
   }
 }

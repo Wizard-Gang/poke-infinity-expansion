@@ -18,7 +18,8 @@
 //   4  The variable object graphics are 389-404, not 481-496.
 //   5  Sector checksums cover SaveBlock3, and SaveBlock2 holds the cartridge ID and an avatar ID.
 //   6  Every cartridge lays out its save blocks the same way.
-#define SAVE_SCHEMA 6
+//   7  SaveBlock1 holds the waiting call and the time of the next one.
+#define SAVE_SCHEMA 7
 
 // Room for flags and variables, the same in every cartridge. A cartridge may define fewer.
 #define SAVE_FLAGS_COUNT 10240

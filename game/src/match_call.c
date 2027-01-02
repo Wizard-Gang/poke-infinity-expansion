@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "bg.h"
 #include "birch_pc.h"
+#include "clock.h"
 #include "data.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -94,7 +95,6 @@ enum {
 
 struct MatchCallState
 {
-    u32 minutes;
     u16 trainerId;
     u8 stepCounter;
     bool8 triggeredFromScript;
@@ -133,8 +133,6 @@ static EWRAM_DATA struct MatchCallState sMatchCallState = {0};
 static EWRAM_DATA struct BattleFrontierStreakInfo sBattleFrontierStreakInfo = {0};
 
 static u32 GetCurrentTotalMinutes(struct Time *);
-static u32 GetNumRegisteredTrainers(void);
-static u32 GetActiveMatchCallTrainerId(u32);
 static int GetTrainerMatchCallId(int);
 static mapsec_u16_t GetRematchTrainerLocation(int);
 static bool32 TrainerIsEligibleForRematch(int);
@@ -1031,27 +1029,14 @@ extern const u8 gBirchDexRatingText_OnANationwideBasis[];
 void InitMatchCallCounters(void)
 {
     RtcCalcLocalTime();
-    sMatchCallState.minutes = GetCurrentTotalMinutes(&gLocalTime) + 10;
     sMatchCallState.stepCounter = 0;
+    // A clock that went back while the game was off is corrected before the next save.
+    ClockWaitOver(&gSaveBlock1Ptr->calls.next, gContactProfile.cooldown, GetCurrentTotalMinutes(&gLocalTime), RtcGetErrorStatus());
 }
 
 static u32 GetCurrentTotalMinutes(struct Time *time)
 {
     return time->days * 24 * 60 + time->hours * 60 + time->minutes;
-}
-
-static bool32 UpdateMatchCallMinutesCounter(void)
-{
-    int curMinutes;
-    RtcCalcLocalTime();
-    curMinutes = GetCurrentTotalMinutes(&gLocalTime);
-    if (sMatchCallState.minutes > curMinutes || curMinutes - sMatchCallState.minutes > 9)
-    {
-        sMatchCallState.minutes = curMinutes;
-        return TRUE;
-    }
-
-    return FALSE;
 }
 
 static bool32 CheckMatchCallChance(void)
@@ -1068,6 +1053,9 @@ static bool32 CheckMatchCallChance(void)
 
 static bool32 MapAllowsMatchCall(void)
 {
+    if (ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled())
+        return FALSE;
+
     if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) || gMapHeader.regionMapSectionId == MAPSEC_SAFARI_ZONE)
         return FALSE;
 
@@ -1097,78 +1085,132 @@ static bool32 UpdateMatchCallStepCounter(void)
     }
 }
 
-static bool32 SelectMatchCallTrainer(void)
+// A trainer on the player's route only calls to ask for a rematch.
+static bool32 TrainerCallsFromHere(u32 contact)
 {
-    u32 matchCallId;
-    u32 numRegistered = GetNumRegisteredTrainers();
-    if (numRegistered == 0)
-        return FALSE;
+    return GetRematchTrainerLocation(contact) != gMapHeader.regionMapSectionId || TrainerIsEligibleForRematch(contact);
+}
 
-    sMatchCallState.trainerId = GetActiveMatchCallTrainerId(Random() % numRegistered);
-    sMatchCallState.triggeredFromScript = FALSE;
-    if (sMatchCallState.trainerId == REMATCH_TABLE_ENTRIES)
-        return FALSE;
+const struct ContactProfile gContactProfile =
+{
+    .contacts = gRematchTable,
+#if !IS_FRLG // Kanto has no phone. Only the Vs. Seeker finds rematches there, and the flags below hide items.
+    .count = REMATCH_TABLE_ENTRIES,
+    .callers = REMATCH_SPECIAL_TRAINER_START, // Not Wally, the Gym Leaders and the Elite Four
+    .flags = TRAINER_REGISTERED_FLAGS_START,
+#endif
+    .cooldown = 10,
+    .chance = CheckMatchCallChance,
+    .reachable = TrainerCallsFromHere,
+};
 
-    matchCallId = GetTrainerMatchCallId(sMatchCallState.trainerId);
-    if (GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId && !TrainerIsEligibleForRematch(matchCallId))
-        return FALSE;
+u32 ContactFind(const struct ContactProfile *profile, u32 trainerId)
+{
+    for (u32 i = 0; i < profile->count; i++)
+    {
+        if (trainerId != TRAINER_NONE && profile->contacts[i].trainerIds[0] == trainerId)
+            return i;
+    }
+    return CONTACT_NONE;
+}
 
+bool32 ContactRegister(const struct ContactProfile *profile, u32 trainerId)
+{
+    u32 contact = ContactFind(profile, trainerId);
+
+    if (contact == CONTACT_NONE)
+        return FALSE;
+    FlagSet(profile->flags + contact);
     return TRUE;
 }
 
-// Ignores registrable non-trainer NPCs, and special trainers like Wally and the gym leaders.
-static u32 GetNumRegisteredTrainers(void)
+bool32 ContactRegistered(const struct ContactProfile *profile, u32 contact)
 {
-    u32 i, count;
-    for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
-    {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
-            count++;
-    }
-
-    return count;
+    return contact < profile->count && FlagGet(profile->flags + contact);
 }
 
-static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
+static u32 ChooseCaller(const struct ContactProfile *profile)
 {
-    u32 i;
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
-    {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
-        {
-            if (!activeMatchCallId)
-                return gRematchTable[i].trainerIds[0];
+    u32 i, n = 0;
 
-            activeMatchCallId--;
+    for (i = 0; i < profile->callers; i++)
+        n += ContactRegistered(profile, i);
+    if (n == 0)
+        return CONTACT_NONE;
+
+    n = Random() % n;
+    for (i = 0; !ContactRegistered(profile, i) || n-- != 0; i++)
+        ;
+    return i;
+}
+
+// Returns the contact that calls at this minute, or CONTACT_NONE. A call that comes at a bad moment
+// waits for the next safe one, and nobody else calls until then. Every call starts the cooldown,
+// whether the player answers or declines, and so does every time that nobody wanted to call.
+u32 ContactCall(const struct ContactProfile *profile, struct ContactCalls *calls, s32 minute, u16 errors, bool32 safe)
+{
+    u32 contact;
+    bool32 due;
+
+    if (profile->callers == 0 || !ClockWorks(minute, errors))
+        return CONTACT_NONE;
+
+    due = ClockWaitOver(&calls->next, profile->cooldown, minute, errors);
+    if (calls->waiting != 0)
+    {
+        contact = calls->waiting - 1;
+        if (contact < profile->callers && ContactRegistered(profile, contact))
+        {
+            if (!safe || !profile->reachable(contact))
+                return CONTACT_NONE;
+            calls->waiting = 0;
+            calls->next = minute + profile->cooldown;
+            return contact;
         }
+        calls->waiting = 0;
     }
 
-    return REMATCH_TABLE_ENTRIES;
+    if (!due)
+        return CONTACT_NONE;
+    calls->next = minute + profile->cooldown;
+    if (!profile->chance())
+        return CONTACT_NONE;
+    contact = ChooseCaller(profile);
+    if (contact == CONTACT_NONE || !profile->reachable(contact))
+        return CONTACT_NONE;
+    if (!safe)
+    {
+        calls->waiting = contact + 1;
+        return CONTACT_NONE;
+    }
+    return contact;
 }
 
 /*
-    From the function calls below, a call can only be triggered...
+    A call can only be triggered...
     - If the player has match call
     - Every 10th step
-    - Every 10 minutes
+    - 10 minutes after the last time
     - 1/3 of the time (or 2/3 of the time, if the lead party Pokémon has Lightning Rod)
-    - If in a valid outdoor map (not Safari Zone, not underwater, not Mt Chimney with Team Magma, not Sootopolis with legendaries)
     - If an eligible trainer to call the player is selected
+    It waits until the player is on a valid outdoor map (not Safari Zone, not underwater, not Mt Chimney with Team Magma, not Sootopolis with legendaries)
 */
 bool32 TryStartMatchCall(void)
 {
-    if (FlagGet(FLAG_HAS_MATCH_CALL)
-        && UpdateMatchCallStepCounter()
-        && UpdateMatchCallMinutesCounter()
-        && CheckMatchCallChance()
-        && MapAllowsMatchCall()
-        && SelectMatchCallTrainer())
-    {
-        StartMatchCall();
-        return TRUE;
-    }
+    u32 contact;
 
-    return FALSE;
+    if (!FlagGet(FLAG_HAS_MATCH_CALL) || !UpdateMatchCallStepCounter())
+        return FALSE;
+
+    RtcCalcLocalTime();
+    contact = ContactCall(&gContactProfile, &gSaveBlock1Ptr->calls, GetCurrentTotalMinutes(&gLocalTime), RtcGetErrorStatus(), MapAllowsMatchCall());
+    if (contact == CONTACT_NONE)
+        return FALSE;
+
+    sMatchCallState.trainerId = gContactProfile.contacts[contact].trainerIds[0];
+    sMatchCallState.triggeredFromScript = FALSE;
+    StartMatchCall();
+    return TRUE;
 }
 
 void StartMatchCallFromScript(const u8 *message)
@@ -1205,6 +1247,7 @@ static const u8 sText_PokenavCallEllipsis[] = _("………………\p");
 
 #define tState      data[0]
 #define tWindowId   data[2]
+#define tDeclined   data[3]
 #define tIconTaskId data[5]
 
 static bool32 (*const sMatchCallTaskFuncs[])(u8) =
@@ -1315,12 +1358,23 @@ static bool32 MatchCall_SlideWindowIn(u8 taskId)
     return FALSE;
 }
 
+// The phone rings until a button is pressed: A answers and B declines. A call from a script is always answered.
 static bool32 MatchCall_PrintIntro(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+        tDeclined = !JOY_NEW(A_BUTTON);
+
     if (!RunMatchCallTextPrinter(tWindowId))
     {
         FillWindowPixelBuffer(tWindowId, PIXEL_FILL(8));
+        if (tDeclined && !sMatchCallState.triggeredFromScript)
+        {
+            CopyWindowToVram(tWindowId, COPYWIN_GFX);
+            PlaySE(SE_POKENAV_HANG_UP);
+            tState++; // No message
+            return TRUE;
+        }
 
         // Ready the message (and the speaker's name if possible)
         if (!sMatchCallState.triggeredFromScript)
@@ -1546,6 +1600,11 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
     bool32 newRematchRequest = FALSE;
 
     matchCallId = GetTrainerMatchCallId(trainerId);
+    if (matchCallId == CONTACT_NONE)
+    {
+        *str = EOS;
+        return FALSE;
+    }
     sBattleFrontierStreakInfo.facilityId = 0;
 
     // If the player is on the same route as the trainer
@@ -1581,14 +1640,12 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 
 static int GetTrainerMatchCallId(int trainerId)
 {
-    int i = 0;
-    while (1)
+    for (u32 i = 0; i < ARRAY_COUNT(sMatchCallTrainers); i++)
     {
         if (sMatchCallTrainers[i].trainerId == trainerId)
             return i;
-        else
-            i++;
     }
+    return CONTACT_NONE;
 }
 
 static const struct MatchCallText *GetSameRouteMatchCallText(int matchCallId, u8 *str)
