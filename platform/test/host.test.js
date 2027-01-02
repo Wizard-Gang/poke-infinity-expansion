@@ -343,8 +343,8 @@ function storyCheckout(t) {
   cpSync('web', join(root, 'web'), { recursive: true });
   for (const name of ['adapters', 'node_modules']) symlinkSync(resolve(name), join(root, name));
   symlinkSync(resolve('profiles/saves'), join(root, 'profiles/saves'));
-  const tool = (name, text) => writeFileSync(join(bin, name), text, { mode: 0o755 });
-  const compiler = version => tool('arm-none-eabi-gcc', '#!/bin/sh\necho ' + version + '\n');
+  const tool = (name, text, dir = bin) => writeFileSync(join(dir, name), text, { mode: 0o755 });
+  const compiler = (version, dir) => tool('arm-none-eabi-gcc', '#!/bin/sh\necho ' + version + '\n', dir);
   compiler('13.3.1');
   tool('make', `#!${process.execPath}
     const { copyFileSync, readFileSync, writeFileSync } = require('node:fs');
@@ -383,10 +383,11 @@ function storyCheckout(t) {
   commit();
   const run = (script, artifact, ...args) => execFileSync(process.execPath, [resolve('scripts', script), ...args], {
     cwd: root, stdio: 'pipe', encoding: 'utf8',
-    env: { ...process.env, PATH: bin + delimiter + process.env.PATH, CFLAGS: '-DLEAKED', ROM_PROFILE: 'profiles/' + artifact + '.json',
+    // A home of its own, because a Mac builds with the compiler in its home folder and not the one on the path.
+    env: { ...process.env, HOME: top, PATH: bin + delimiter + process.env.PATH, CFLAGS: '-DLEAKED', ROM_PROFILE: 'profiles/' + artifact + '.json',
       WG_DIST: join(root, 'dist'), WG_WORLD_GEN: join(root, 'world.gen.json'), WG_PLAZA_GEN: join(root, 'plaza.gen.json') },
   });
-  return { root, source, roms, pins, pin, run, commit, compiler, head: () => git('rev-parse', 'HEAD') };
+  return { top, root, source, roms, pins, pin, run, commit, compiler, head: () => git('rev-parse', 'HEAD') };
 }
 const story = 'pokefirered-host';
 
@@ -488,6 +489,21 @@ test('staging refuses changed games, other compilers, missing targets and altere
   writeFileSync(built, roms[story]);
   stage();
   assert.equal(head(), last);
+});
+
+test('a Mac builds with the compiler in its home folder, and any other system with the one on the path', t => {
+  const { top, run, compiler } = storyCheckout(t);
+  const cached = join(top, 'Library/Caches/pokeinfinity/arm-gnu-toolchain-13.3.rel1-darwin-arm64-arm-none-eabi/bin');
+  mkdirSync(cached, { recursive: true });
+  const [used, ignored] = process.platform === 'darwin' ? [cached] : [undefined, cached];
+  const stage = () => run('stage.js', story);
+  compiler('13.2.1', used);
+  compiler('13.3.1', ignored);
+  assert.throws(stage, /need GCC 13\.3\.1, not 13\.2\.1/);
+  // The other way round. The refusal comes first, because a staged game isn't built again.
+  compiler('13.3.1', used);
+  compiler('13.2.1', ignored);
+  stage();
 });
 
 test('a World without a catalog lists its trainers and puts none on a map', { timeout: 60000 }, async t => {
