@@ -83,8 +83,11 @@ Fernhollow_Text_BoyQuiet:
 	.string "nine times.$"
 
 Fernhollow_Text_BoyBell:
-	.string "Everybody’s home! Even the man who\n"
-	.string "has been lost for three days!$"
+	.string "The bell’s back! Now everybody can\n"
+	.string "find the way home.\p"
+	.string "One man has been lost for three\n"
+	.string "days, but he wants to stay with the\l"
+	.string "bugs!$"
 
 Fernhollow_Text_Woodcutter:
 	.string "The road east goes to Larkspire, but\n"
