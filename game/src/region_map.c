@@ -138,7 +138,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_entries.h"
-
+#include "data/region_map/region_map_johto.h"
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
@@ -377,8 +377,8 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
     },
+    JOHTO_REGION_MAP_INFO
 };
-
 static const u8 sMapHealLocations[][3] =
 {
     [MAPSEC_LITTLEROOT_TOWN] = {MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F},
@@ -1177,9 +1177,9 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
         default:
             return REGION_MAP_KANTO;
         }
-    case REGION_HOENN:
+    // Every other place is in the home region.
     default:
-        return REGION_MAP_HOENN;
+        return REGION_MAP_HOME;
     }
 }
 
@@ -1207,9 +1207,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
         default:
                 return sRegionMapSections_Kanto[y][x];
         }
-    case REGION_HOENN:
+    // Every other place is in the home region.
     default:
-            return sRegionMap_MapSectionLayout[y][x];
+            return HOME_REGION_MAP_SECTIONS[y][x];
     }
 }
 
