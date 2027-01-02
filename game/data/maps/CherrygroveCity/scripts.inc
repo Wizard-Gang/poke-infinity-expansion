@@ -8,6 +8,7 @@ CherrygroveCity_OnTransition:
 
 CherrygroveCity_EventScript_GuideGent::
 	lockall
+	startfollowerscene
 	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GentNotices
 	waitmovement 0
 	playbgm MUS_RG_FOLLOW_ME, FALSE
@@ -76,6 +77,7 @@ CherrygroveCity_EventScript_GuideGent::
 	removeobject LOCALID_CHERRYGROVE_CITY_GUIDE_GENT
 	fadedefaultbgm
 	setvar VAR_CHERRYGROVE_CITY_STATE, 1
+	endfollowerscene
 	releaseall
 	end
 
@@ -162,6 +164,7 @@ CherrygroveCity_EventScript_GentsHouseSign::
 
 CherrygroveCity_EventScript_Rival::
 	lockall
+	startfollowerscene
 	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_PlayerNotices
 	waitmovement 0
 	playbgm MUS_RG_ENCOUNTER_RIVAL, FALSE
@@ -195,6 +198,7 @@ CherrygroveCity_EventScript_Rival::
 	waitmovement LOCALID_PLAYER
 	removeobject LOCALID_CHERRYGROVE_CITY_RIVAL
 	fadedefaultbgm
+	endfollowerscene
 	releaseall
 	end
 

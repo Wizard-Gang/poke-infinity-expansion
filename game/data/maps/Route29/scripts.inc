@@ -64,6 +64,7 @@ Route29_EventScript_EastSign::
 @ The friend catches a Pokémon off the screen, because the engine's lessons belong to other people.
 Route29_EventScript_CatchingLesson::
 	lockall
+	startfollowerscene
 	playmoncry SPECIES_MARILL, CRY_MODE_NORMAL
 	applymovement LOCALID_ROUTE29_MARILL, Route29_Movement_MarillNotices
 	waitmovement 0
@@ -126,6 +127,7 @@ Route29_EventScript_CatchingLesson::
 	removeobject LOCALID_ROUTE29_FRIEND
 	removeobject LOCALID_ROUTE29_MARILL
 	setvar VAR_ROUTE29_STATE, 2
+	endfollowerscene
 	releaseall
 	end
 
