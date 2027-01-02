@@ -52,6 +52,7 @@ NewBarkTown_House1_1F_EventScript_Mom::
 	waitmessage
 	waitfanfare
 	setflag FLAG_RECEIVED_POKEGEAR
+	setflag FLAG_HAS_MATCH_CALL
 	msgbox NewBarkTown_House1_1F_Text_EveryTrainer, MSGBOX_DEFAULT
 	release
 	end
