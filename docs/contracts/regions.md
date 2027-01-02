@@ -45,6 +45,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
+- Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
 - The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
 - The region map has no close-up pictures of the towns, and nobody can fly in Johto yet. No Johto script opens the map yet, so for now players meet it on the area page of the Pokédex. The PokéNav would show it too, but its labels still say Hoenn.
