@@ -1194,6 +1194,7 @@ gStdScripts_End::
 	.include "data/maps/Copperwick_Mart/scripts.inc"
 	.include "data/maps/Copperwick_Foundry/scripts.inc"
 	.include "data/maps/Copperwick_House/scripts.inc"
+	.include "data/maps/Copperwick_Gym/scripts.inc"
 	.include "data/maps/WindrowPass/scripts.inc"
 	.include "data/maps/WindrowTunnel/scripts.inc"
 	.include "data/maps/Larkspire/scripts.inc"

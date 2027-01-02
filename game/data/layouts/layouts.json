@@ -10119,6 +10119,17 @@
       "layout_version": "sinnoh"
     },
     {
+      "id": "LAYOUT_COPPERWICK_GYM",
+      "name": "Copperwick_Gym_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Copperwick_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Copperwick_Gym/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
       "id": "LAYOUT_WINDROW_PASS",
       "name": "WindrowPass_Layout",
       "width": 52,
