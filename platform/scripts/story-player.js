@@ -58,9 +58,10 @@ export async function device(browser, name, { passkeys = true, shots } = {}) {
   d.inField = () => d.state?.mode === 1 && d.state.free;
   d.at = () => [d.state.map, d.state.x, d.state.y];
   // Start now and then, where A alone would wait, as on the naming screens. On a map it opens the menu, and A
-  // then goes from one entry to the next without end. B closes a menu and moves text along.
+  // then goes from one entry to the next without end. B closes a menu and moves text along. Before the field
+  // it comes once in a while too, because A alone never leaves the help menu of a new Johto game.
   d.play = (label, tries = 700) => d.until(d.inField, label, i =>
-    d.press(d.state?.mode === 1 ? 'KeyX' : i % 10 ? 'KeyZ' : 'Enter', 100), tries);
+    d.press(d.state?.mode === 1 || i % 10 === 5 ? 'KeyX' : i % 10 ? 'KeyZ' : 'Enter', 100), tries);
   d.step = async (i, delay = 260) => {
     await page.keyboard.press(DIRS[i % DIRS.length], { delay });
     await page.waitForTimeout(150);

@@ -30,10 +30,7 @@ async function choose(d, game) {
     await speed.click();
   }
   await d.page.locator('canvas').first().click();
-  await d.until(d.inField, 'did not reach the field', async i => {
-    if (d.state?.mode === 1) await d.page.waitForTimeout(300);
-    else await d.press(i % 10 ? 'KeyZ' : 'Enter', 100);
-  }, 600);
+  await d.play('did not reach the field', 600);
   for (let i = 0; i < 4 && await speed.isEnabled() && await speed.getAttribute('value') !== '1'; i++)
     await speed.click();
   assert.deepEqual(d.roms, ['/' + (game.file || 'game.gz')]);
