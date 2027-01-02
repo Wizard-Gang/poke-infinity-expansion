@@ -46,7 +46,7 @@ Some things differ from HeartGold and SoulSilver for now:
 - Of the seven siblings of the weekdays only Tuscany is here, because the others stand on maps that are not built. On Tuesdays she waits on Route 29, once the player has the first Badge. Her Shock Ribbon needs all seven.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - In the catching lesson on Route 29, the friend's Marill is at level 5 and the wild Rattata at level 4. The public guides give no levels.
-- Professor Oak opens a new game with the picture that the engine already has. The suggested names and the music of the scene are still Emerald's, and his questions about the controls and the time are missing.
+- Professor Oak opens a new game with the picture that the engine already has. The music of the scene is still Emerald's, and his questions about the controls and the time are missing.
 - The Vs. Recorder and its scene are missing.
 - Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys gifts from it, which a delivery man hands over in the Poké Marts while some wait. Five of a Berry are always of one kind. She does not call about them, and mentions them at home.
 - The region map names the towns, the routes, Lake of Rage and Mt. Silver. That takes 36 of the 43 names. About 17 caves, towers and parks are still to come, so they do not all fit and the slice that brings them must settle this first. Until then their squares have no name, and Sprout Tower counts as Violet City.
