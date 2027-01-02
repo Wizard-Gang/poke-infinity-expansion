@@ -55,12 +55,7 @@ Route30_MrPokemonsHouse_EventScript_Errand::
 	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, Route30_MrPokemonsHouse_Movement_OakStepsUp
 	waitmovement 0
 	msgbox Route30_MrPokemonsHouse_Text_HelpMe, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message Route30_MrPokemonsHouse_Text_ReceivedPokedex
-	waitmessage
-	waitfanfare
-	setflag FLAG_SYS_POKEDEX_GET
-	special EnableNationalPokedex
+	call Route30_MrPokemonsHouse_EventScript_GetPokedex
 	msgbox Route30_MrPokemonsHouse_Text_CompleteIt, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, Route30_MrPokemonsHouse_Movement_OakLeaves
@@ -75,6 +70,15 @@ Route30_MrPokemonsHouse_EventScript_Errand::
 	endfollowerscene
 	releaseall
 	end
+
+@ The Johto Pokédex. The National one comes after the League.
+Route30_MrPokemonsHouse_EventScript_GetPokedex::
+	playfanfare MUS_OBTAIN_ITEM
+	message Route30_MrPokemonsHouse_Text_ReceivedPokedex
+	waitmessage
+	waitfanfare
+	setflag FLAG_SYS_POKEDEX_GET
+	return
 
 Route30_MrPokemonsHouse_EventScript_MrPokemon::
 	lock
