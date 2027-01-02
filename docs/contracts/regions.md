@@ -44,7 +44,8 @@ Some things differ from HeartGold and SoulSilver for now:
 - The Mystery Egg and the Apricorn Box are story text and flags. A new item would change the item numbers of every game.
 - The Elder gives no TM. His was Flash, which is an HM here, so TM70 holds another move.
 - The friend's catching lesson happens off the screen. The engine's lesson battles show other people.
-- The Map Card, the Vs. Recorder and their scenes are missing, and so are Mom's savings.
+- The Map Card, the Vs. Recorder and their scenes are missing.
+- Mom saves money from the day that Elm has the Egg. A quarter of the winnings from Trainers goes to her while she saves, and she holds up to 999,999. She buys no gifts yet and cannot be called about it.
 - The rival, Falkner and the Elder use pictures and trainer classes that the engine already has. Their teams are in `game/src/data/trainers_johto_story.party`, which only this build includes.
 
 Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and SoulSilver, in their order. The list is `FOREACH_SPECIES_IN_JOHTO_DEX_ORDER` in `game/include/constants/pokedex.h`. Every other Pokémon is in the National Pokédex only. The order was checked against [Pokémon Heart and Soul](https://github.com/Wizard-Gang/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md) by its authors, which builds on Modern Emerald, RHH's pokeemerald-expansion and pret's pokeemerald. That game also lists 26 later evolutions, which this build leaves out.

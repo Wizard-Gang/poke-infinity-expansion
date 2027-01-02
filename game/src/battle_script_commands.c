@@ -3602,7 +3602,7 @@ static void Cmd_getmoneyreward(void)
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
-        AddMoney(&gSaveBlock1Ptr->money, money);
+        AddMoney(&gSaveBlock1Ptr->money, money - SendWinningsToMom(money));
     }
     else
     {

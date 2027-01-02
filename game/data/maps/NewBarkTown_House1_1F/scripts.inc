@@ -62,7 +62,100 @@ NewBarkTown_House1_1F_EventScript_MomElmIsWaiting:
 	end
 
 NewBarkTown_House1_1F_EventScript_MomWhereToGo:
+	goto_if_ge VAR_ELMS_LAB_STATE, 5, NewBarkTown_House1_1F_EventScript_MomSavings
 	msgbox NewBarkTown_House1_1F_Text_WhereToGo, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_MomSavings:
+	goto_if_eq VAR_MOM_SAVINGS_STATE, MOM_HAS_NOT_ASKED, NewBarkTown_House1_1F_EventScript_MomOffersToSave
+	msgbox NewBarkTown_House1_1F_Text_AboutYourMoney, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
+	message NewBarkTown_House1_1F_Text_WhatShallWeDo
+	waitmessage
+	dynmultipush NewBarkTown_House1_1F_Text_Deposit, 0
+	dynmultipush NewBarkTown_House1_1F_Text_Withdraw, 1
+	call_if_eq VAR_MOM_SAVINGS_STATE, MOM_SAVES_MONEY, NewBarkTown_House1_1F_EventScript_ListStop
+	call_if_eq VAR_MOM_SAVINGS_STATE, MOM_SAVES_NOTHING, NewBarkTown_House1_1F_EventScript_ListStart
+	dynmultipush gText_Cancel, 4
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, NewBarkTown_House1_1F_EventScript_Deposit
+	case 1, NewBarkTown_House1_1F_EventScript_Withdraw
+	case 2, NewBarkTown_House1_1F_EventScript_StopSaving
+	case 3, NewBarkTown_House1_1F_EventScript_StartSaving
+	goto NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
+
+NewBarkTown_House1_1F_EventScript_ListStop:
+	dynmultipush NewBarkTown_House1_1F_Text_StopSaving, 2
+	return
+
+NewBarkTown_House1_1F_EventScript_ListStart:
+	dynmultipush NewBarkTown_House1_1F_Text_StartSaving, 3
+	return
+
+NewBarkTown_House1_1F_EventScript_MomOffersToSave:
+	msgbox NewBarkTown_House1_1F_Text_SaveYourMoney, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, NewBarkTown_House1_1F_EventScript_StartSaving
+NewBarkTown_House1_1F_EventScript_StopSaving:
+	setvar VAR_MOM_SAVINGS_STATE, MOM_SAVES_NOTHING
+	msgbox NewBarkTown_House1_1F_Text_BeCareful, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_StartSaving:
+	setvar VAR_MOM_SAVINGS_STATE, MOM_SAVES_MONEY
+	msgbox NewBarkTown_House1_1F_Text_TakeCareOfMoney, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_Deposit:
+	setvar VAR_0x8004, MOM_DEPOSIT
+	callnative CheckMomTransfer, requests_effects=1
+	goto_if_eq VAR_RESULT, MOM_TRANSFER_NOTHING, NewBarkTown_House1_1F_EventScript_NothingToDeposit
+	goto_if_eq VAR_RESULT, MOM_TRANSFER_NO_ROOM, NewBarkTown_House1_1F_EventScript_MomIsFull
+	message NewBarkTown_House1_1F_Text_HowMuchDeposit
+	goto NewBarkTown_House1_1F_EventScript_Transfer
+
+NewBarkTown_House1_1F_EventScript_Withdraw:
+	setvar VAR_0x8004, MOM_WITHDRAW
+	callnative CheckMomTransfer, requests_effects=1
+	goto_if_eq VAR_RESULT, MOM_TRANSFER_NOTHING, NewBarkTown_House1_1F_EventScript_NothingSaved
+	goto_if_eq VAR_RESULT, MOM_TRANSFER_NO_ROOM, NewBarkTown_House1_1F_EventScript_PlayerIsFull
+	message NewBarkTown_House1_1F_Text_HowMuchWithdraw
+NewBarkTown_House1_1F_EventScript_Transfer:
+	waitmessage
+	callnative OpenMomTransfer, requests_effects=1
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
+	playse SE_SHOP
+	goto_if_eq VAR_0x8004, MOM_WITHDRAW, NewBarkTown_House1_1F_EventScript_MomSaysGoodbye
+	msgbox NewBarkTown_House1_1F_Text_KeepItSafe, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_NothingToDeposit:
+	msgbox NewBarkTown_House1_1F_Text_NothingToDeposit, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_MomIsFull:
+	msgbox NewBarkTown_House1_1F_Text_MomIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_NothingSaved:
+	msgbox NewBarkTown_House1_1F_Text_NothingSaved, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_PlayerIsFull:
+	msgbox NewBarkTown_House1_1F_Text_PlayerIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_House1_1F_EventScript_MomSaysGoodbye:
+	msgbox NewBarkTown_House1_1F_Text_JustDoYourBest, MSGBOX_DEFAULT
 	release
 	end
 
@@ -181,11 +274,69 @@ NewBarkTown_House1_1F_Text_EveryTrainer:
 	.string "often called, is what every Trainer\l"
 	.string "should have.$"
 
-NewBarkTown_House1_1F_Text_WhereToGo:
+NewBarkTown_House1_1F_Text_WhereToGo::
 	.string "What’s wrong?\p"
 	.string "Did you forget how to get to Mr.\n"
 	.string "Pokémon’s house?\p"
 	.string "Go north on Route 30. Take care, dear.$"
+
+NewBarkTown_House1_1F_Text_SaveYourMoney::
+	.string "A long journey costs money, {PLAYER}.\p"
+	.string "Do you want me to save some of your\n"
+	.string "prize money for you?$"
+
+NewBarkTown_House1_1F_Text_TakeCareOfMoney:
+	.string "All right, I’ll take care of your money.\p"
+	.string "Look after each other out there, dear!$"
+
+NewBarkTown_House1_1F_Text_BeCareful:
+	.string "All right. Then you look after all of it.\p"
+	.string "Be careful out there, dear!$"
+
+NewBarkTown_House1_1F_Text_AboutYourMoney::
+	.string "Welcome home, {PLAYER}!\n"
+	.string "Is this about your money?$"
+
+NewBarkTown_House1_1F_Text_WhatShallWeDo::
+	.string "What would you like to do?$"
+
+NewBarkTown_House1_1F_Text_Deposit:
+	.string "Deposit$"
+
+NewBarkTown_House1_1F_Text_Withdraw:
+	.string "Withdraw$"
+
+NewBarkTown_House1_1F_Text_StopSaving:
+	.string "Stop saving$"
+
+NewBarkTown_House1_1F_Text_StartSaving:
+	.string "Start saving$"
+
+NewBarkTown_House1_1F_Text_HowMuchDeposit::
+	.string "How much do you want to deposit?$"
+
+NewBarkTown_House1_1F_Text_HowMuchWithdraw::
+	.string "How much do you want to withdraw?$"
+
+NewBarkTown_House1_1F_Text_KeepItSafe:
+	.string "I’ll keep it safe for you, dear.$"
+
+NewBarkTown_House1_1F_Text_NothingToDeposit::
+	.string "Oh, dear! You have no money with you.$"
+
+NewBarkTown_House1_1F_Text_MomIsFull::
+	.string "Oh, my! I can’t look after any more\n"
+	.string "money than this.$"
+
+NewBarkTown_House1_1F_Text_NothingSaved::
+	.string "Oh! You have no money saved.$"
+
+NewBarkTown_House1_1F_Text_PlayerIsFull::
+	.string "Your wallet is full, dear. I’ll hold on\n"
+	.string "to your savings.$"
+
+NewBarkTown_House1_1F_Text_JustDoYourBest:
+	.string "Just do what you can, dear.$"
 
 NewBarkTown_House1_1F_Text_TV:
 	.string "The TV is playing a movie!\p"
