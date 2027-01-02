@@ -1212,7 +1212,14 @@
     "TwinleafTown",
     "Route201",
     "VerityLakefront",
-    "SandgemTown"
+    "SandgemTown",
+    "Route202",
+    "JubilifeCity",
+    "Route203",
+    "OreburghGate_1F",
+    "OreburghCity",
+    "OreburghMine_B1F",
+    "OreburghMine_B2F"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1226,6 +1233,15 @@
     "SandgemTown_PokemonCenter_1F",
     "SandgemTown_AssistantsHouse_1F",
     "SandgemTown_House",
-    "SandgemTown_AssistantsHouse_2F"
+    "SandgemTown_AssistantsHouse_2F",
+    "JubilifeCity_PokemonCenter_1F",
+    "JubilifeCity_Mart",
+    "JubilifeCity_House1",
+    "JubilifeCity_House2",
+    "JubilifeCity_House3",
+    "OreburghCity_PokemonCenter_1F",
+    "OreburghCity_Mart",
+    "OreburghCity_House1",
+    "OreburghCity_House2"
   ]
 }
