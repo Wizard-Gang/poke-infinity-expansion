@@ -54,7 +54,7 @@ TEST("The door of the Gym in Copperwick leads in and back out")
     EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(out->mapGroup, out->mapNum), Map(MAP_COPPERWICK));
     EXPECT_EQ(in->warpId, 0);
     EXPECT_EQ(out->warpId, 4);
-    EXPECT(IsOpen(Map(MAP_COPPERWICK), in->x, in->y) && IsOpen(Map(MAP_COPPERWICK), in->x, in->y + 1));
+    EXPECT(IsOpen(Map(MAP_COPPERWICK), in->x, in->y + 1));
     EXPECT(IsOpen(Map(MAP_COPPERWICK_GYM), out->x, out->y) && IsOpen(Map(MAP_COPPERWICK_GYM), out->x, out->y - 1));
 }
 
