@@ -12,16 +12,16 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
   "connections": null,
   "object_events": [
     {
       "local_id": "LOCALID_COPPERWICK_GYM_GUIDE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 6,
-      "y": 16,
+      "x": 9,
+      "y": 26,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -32,36 +32,36 @@
     {
       "local_id": "LOCALID_COPPERWICK_GYM_BRAM",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 5,
-      "y": 11,
+      "x": 4,
+      "y": 19,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "5",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Copperwick_Gym_EventScript_Bram",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_COPPERWICK_GYM_WENNA",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 12,
-      "y": 7,
+      "x": 10,
+      "y": 16,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Copperwick_Gym_EventScript_Wenna",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_COPPERWICK_GYM_GARRICK",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 5,
-      "y": 4,
+      "x": 7,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -74,13 +74,65 @@
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 17,
+      "x": 6,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_COPPERWICK",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 7,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_COPPERWICK",
       "dest_warp_id": "4"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Copperwick_Gym_EventScript_HighPlate"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Copperwick_Gym_EventScript_LowPlate"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Copperwick_Gym_EventScript_MiddlePlate"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Copperwick_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Copperwick_EventScript_GymSign"
+    }
+  ]
 }

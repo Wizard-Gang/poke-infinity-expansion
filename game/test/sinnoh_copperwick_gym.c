@@ -14,6 +14,7 @@
 #include "pokemon.h"
 #include "regions.h"
 #include "save.h"
+#include "script.h"
 #include "script_pokemon_util.h"
 #include "task.h"
 #include "constants/battle_ai.h"
@@ -25,6 +26,8 @@
 
 // Run with BUILD=platinum. The other games have no Gym here.
 #if IS_DPPT
+
+extern const u8 Copperwick_Gym_EventScript_StartSongAgain[];
 
 static const struct MapHeader *Map(u32 map)
 {
@@ -65,6 +68,106 @@ TEST("Nobody stands in a wall in the Gym in Copperwick")
     EXPECT_EQ(map->events->objectEventCount, 4);
     for (u32 i = 0; i < map->events->objectEventCount; i++)
         EXPECT(IsOpen(map, map->events->objectEvents[i].x, map->events->objectEvents[i].y));
+}
+
+// Loads the Gym as the field does, with its script for the song.
+static void LoadGym(u32 song)
+{
+    gMapHeader = *Map(MAP_COPPERWICK_GYM);
+    VarSet(VAR_COPPERWICK_GYM_SONG, song);
+    InitMap();
+}
+
+// Marks every tile that can be walked to from a place, around the people.
+static bool8 *WalkFrom(s32 startX, s32 startY)
+{
+    const struct MapHeader *map = &gMapHeader;
+    s32 width = map->mapLayout->width, height = map->mapLayout->height;
+    bool8 *reached = AllocZeroed(width * height);
+    bool32 changed;
+
+    reached[startY * width + startX] = TRUE;
+    do
+    {
+        changed = FALSE;
+        for (s32 i = 0; i < width * height; i++)
+        {
+            s32 x = i % width, y = i / width;
+            bool32 person = FALSE;
+
+            for (u32 j = 0; j < map->events->objectEventCount; j++)
+                person |= map->events->objectEvents[j].x == x && map->events->objectEvents[j].y == y;
+            if (reached[i] || person || MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET))
+                continue;
+            if ((x > 0 && reached[i - 1]) || (x < width - 1 && reached[i + 1])
+                || (y > 0 && reached[i - width]) || (y < height - 1 && reached[i + width]))
+                reached[i] = changed = TRUE;
+        }
+    } while (changed);
+    return reached;
+}
+
+#define REACHED(x, y) reached[(y) * gMapHeader.mapLayout->width + (x)]
+
+TEST("Each note of the bell's song opens one pair of rods and never shuts the player in")
+{
+    static const u8 sBehindRods[] = {12, 8, 5}; // The first tile behind each pair, from the hall up
+    struct MapHeader backup = gMapHeader;
+    u32 song = 0;
+    bool8 *reached;
+
+    for (u32 i = 0; i <= 3; i++)
+        PARAMETRIZE { song = i; }
+
+    LoadGym(song);
+    reached = WalkFrom(6, 27);
+    EXPECT_EQ(gMapHeader.events->coordEventCount, 3);
+    for (u32 i = 0; i < gMapHeader.events->coordEventCount; i++)
+        EXPECT(REACHED(gMapHeader.events->coordEvents[i].x, gMapHeader.events->coordEvents[i].y));
+    for (u32 i = 0; i < ARRAY_COUNT(sBehindRods); i++)
+        EXPECT_EQ(REACHED(6, sBehindRods[i]), song > i);
+    EXPECT_EQ(REACHED(7, 3), song == 3); // In front of the Leader
+    Free(reached);
+
+    VarSet(VAR_COPPERWICK_GYM_SONG, 0);
+    gMapHeader = backup;
+}
+
+TEST("Entering the Gym forgets an unfinished song and keeps a finished one")
+{
+    struct MapHeader backup = gMapHeader;
+    u32 song = 0, kept = 0;
+
+    PARAMETRIZE { song = 1; kept = 0; }
+    PARAMETRIZE { song = 2; kept = 0; }
+    PARAMETRIZE { song = 3; kept = 3; }
+
+    gMapHeader = *Map(MAP_COPPERWICK_GYM);
+    VarSet(VAR_COPPERWICK_GYM_SONG, song);
+    RunOnTransitionMapScript();
+    EXPECT_EQ(VarGet(VAR_COPPERWICK_GYM_SONG), kept);
+
+    VarSet(VAR_COPPERWICK_GYM_SONG, 0);
+    gMapHeader = backup;
+}
+
+TEST("A wrong note starts the bell's song again and brings the rods back")
+{
+    struct MapHeader backup = gMapHeader;
+    u32 song = 0;
+    bool8 *reached;
+
+    PARAMETRIZE { song = 0; }
+    PARAMETRIZE { song = 1; }
+
+    LoadGym(song);
+    RunScriptImmediately(Copperwick_Gym_EventScript_StartSongAgain);
+    EXPECT_EQ(VarGet(VAR_COPPERWICK_GYM_SONG), 0);
+    reached = WalkFrom(6, 27);
+    EXPECT(!REACHED(6, 12));
+    EXPECT(REACHED(12, 17) && REACHED(1, 20) && REACHED(12, 22));
+    Free(reached);
+    gMapHeader = backup;
 }
 
 TEST("The Chime Badge is the first Badge of Sinnoh and no Badge of Hoenn")
@@ -131,7 +234,7 @@ TEST("A lost battle against Barry or Garrick wakes the player at the last Center
     SetMainCallback2(callback2);
 }
 
-TEST("A save in Copperwick keeps the place, the party, the Chime Badge and the story")
+TEST("A save in the Gym in Copperwick keeps the place, the party, the Chime Badge and the story")
 {
     struct SaveBlock1 *backup;
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
@@ -150,7 +253,8 @@ TEST("A save in Copperwick keeps the place, the party, the Chime Badge and the s
     FlagSet(FLAG_HIDE_COPPERWICK_RIVAL);
     FlagSet(FLAG_RECEIVED_COPPERWICK_GYM_TM);
     SetTrainerFlag(TRAINER_SINNOH_LEADER_GARRICK);
-    SetWarpDestination(MAP_GROUP(MAP_COPPERWICK), MAP_NUM(MAP_COPPERWICK), WARP_ID_NONE, 7, 10);
+    VarSet(VAR_COPPERWICK_GYM_SONG, 3);
+    SetWarpDestination(MAP_GROUP(MAP_COPPERWICK_GYM), MAP_NUM(MAP_COPPERWICK_GYM), WARP_ID_NONE, 7, 4);
     WarpIntoMap();
     SetLastHealLocationWarp(HEAL_LOCATION_COPPERWICK);
 
@@ -161,7 +265,8 @@ TEST("A save in Copperwick keeps the place, the party, the Chime Badge and the s
     EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
     LoadPlayerParty();
 
-    EXPECT(IsLocation(&gSaveBlock1Ptr->location, MAP_COPPERWICK, 7, 10));
+    EXPECT(IsLocation(&gSaveBlock1Ptr->location, MAP_COPPERWICK_GYM, 7, 4));
+    EXPECT_EQ(VarGet(VAR_COPPERWICK_GYM_SONG), 3);
     EXPECT_EQ(GetHealLocationIndexByWarpData(&gSaveBlock1Ptr->lastHealLocation), HEAL_LOCATION_COPPERWICK);
     EXPECT_EQ(GetMonData(mon, MON_DATA_PERSONALITY), personality);
     EXPECT(FlagGet(FLAG_SINNOH_BADGE01_GET));
