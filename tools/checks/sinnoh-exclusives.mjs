@@ -41,7 +41,7 @@ const slice = (places, pokemon, items = '', built = false) =>
   ({ places, pokemon: names(pokemon), items: items ? names(items) : [], built });
 export const plan = [
   slice(['Route 201', 'Lake Verity'], 'STARLY BIDOOF KRICKETOT', '', true),
-  slice(['Briar Lane', 'Copperwick'], 'SHINX BUDEW BUNEARY PACHIRISU BURMY ABRA CHINGLING BRONZOR'),
+  slice(['Briar Lane', 'Copperwick'], 'SHINX BUDEW BUNEARY PACHIRISU BURMY ABRA CHINGLING BRONZOR', '', true),
   slice(['Tollgate Road', 'Hushwood', 'Fernhollow'],
     'WURMPLE COMBEE CHERUBI HOOTHOOT PICHU POOCHYENA AIPOM HERACROSS SCYTHER PINSIR STANTLER RALTS BONSLY', 'LEAF_STONE'),
   slice(['Windrow Pass', 'Windrow Tunnel', 'Larkspire'],
