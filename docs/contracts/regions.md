@@ -81,7 +81,7 @@ Barry's teams are in `game/src/data/trainers_sinnoh.party`, which only this buil
 1. Claim the cartridge ID and the identifiers that the region needs.
 2. Add the target to the Makefile, its maps to `rom_maps` and its block to the description.
 3. Run `node tools/checks/regions.mjs` and `node --test tests/regions.test.mjs`. A missing field, a shared game ID, slot or cartridge ID, or a region that differs from its map set is refused by name.
-4. Build Emerald and FireRed and compare them with their pins. Adding a game must not change them, or the pull request explains each difference.
+4. Adding a game must not change Emerald or FireRed, or the pull request explains each intended difference. The [prerelease checks](../releases.md#prerelease-checks) compare both with their pins.
 
 Only Emerald's maps hold the Battle Plaza, so only Emerald writes a catalog.
 

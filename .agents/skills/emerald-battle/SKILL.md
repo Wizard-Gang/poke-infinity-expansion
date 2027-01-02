@@ -31,4 +31,4 @@ tail -15 build/battle-check.log
 echo "make exit status: $result"
 ```
 
-Check result and passed/total. Treat zero matches as unverified even on success. Broaden the run for shared logic and build the default ROM separately. Report the actual filter, failures, skips, and any unplayed interactions.
+Check result and passed/total. Treat zero matches as unverified even on success. Broaden the run for shared logic. Report the actual filter, failures and skips. Leave interactions that need a played game to the [prerelease checks](../../../docs/releases.md#prerelease-checks).
