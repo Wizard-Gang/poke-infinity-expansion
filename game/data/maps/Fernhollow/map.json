@@ -120,7 +120,44 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Fernhollow_EventScript_EastRoad"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Fernhollow_EventScript_EastRoad"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Fernhollow_EventScript_EastRoad"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Fernhollow_EventScript_EastRoad"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
