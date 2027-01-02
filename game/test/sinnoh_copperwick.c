@@ -102,7 +102,7 @@ TEST("Sandgem Town, Briar Lane and Copperwick join on every open tile")
 {
     ExpectJoined(MAP_SANDGEM_TOWN, MAP_BRIAR_LANE);
     ExpectJoined(MAP_BRIAR_LANE, MAP_COPPERWICK);
-    EXPECT_EQ(Way(MAP_COPPERWICK, CONNECTION_NORTH), Map(MAP_FERNWAY));
+    ExpectJoined(MAP_COPPERWICK, MAP_FERNWAY);
 }
 
 TEST("Every door in Copperwick leads back and has room in front of it")
