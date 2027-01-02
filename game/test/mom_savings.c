@@ -147,6 +147,7 @@ static void Start(u32 money, u32 savings, u32 state)
     VarSet(VAR_MOM_SAVINGS_STATE, state);
     SetMoney(&gSaveBlock1Ptr->money, money);
     SetMomSavings(savings);
+    VarSet(VAR_MOM_GIFTS_BOUGHT, MOM_GIFTS_COUNT); // test/mom_gifts.c is about what she buys
 }
 
 static void End(void)
@@ -163,6 +164,7 @@ static void End(void)
     VarSet(VAR_MOM_SAVINGS_STATE, MOM_HAS_NOT_ASKED);
     SetMoney(&gSaveBlock1Ptr->money, 0);
     SetMomSavings(0);
+    VarSet(VAR_MOM_GIFTS_BOUGHT, 0);
 }
 
 TEST("Mom offers to save money once Elm has the Egg, and remembers the answer")
@@ -314,6 +316,7 @@ TEST("A quarter of the winnings goes to Mom only while she saves")
     VarSet(VAR_MOM_SAVINGS_STATE, state);
     SetMoney(&gSaveBlock1Ptr->money, money);
     SetMomSavings(65500); // The sum needs both variables.
+    VarSet(VAR_MOM_GIFTS_BOUGHT, MOM_GIFTS_COUNT);
     winnings = WinBattle(&told);
     savings = GetMomSavings() - 65500;
 
@@ -331,6 +334,7 @@ TEST("A quarter of the winnings goes to Mom only while she saves")
     VarSet(VAR_MOM_SAVINGS_STATE, MOM_HAS_NOT_ASKED);
     SetMoney(&gSaveBlock1Ptr->money, 0);
     SetMomSavings(0);
+    VarSet(VAR_MOM_GIFTS_BOUGHT, 0);
 }
 
 TEST("The player keeps the winnings that do not fit with Mom")
@@ -344,6 +348,7 @@ TEST("The player keeps the winnings that do not fit with Mom")
     VarSet(VAR_MOM_SAVINGS_STATE, MOM_SAVES_MONEY);
     SetMoney(&gSaveBlock1Ptr->money, 1000);
     SetMomSavings(savings);
+    VarSet(VAR_MOM_GIFTS_BOUGHT, MOM_GIFTS_COUNT);
     winnings = WinBattle(&told);
     EXPECT_EQ(GetMomSavings(), MAX_MONEY);
     EXPECT_EQ(MONEY, 1000 + winnings - (MAX_MONEY - savings));
@@ -352,6 +357,7 @@ TEST("The player keeps the winnings that do not fit with Mom")
     VarSet(VAR_MOM_SAVINGS_STATE, MOM_HAS_NOT_ASKED);
     SetMoney(&gSaveBlock1Ptr->money, 0);
     SetMomSavings(0);
+    VarSet(VAR_MOM_GIFTS_BOUGHT, 0);
 }
 
 #endif // IS_HGSS
