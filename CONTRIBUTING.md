@@ -39,6 +39,8 @@ Before claiming implementation, put one line per acceptance criterion in Accepta
 
 In PR Evidence, use one corresponding line such as `- AC1 | Both saves reloaded at the original tile.` for each ID. Include actual counts, revision and omissions. Review the check before running it. The validator treats text as data and cannot judge whether the result proves the claim. Each reviewer must do that.
 
+Do not add a row for playing the built game or for comparing Emerald and FireRed with their pins. Both belong to the [prerelease checks](docs/releases.md#prerelease-checks).
+
 ### Change a classification
 
 Intake keeps one **Issue controls** comment on each issue. It lists every correction an invalid issue needs and records each accepted change. An invalid issue is set to `status:blocked`. Correct all listed fields, then select `status:ready`.

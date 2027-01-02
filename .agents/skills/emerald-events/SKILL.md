@@ -24,4 +24,4 @@ Follow `PetalburgWoods_EventScript_Girl` for a single-item gift. Branch on prior
 
 For a new item check `include/constants/items.h` and `src/data/items.h` for ID, price, pocket, sorting, description, icon, palette, field use and held effect. Distinguish awarding an existing item from changing its global effect. Use emerald-battle for combat behavior.
 
-Build the affected target using the setup guide. Exercise first talk, ineligible or cancelled interaction, full bag followed by retry, successful grant, repeated talk, map re-entry, and save/reload as applicable. Record expected inventory deltas and state for each. Separate observed outcomes from pending playtests.
+Cover these cases with focused tests where the harness reaches them: first talk, ineligible or cancelled interaction, full bag followed by retry, successful grant, repeated talk, map re-entry, and save/reload as applicable. Record expected inventory deltas and state for each. List the cases that need a played game for the [prerelease checks](../../../docs/releases.md#prerelease-checks).
