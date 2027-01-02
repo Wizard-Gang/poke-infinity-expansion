@@ -40,7 +40,8 @@ static const u8 sHoennWords[][11] = { _("BIRCH"), _("LITTLEROOT"), _("HOENN") };
 
 static EWRAM_DATA struct
 {
-    u32 frames, lastFrames;
+    u32 frames, lastFrames, keyboardFrames;
+    MainCallback speech; // What runs the speech, outside the keyboard.
     u32 line;         // The next line of the speech.
     bool8 oak, marill, lotad, hoenn, done;
     u16 saveStatus;
@@ -95,6 +96,9 @@ static void IntroHook(void)
         return;
 
     gTestRunnerKeys = TEST_RUNNER_KEYS_ON | keys[sIntro.frames++ % ARRAY_COUNT(keys)];
+    // On the keyboard, START moves to OK. A waits for that, because it would type a letter before.
+    if (sIntro.line == 6 && gMain.callback2 != sIntro.speech && ++sIntro.keyboardFrames < 120)
+        gTestRunnerKeys &= ~A_BUTTON;
 
     if (gMain.callback2 == CB2_NewGame)
     {
@@ -105,6 +109,8 @@ static void IntroHook(void)
         EXPECT(sIntro.marill);
         EXPECT(!sIntro.lotad);
         EXPECT(!sIntro.hoenn);
+        // The keyboard was left empty.
+        EXPECT_EQ(StringCompare(gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender == MALE ? COMPOUND_STRING("Ethan") : COMPOUND_STRING("Lyra")), 0);
         return;
     }
 
@@ -121,7 +127,10 @@ static void IntroHook(void)
         {
             StringExpandPlaceholders(sIntro.expected, sSpeech[sIntro.line]);
             if (StringCompare(sIntro.expected, sIntro.last) == 0)
+            {
                 sIntro.line++;
+                sIntro.speech = gMain.callback2;
+            }
         }
     }
 
@@ -193,6 +202,17 @@ static u32 WidestLine(const u8 *text)
         if (*text == EOS)
             return widest;
     }
+}
+
+TEST("A new Johto game suggests Ethan for a boy and Lyra for a girl")
+{
+    gSaveBlock2Ptr->playerGender = FEMALE;
+    NewGameBirchSpeech_SetDefaultPlayerName(0);
+    EXPECT_EQ(StringCompare(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Lyra")), 0);
+
+    gSaveBlock2Ptr->playerGender = MALE;
+    NewGameBirchSpeech_SetDefaultPlayerName(0);
+    EXPECT_EQ(StringCompare(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Ethan")), 0);
 }
 
 TEST("Every line of Professor Oak's speech fits in its box with the widest name")

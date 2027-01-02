@@ -477,6 +477,10 @@ static const struct MenuAction sMenuActions_Gender[] = {
     {gText_Girl, {NULL}}
 };
 
+#if IS_HGSS
+static const u8 *const sMalePresetNames[] = { COMPOUND_STRING("Ethan") };
+static const u8 *const sFemalePresetNames[] = { COMPOUND_STRING("Lyra") };
+#else
 static const u8 *const sMalePresetNames[] = {
     COMPOUND_STRING("STU"),
     COMPOUND_STRING("MILTON"),
@@ -522,6 +526,7 @@ static const u8 *const sFemalePresetNames[] = {
     COMPOUND_STRING("LUCY"),
     COMPOUND_STRING("HALIE")
 };
+#endif
 
 // The number of male vs. female names is assumed to be the same.
 // If they aren't, the smaller of the two sizes will be used and any extra names will be ignored.
