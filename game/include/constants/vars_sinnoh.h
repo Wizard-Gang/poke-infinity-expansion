@@ -31,6 +31,13 @@
 // 0: the founder has not asked yet, 1: she misses the bell's clapper, 2: the bell rings and the reward is given
 #define VAR_COPPERWICK_BELL_STATE      (SINNOH_VARS_START + 11)
 
+// 176 to 181 belong to Hushwood and Fernhollow.
+// 0: nobody has asked for the clapper of the Dusk Bell, 1: Alder has, and the Hush wait in the hollow,
+// 2: the player has the clapper, 3: the bell rings and the Gym is open
+#define VAR_FERNHOLLOW_STATE           (SINNOH_VARS_START + 16)
+// 0: one of the Hush waits at the way to Fernhollow, 1: the player has won against them
+#define VAR_HUSHWOOD_STATE             (SINNOH_VARS_START + 17)
+
 // Saltmere Path, Tidebell Cave and Saltmere: 188 to 193
 // 0: the tide bell is silent and the Gym is closed, 1: the Hush left the cave and the Gym is open, 2: the player has the Badge
 #define VAR_SALTMERE_STATE             (SINNOH_VARS_START + 28)

@@ -42,6 +42,16 @@
 #define FLAG_HIDE_COPPERWICK_RIVAL                          (SINNOH_FLAGS_START + 0x022)
 #define FLAG_RECEIVED_COPPERWICK_GYM_TM                     (SINNOH_FLAGS_START + 0x023)
 
+// 64 to 93 belong to Tollgate Road, Hushwood and Fernhollow.
+#define FLAG_ITEM_TOLLGATE_ROAD_SUPER_POTION                (SINNOH_FLAGS_START + 0x040)
+#define FLAG_ITEM_TOLLGATE_ROAD_REPEL                       (SINNOH_FLAGS_START + 0x041)
+#define FLAG_ITEM_HUSHWOOD_GREAT_BALL                       (SINNOH_FLAGS_START + 0x042)
+#define FLAG_ITEM_HUSHWOOD_NET_BALL                         (SINNOH_FLAGS_START + 0x043)
+#define FLAG_ITEM_HUSHWOOD_LEAF_STONE                       (SINNOH_FLAGS_START + 0x044)
+#define FLAG_ITEM_HUSHWOOD_SILVER_POWDER                    (SINNOH_FLAGS_START + 0x045)
+#define FLAG_RECEIVED_FERNHOLLOW_CLEANSE_TAG                (SINNOH_FLAGS_START + 0x046)
+#define FLAG_RECEIVED_TM62_FERNHOLLOW                       (SINNOH_FLAGS_START + 0x047)
+
 // Saltmere Path, Tidebell Cave and Saltmere: 124 to 153
 #define FLAG_RECEIVED_SALTMERE_SURF                         (SINNOH_FLAGS_START + 0x07C)
 #define FLAG_RECEIVED_SALTMERE_TM55                         (SINNOH_FLAGS_START + 0x07D)
