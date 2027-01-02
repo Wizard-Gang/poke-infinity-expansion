@@ -63,7 +63,9 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 `make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Parcel that Barry's mother hands over. That part covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town and their buildings. The way to Route 219 stays closed. Where the originals differ, this part follows Platinum.
 
-North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Copperwick has no way on yet. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+North of Sandgem Town the region is original. Nothing there is converted from Diamond, Pearl or Platinum. Briar Lane leads to Copperwick, a town of bell makers, where the player can bring back the lost clapper of the town's bell. Its maps use Hoenn's outdoor tiles, and its rooms use layouts from Sandgem Town. Copperwick has no way on yet.
+
+Windrow Pass, Windrow Tunnel and Larkspire are the third part of the original region: a mountain path, a cave with the Hush in a side hall, and a town whose bell guides flying Pokémon home. The Gym opens once the bell rings again. Its arrows carry the player from floor to floor, and two switches turn them around. Ansel gives the Updraft Badge there. The ways to Fernhollow and Saltmere stay closed until those maps arrive, so nobody can walk to this part yet. Its maps use tiles of Hoenn, and only the bell tower is drawn for it. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
 
 The maps, texts and scenes up to Sandgem Town come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
 

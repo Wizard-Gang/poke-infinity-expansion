@@ -1214,7 +1214,10 @@
     "VerityLakefront",
     "SandgemTown",
     "BriarLane",
-    "Copperwick"
+    "Copperwick",
+    "WindrowPass",
+    "WindrowTunnel",
+    "Larkspire"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1232,6 +1235,11 @@
     "Copperwick_PokemonCenter_1F",
     "Copperwick_Mart",
     "Copperwick_Foundry",
-    "Copperwick_House"
+    "Copperwick_House",
+    "Larkspire_PokemonCenter_1F",
+    "Larkspire_Mart",
+    "Larkspire_House1",
+    "Larkspire_House2",
+    "Larkspire_Gym"
   ]
 }

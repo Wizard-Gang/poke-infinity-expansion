@@ -10117,6 +10117,50 @@
       "border_filepath": "data/layouts/Copperwick/border.bin",
       "blockdata_filepath": "data/layouts/Copperwick/map.bin",
       "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_WINDROW_PASS",
+      "name": "WindrowPass_Layout",
+      "width": 52,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/WindrowPass/border.bin",
+      "blockdata_filepath": "data/layouts/WindrowPass/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_WINDROW_TUNNEL",
+      "name": "WindrowTunnel_Layout",
+      "width": 46,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/WindrowTunnel/border.bin",
+      "blockdata_filepath": "data/layouts/WindrowTunnel/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_LARKSPIRE",
+      "name": "Larkspire_Layout",
+      "width": 44,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SinnohLarkspire",
+      "border_filepath": "data/layouts/Larkspire/border.bin",
+      "blockdata_filepath": "data/layouts/Larkspire/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_LARKSPIRE_GYM",
+      "name": "Larkspire_Gym_Layout",
+      "width": 21,
+      "height": 28,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SinnohLarkspireGym",
+      "border_filepath": "data/layouts/Larkspire_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Larkspire_Gym/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }
