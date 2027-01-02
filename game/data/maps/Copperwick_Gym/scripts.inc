@@ -214,9 +214,15 @@ Copperwick_Gym_EventScript_GiveTM:
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_COPPERWICK_GYM_TM
 	msgbox Copperwick_Gym_Text_GarrickRope, MSGBOX_DEFAULT
+	call_if_lt VAR_FERNHOLLOW_STATE, 3, Copperwick_Gym_EventScript_GarrickFernhollow
 	msgbox Copperwick_Gym_Text_GarrickAfter, MSGBOX_DEFAULT
 	release
 	end
+
+@ A player with a full Bag may come back for the TM after the bell of Fernhollow rings again.
+Copperwick_Gym_EventScript_GarrickFernhollow:
+	msgbox Copperwick_Gym_Text_GarrickFernhollow, MSGBOX_DEFAULT
+	return
 
 Copperwick_Gym_Text_GarrickIntro:
 	.string "I am Garrick. Maren cast our bell,\n"
@@ -238,7 +244,9 @@ Copperwick_Gym_Text_BadgeInfo:
 Copperwick_Gym_Text_GarrickRope:
 	.string "One more thing. Pip blames his knot,\n"
 	.string "but I saw the rope on that cart.\p"
-	.string "It did not slip. It was cut.\p"
+	.string "It did not slip. It was cut.$"
+
+Copperwick_Gym_Text_GarrickFernhollow:
 	.string "And when the wind is right, I can\n"
 	.string "hear the bell of Fernhollow.\p"
 	.string "It has gone quiet, too.$"
