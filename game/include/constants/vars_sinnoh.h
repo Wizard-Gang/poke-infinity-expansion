@@ -30,5 +30,7 @@
 #define VAR_SANDGEM_LAB_STATE          (SINNOH_VARS_START + 10)
 // 0: the founder has not asked yet, 1: she misses the bell's clapper, 2: the bell rings and the reward is given
 #define VAR_COPPERWICK_BELL_STATE      (SINNOH_VARS_START + 11)
+// How many notes of the bell's song the floor plates have played, 0 to 3. Each one silences a pair of rods.
+#define VAR_COPPERWICK_GYM_SONG        (SINNOH_VARS_START + 12)
 
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H
