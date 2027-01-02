@@ -6,9 +6,12 @@ import { auditSinnoh, plan, planTables, report, reviewPlan, sinnohDex, sinnohExc
 
 const disk = path => readFileSync('game/' + path, 'utf8');
 const wildFile = 'src/data/wild_encounters.json', route = 'data/maps/Route201/scripts.inc', town = 'data/maps/SandgemTown/scripts.inc';
+// The rules are tested on the first part of the region alone, so that a later place with a Seel of its own breaks none of them.
+const early = /^data\/maps\/(TwinleafTown|Route201|VerityLakefront|LakeVerity|SandgemTown|BriarLane|Copperwick)(_|\/)/;
+const start = path => path.startsWith('data/maps/') && path.endsWith('/map.json') && !early.test(path) ? '{}' : disk(path);
 // Every edit works on a copy of the text that the check reads.
-const changed = edits => path => {
-  const text = disk(path), edited = edits[path] ? edits[path](text) : text;
+const changed = (edits, read = start) => path => {
+  const text = read(path), edited = edits[path] ? edits[path](text) : text;
   if (edits[path]) assert.notEqual(edited, text, 'The edit changed nothing');
   return edited;
 };
@@ -61,9 +64,13 @@ test('a Pokémon that a built place loses is named with the place', () => {
     for (const { base_label: label, land_mons: land } of list) if (label.startsWith('gSinnoh_'))
       for (const mon of land?.mons ?? []) if (mon.species === 'SPECIES_KRICKETOT') mon.species = 'SPECIES_STARLY';
   });
-  const { problems, gaps } = auditSinnoh(changed({ [wildFile]: gone }));
+  const { problems, gaps } = auditSinnoh(changed({ [wildFile]: gone }, disk));
   assert.deepEqual(problems, ['Kricketot is missing on Route 201, Lake Verity']);
   assert.ok(gaps.some(({ name }) => name === 'KRICKETUNE'));
+  const noSeel = tables(list => {
+    for (const { land_mons: land } of list) for (const mon of land?.mons ?? []) if (mon.species === 'SPECIES_SEEL') mon.species = 'SPECIES_STARLY';
+  });
+  assert.deepEqual(auditSinnoh(changed({ [wildFile]: noSeel }, disk)).problems, ['Seel is missing on Saltmere Path, Tidebell Cave, Saltmere']);
 });
 
 test('a place marked as built needs its own Pokémon and items', () => {

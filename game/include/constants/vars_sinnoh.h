@@ -31,4 +31,10 @@
 // 0: the founder has not asked yet, 1: she misses the bell's clapper, 2: the bell rings and the reward is given
 #define VAR_COPPERWICK_BELL_STATE      (SINNOH_VARS_START + 11)
 
+// Saltmere Path, Tidebell Cave and Saltmere: 188 to 193
+// 0: the tide bell is silent and the Gym is closed, 1: the Hush left the cave and the Gym is open, 2: the player has the Badge
+#define VAR_SALTMERE_STATE             (SINNOH_VARS_START + 28)
+// The tide in Saltmere's Gym. 0: the first basin is dry, 1: the second is
+#define VAR_SALTMERE_GYM_TIDE          (SINNOH_VARS_START + 29)
+
 #endif // GUARD_CONSTANTS_VARS_SINNOH_H

@@ -1214,7 +1214,11 @@
     "VerityLakefront",
     "SandgemTown",
     "BriarLane",
-    "Copperwick"
+    "Copperwick",
+    "SaltmerePath",
+    "TidebellCave",
+    "TidebellCave_BellChamber",
+    "Saltmere"
   ],
   "gMapGroup_SinnohIndoorTowns": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1233,6 +1237,12 @@
     "Copperwick_Mart",
     "Copperwick_Foundry",
     "Copperwick_House",
-    "Copperwick_Gym"
+    "Copperwick_Gym",
+    "Saltmere_PokemonCenter_1F",
+    "Saltmere_Mart",
+    "Saltmere_House1",
+    "Saltmere_House2",
+    "Saltmere_BellKeepersHouse",
+    "Saltmere_Gym"
   ]
 }

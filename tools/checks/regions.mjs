@@ -10,7 +10,7 @@ const text = file => readFileSync(new URL(file, root), 'utf8');
 const map = /^MAP_\w+$/, integer = /^-?\d+$/, flag = /^(TRUE|FALSE)$/;
 export const fields = { GAME_REGION: /^REGION_(?!NONE$|COUNT$)\w+$/, GAME_START_MAP: map, GAME_START_X: integer, GAME_START_Y: integer,
   GAME_START_IN_TRUCK: flag, GAME_START_HEAL: /^HEAL_LOCATION_\w+$/, GAME_DEX_ENDS_AT_DEOXYS: flag, GAME_HAS_CRIES: flag,
-  GAME_HAS_TIME_ENCOUNTERS: flag, GAME_HAS_FOLLOWERS: flag, GAME_USES_MACHINE_CLOCK: flag };
+  GAME_HAS_TIME_ENCOUNTERS: flag, GAME_HAS_FOLLOWERS: flag, GAME_USES_MACHINE_CLOCK: flag, GAME_SURF_BADGE: /^[1-8]$/ };
 
 // One { define, values } per block, in the order that the compiler tries them.
 export function readDescriptions(header) {

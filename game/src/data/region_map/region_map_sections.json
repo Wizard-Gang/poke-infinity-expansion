@@ -1986,6 +1986,30 @@
       "y": 9,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SALTMERE_PATH",
+      "name": "SALTMERE PATH",
+      "x": 13,
+      "y": 6,
+      "width": 1,
+      "height": 5
+    },
+    {
+      "id": "MAPSEC_TIDEBELL_CAVE",
+      "name": "TIDEBELL CAVE",
+      "x": 12,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_SALTMERE",
+      "name": "SALTMERE",
+      "x": 13,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }

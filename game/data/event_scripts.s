@@ -1195,6 +1195,16 @@ gStdScripts_End::
 	.include "data/maps/Copperwick_Foundry/scripts.inc"
 	.include "data/maps/Copperwick_House/scripts.inc"
 	.include "data/maps/Copperwick_Gym/scripts.inc"
+	.include "data/maps/SaltmerePath/scripts.inc"
+	.include "data/maps/TidebellCave/scripts.inc"
+	.include "data/maps/TidebellCave_BellChamber/scripts.inc"
+	.include "data/maps/Saltmere/scripts.inc"
+	.include "data/maps/Saltmere_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Saltmere_Mart/scripts.inc"
+	.include "data/maps/Saltmere_House1/scripts.inc"
+	.include "data/maps/Saltmere_House2/scripts.inc"
+	.include "data/maps/Saltmere_BellKeepersHouse/scripts.inc"
+	.include "data/maps/Saltmere_Gym/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif

@@ -6,7 +6,7 @@ import { checkPlaces, fields, readDescriptions, readMapSets, readRepository, rea
 // Two made-up regions with one target each. Duo stands for a combined build of two games. They reserve no ID.
 const values = { GAME_REGION: 'REGION_TEST', GAME_START_MAP: 'MAP_TEST_ROOM', GAME_START_X: '-1', GAME_START_Y: '4',
   GAME_START_IN_TRUCK: 'FALSE', GAME_START_HEAL: 'HEAL_LOCATION_TEST', GAME_DEX_ENDS_AT_DEOXYS: 'FALSE', GAME_HAS_CRIES: 'TRUE',
-  GAME_HAS_TIME_ENCOUNTERS: 'FALSE', GAME_HAS_FOLLOWERS: 'FALSE', GAME_USES_MACHINE_CLOCK: 'FALSE' };
+  GAME_HAS_TIME_ENCOUNTERS: 'FALSE', GAME_HAS_FOLLOWERS: 'FALSE', GAME_USES_MACHINE_CLOCK: 'FALSE', GAME_SURF_BADGE: '5' };
 const block = (word, define, more = {}) => '#' + word + ' defined(' + define + ')\n' + Object.entries({ ...values, ...more })
   .filter(([, value]) => value !== null).map(([name, value]) => '    #define ' + name + ' ' + value + ' // Why.\n').join('');
 const header = (sun = {}, duo = {}) => block('if', 'DUO', { GAME_REGION: 'REGION_DUO', GAME_START_MAP: 'MAP_TEST_HUT', ...duo }) + block('elif', 'SUN', sun) + '#else\n    #error "None"\n#endif\n';
@@ -65,6 +65,7 @@ test('this repository describes every engine target', () => {
   assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v8', 'gen1-frlg-v3', undefined, undefined]);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_CRIES), ['TRUE', 'TRUE', 'FALSE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_TIME_ENCOUNTERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
+  assert.deepEqual(Object.values(games).map(game => game.GAME_SURF_BADGE), ['5', '5', '5', '4']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_FOLLOWERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_USES_MACHINE_CLOCK), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.throws(() => readTargets('BUILD_NAME ?= one\nifeq (one, $(or $(BUILD), $(MAKECMDGOALS)))\n    BUILD_NAME := one\n'), /repeated build target one/);

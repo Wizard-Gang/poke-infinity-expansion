@@ -14,6 +14,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
 | `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
+| `GAME_SURF_BADGE` | Which Badge allows Surf outside of battle, by number. It is the fifth, and the fourth in the Sinnoh build, where the sea is the only way on from the fourth Gym. |
 | `GAME_HAS_FOLLOWERS` | Whether the lead Pokémon walks behind the player. Only the HeartGold / SoulSilver build has it on. A scene where it would stand in the way starts with `startfollowerscene` and runs `endfollowerscene` before every way out. |
 
 Other parts of a region already have one source. Do not copy them into the description.
@@ -82,6 +83,15 @@ Some things in that part differ from Platinum for now:
 - The encounter rate in the grass is 20 where Platinum has 30. Platinum turns away 60% of the tries first, so its 30 means a battle on about 12% of the steps. This engine has no such rule, and its 20 means about 11%. 30 would mean about 17%.
 
 The trainers' teams are in `game/src/data/trainers_sinnoh.party`, which only this build includes.
+
+### Saltmere
+
+Saltmere Path, Tidebell Cave and Saltmere are original content. Their layouts are new and use Hoenn's tiles. The road north to Larkspire and the sea east to Gullwater stay closed until those maps arrive, so no other map leads here yet.
+
+- The town's bell hangs in a chamber at the north end of the cave. The Hush has taken its clapper, which stays missing. `VAR_SALTMERE_STATE` opens the Gym once the Hush has left.
+- The Gym has two basins, and its tide stones drain one and fill the other. `VAR_SALTMERE_GYM_TIDE` keeps the tide, and the map draws both basins when it loads.
+- Halvard gives the Tide Badge, the fourth one. Orla, the bell keeper, then gives HM03 in her house on the beach.
+- A breeder in Saltmere gives the two first partners that the player didn't choose, at level 20.
 
 ## Adding a game
 
