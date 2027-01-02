@@ -1,0 +1,244 @@
+{
+  "id": "MAP_SANDGEM_TOWN",
+  "name": "SandgemTown",
+  "layout": "LAYOUT_SANDGEM_TOWN",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_SINNOH",
+  "region_map_section": "MAPSEC_SANDGEM_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE201",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 27,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_EventScript_Youngster",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_BREEDER_M",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 11,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_EventScript_PokemonBreederM",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_BREEDER_F",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 23,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_EventScript_PokemonBreederF",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_RIVAL",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_RIVAL"
+    },
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_ASSISTANT",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 8,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_ASSISTANT"
+    },
+    {
+      "local_id": "LOCALID_SANDGEM_TOWN_PROF_ROWAN",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_PROF_ROWAN"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 27,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_LAB",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_ASSISTANTS_HOUSE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_SANDGEM_TOWN_STATE",
+      "var_value": "0",
+      "script": "SandgemTown_EventScript_AssistantLeadToLab"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SandgemTown_EventScript_SignboardPokemonResearchLab"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SandgemTown_EventScript_SignboardAssistantsHouse"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SandgemTown_EventScript_MapSignpost"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SandgemTown_EventScript_SignboardPokemonCenter"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SandgemTown_EventScript_SignboardPokeMart"
+    }
+  ]
+}

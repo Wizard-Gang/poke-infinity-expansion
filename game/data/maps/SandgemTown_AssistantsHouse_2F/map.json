@@ -1,0 +1,38 @@
+{
+  "id": "MAP_SANDGEM_TOWN_ASSISTANTS_HOUSE_2F",
+  "name": "SandgemTown_AssistantsHouse_2F",
+  "layout": "LAYOUT_SANDGEM_TOWN_ASSISTANTS_HOUSE_2F",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_SINNOH",
+  "region_map_section": "MAPSEC_SANDGEM_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SANDGEM_TOWN_ASSISTANTS_HOUSE_1F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SandgemTown_AssistantsHouse_2F_EventScript_PC"
+    }
+  ]
+}

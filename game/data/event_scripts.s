@@ -1171,7 +1171,24 @@ gStdScripts_End::
 
 .if IS_DPPT
 
-	.include "data/maps/SinnohTestRoom/scripts.inc"
+	.include "data/maps/TwinleafTown/scripts.inc"
+	.include "data/maps/Route201/scripts.inc"
+	.include "data/maps/VerityLakefront/scripts.inc"
+	.include "data/maps/LakeVerity/scripts.inc"
+	.include "data/maps/SandgemTown/scripts.inc"
+	.include "data/maps/TwinleafTown_PlayersHouse_1F/scripts.inc"
+	.include "data/maps/TwinleafTown_RivalsHouse_1F/scripts.inc"
+	.include "data/maps/TwinleafTown_House1/scripts.inc"
+	.include "data/maps/TwinleafTown_House2/scripts.inc"
+	.include "data/maps/TwinleafTown_PlayersHouse_2F/scripts.inc"
+	.include "data/maps/TwinleafTown_RivalsHouse_2F/scripts.inc"
+	.include "data/maps/SandgemTown_Lab/scripts.inc"
+	.include "data/maps/SandgemTown_Mart/scripts.inc"
+	.include "data/maps/SandgemTown_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/SandgemTown_AssistantsHouse_1F/scripts.inc"
+	.include "data/maps/SandgemTown_House/scripts.inc"
+	.include "data/maps/SandgemTown_AssistantsHouse_2F/scripts.inc"
+	.include "data/scripts/sinnoh.inc"
 
 .endif
 
@@ -1213,6 +1230,9 @@ EventScript_AfterWhiteOutHealMsg::
 	return
 
 EventScript_AfterWhiteOutMomHeal::
+.if IS_DPPT
+	goto Sinnoh_EventScript_AfterWhiteOutMomHeal
+.endif
 	lockall
 	textcolor NPC_TEXT_COLOR_FEMALE
 	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_WalkInPlaceFasterDown

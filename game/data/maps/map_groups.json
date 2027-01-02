@@ -77,9 +77,11 @@
     "gMapGroup_IndoorSevenIslandRoute_Frlg"
   ],
   "region_groups": [
-    "gMapGroup_SinnohTest",
+    "gMapGroup_SinnohLakeVerity",
     "gMapGroup_JohtoTownsAndRoutes",
-    "gMapGroup_JohtoIndoorTowns"
+    "gMapGroup_JohtoIndoorTowns",
+    "gMapGroup_SinnohTownsAndRoutes",
+    "gMapGroup_SinnohIndoorTowns"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1168,8 +1170,8 @@
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
   ],
-  "gMapGroup_SinnohTest": [
-    "SinnohTestRoom"
+  "gMapGroup_SinnohLakeVerity": [
+    "LakeVerity"
   ],
   "gMapGroup_JohtoTownsAndRoutes": [
     "NewBarkTown",
@@ -1205,5 +1207,25 @@
     "SproutTower_1F",
     "SproutTower_2F",
     "SproutTower_3F"
+  ],
+  "gMapGroup_SinnohTownsAndRoutes": [
+    "TwinleafTown",
+    "Route201",
+    "VerityLakefront",
+    "SandgemTown"
+  ],
+  "gMapGroup_SinnohIndoorTowns": [
+    "TwinleafTown_PlayersHouse_1F",
+    "TwinleafTown_RivalsHouse_1F",
+    "TwinleafTown_House1",
+    "TwinleafTown_House2",
+    "TwinleafTown_PlayersHouse_2F",
+    "TwinleafTown_RivalsHouse_2F",
+    "SandgemTown_Lab",
+    "SandgemTown_Mart",
+    "SandgemTown_PokemonCenter_1F",
+    "SandgemTown_AssistantsHouse_1F",
+    "SandgemTown_House",
+    "SandgemTown_AssistantsHouse_2F"
   ]
 }

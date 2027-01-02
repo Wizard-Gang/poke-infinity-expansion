@@ -290,6 +290,7 @@
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 
 #include "constants/vars_johto.h"
+#include "constants/vars_sinnoh.h"
 
 #endif
 

@@ -30,11 +30,11 @@
     #define GAME_HAS_FOLLOWERS       TRUE
 #elif defined(PLATINUM)
     #define GAME_REGION              REGION_SINNOH
-    #define GAME_START_MAP           MAP_SINNOH_TEST_ROOM // Until Sinnoh has a map.
-    #define GAME_START_X             4
+    #define GAME_START_MAP           MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F
+    #define GAME_START_X             3
     #define GAME_START_Y             6
     #define GAME_START_IN_TRUCK      FALSE
-    #define GAME_START_HEAL          HEAL_LOCATION_SINNOH_TEST_ROOM
+    #define GAME_START_HEAL          HEAL_LOCATION_TWINLEAF_TOWN
     #define GAME_DEX_ENDS_AT_DEOXYS  FALSE
     #define GAME_HAS_CRIES           FALSE // Like HeartGold, to leave room for the maps. See #246.
     #define GAME_HAS_TIME_ENCOUNTERS FALSE

@@ -57,7 +57,22 @@ Its regional Pokédex has the 256 Pokémon of the Johto list in HeartGold and So
 
 ## The Sinnoh build
 
-`make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. It has no Sinnoh content yet. A new game starts in `SinnohTestRoom`, a made-up room on a layout that Emerald already has, and fainting leads back there. It uses Emerald's numbers for flags, variables and trainers until Sinnoh's claims arrive. Remove the room and its respawn point when Sinnoh has its own first map.
+`make -C game platinum` builds Diamond, Pearl and Platinum as one unreleased game. A new game starts in the player's bedroom in Twinleaf Town. The story goes on to the Parcel that Barry's mother hands over. It covers Twinleaf Town, Route 201, Verity Lakefront, Lake Verity, Sandgem Town and their buildings. The ways to Routes 202 and 219 stay closed until those maps arrive. Where the originals differ, this part follows Platinum. Read [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9) for the next parts.
+
+The maps, texts and scenes come from [pret's pokeplatinum](https://github.com/pret/pokeplatinum). The Nintendo DS draws its maps as 3D models, so the tiles here are pictures of those models in the 16 colors per palette that this hardware has.
+
+Some things differ from Platinum for now:
+
+- Barry doesn't walk behind the player to the lake. He runs ahead and waits there, and he calls out when the player goes the other way. A partner who follows would change the saves of every game.
+- The rival is always called Barry. The player names him in the introduction, which is still Emerald's.
+- The Pokédex has no Sinnoh order and there is no Sinnoh map. The Journal is story text.
+- People use sprites that the engine already has, such as Wally for Barry, Professor Birch for Rowan and Steven for Cyrus. The music comes from Hoenn and Kanto.
+- Water doesn't move, doors don't open and wild Pokémon are the same at every time of day.
+- The Pokémon Center has one floor.
+- Two items are missing, because the player can't reach them yet: the hidden Odd Keystone at tile 11, 29 in Twinleaf Town and TM38 at tile 25, 54 on the west bank of Lake Verity. The part that brings Surf adds them.
+- The encounter rate in the grass is 20 where Platinum has 30. Platinum turns away 60% of the tries first, so its 30 means a battle on about 12% of the steps. This engine has no such rule, and its 20 means about 11%. 30 would mean about 17%.
+
+Barry's teams are in `game/src/data/trainers_sinnoh.party`, which only this build includes.
 
 ## Adding a game
 

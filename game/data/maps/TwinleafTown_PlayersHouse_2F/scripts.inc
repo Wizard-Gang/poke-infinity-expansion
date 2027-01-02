@@ -1,0 +1,485 @@
+TwinleafTown_PlayersHouse_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TwinleafTown_PlayersHouse_2F_OnFrame
+	.byte 0
+
+TwinleafTown_PlayersHouse_2F_OnFrame:
+	map_script_2 VAR_TWINLEAF_BEDROOM_TV_STATE, 0, TwinleafTown_PlayersHouse_2F_EventScript_ConcludeSpecialProgram
+	.2byte 0
+
+TwinleafTown_PlayersHouse_2F_EventScript_Wii::
+	msgbox TwinleafTown_PlayersHouse_2F_Text_ItsAWii, MSGBOX_SIGN
+	end
+
+TwinleafTown_PlayersHouse_2F_EventScript_PC::
+	lockall
+	msgbox TwinleafTown_PlayersHouse_2F_Text_PCPokemonBasics, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+TwinleafTown_PlayersHouse_2F_EventScript_ScrollingSignpost::
+	msgbox TwinleafTown_PlayersHouse_2F_Text_XButtonOpensMenu, MSGBOX_SIGN
+	end
+
+TwinleafTown_PlayersHouse_2F_EventScript_TV::
+	msgbox TwinleafTown_PlayersHouse_2F_Text_MomBoughtTVAsGift, MSGBOX_SIGN
+	end
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalNorth::
+	setvar VAR_TEMP_1, 0
+	goto TwinleafTown_PlayersHouse_2F_EventScript_Rival
+
+TwinleafTown_PlayersHouse_2F_EventScript_Rival:
+	lockall
+	clearflag FLAG_HIDE_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	addobject LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalEnterRoom
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	playbgm MUS_RG_ENCOUNTER_RIVAL, FALSE
+	msgbox TwinleafTown_PlayersHouse_2F_Text_ThereYouAre, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_1, 0, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerNorth
+	call_if_eq VAR_TEMP_1, 1, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerWest
+	call_if_eq VAR_TEMP_1, 2, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerEast
+	call_if_eq VAR_TEMP_1, 3, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerSouth
+	msgbox TwinleafTown_PlayersHouse_2F_Text_ProfRowanWouldGivePokemon, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalExclamationMark
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	call_if_eq VAR_TEMP_1, 0, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCNorth
+	call_if_eq VAR_TEMP_1, 1, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCWest
+	call_if_eq VAR_TEMP_1, 2, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCEast
+	call_if_eq VAR_TEMP_1, 3, TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCSouth
+	msgbox TwinleafTown_PlayersHouse_2F_Text_IsThisANewPC, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_1, 0, TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackNorth
+	call_if_eq VAR_TEMP_1, 1, TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackWest
+	call_if_eq VAR_TEMP_1, 2, TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackEast
+	call_if_eq VAR_TEMP_1, 3, TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackSouth
+	msgbox TwinleafTown_PlayersHouse_2F_Text_WhereWasI, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_1, 0, TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerNorth
+	call_if_eq VAR_TEMP_1, 1, TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerWest
+	call_if_eq VAR_TEMP_1, 2, TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerEast
+	call_if_eq VAR_TEMP_1, 3, TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerSouth
+	msgbox TwinleafTown_PlayersHouse_2F_Text_SeeProfRowanAndGetPokemon, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_1, 0, TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveNorth
+	call_if_eq VAR_TEMP_1, 1, TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveWest
+	call_if_eq VAR_TEMP_1, 2, TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveEast
+	call_if_eq VAR_TEMP_1, 3, TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveSouth
+	playse SE_EXIT
+	removeobject LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	fadedefaultbgm
+	waitse
+	setflag FLAG_HIDE_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	setvar VAR_TWINLEAF_BEDROOM_STATE, 1
+	releaseall
+	end
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerNorth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerFaceRivalLongDelay
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerNorth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerWest:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerFaceRivalShortDelay
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerWest
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerEast:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerEast
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPlayerSouth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerFaceRivalShortDelay
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerSouth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCNorth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCNorth
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCNorth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCWest:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCWest
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCWest
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCEast:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCEast
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCEast
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalApproachPCSouth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCSouth
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCSouth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackNorth:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackNorth
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackWest:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackWest
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackEast:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackEast
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalTurnBackSouth:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackSouth
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerNorth:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerNorth
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerWest:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerWest
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerEast:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerEast
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalWalkBackToPlayerSouth:
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerSouth
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveNorth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalLeave
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveNorth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveWest:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalLeave
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveWest
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveEast:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalLeave
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveEast
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalLeaveSouth:
+	applymovement LOCALID_PLAYER, TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalLeave
+	applymovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL, TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveSouth
+	waitmovement LOCALID_PLAYER
+	waitmovement LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	return
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalWest::
+	setvar VAR_TEMP_1, 1
+	goto TwinleafTown_PlayersHouse_2F_EventScript_Rival
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalEast::
+	setvar VAR_TEMP_1, 2
+	goto TwinleafTown_PlayersHouse_2F_EventScript_Rival
+
+TwinleafTown_PlayersHouse_2F_EventScript_RivalSouth::
+	setvar VAR_TEMP_1, 3
+	goto TwinleafTown_PlayersHouse_2F_EventScript_Rival
+
+TwinleafTown_PlayersHouse_2F_EventScript_ConcludeSpecialProgram::
+	lockall
+	setvar VAR_TWINLEAF_BEDROOM_TV_STATE, 1
+	msgbox TwinleafTown_PlayersHouse_2F_Text_ConcludesSpecialProgram, MSGBOX_DEFAULT
+	msgbox TwinleafTown_PlayersHouse_2F_Text_SeeYouNextWeek, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalEnterRoom:
+	walk_fast_left
+	walk_fast_left
+	emote_exclamation_mark
+	delay_16
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalExclamationMark:
+	emote_exclamation_mark
+	delay_16
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerFaceRivalLongDelay:
+	delay_16
+	delay_8
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerNorth:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerFaceRivalShortDelay:
+	delay_16
+	delay_16
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerWest:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerEast:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPlayerSouth:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCNorth:
+	delay_16
+	delay_16
+	walk_in_place_fast_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCNorth:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCWest:
+	delay_16
+	walk_in_place_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCWest:
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_in_place_fast_up
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCEast:
+	delay_16
+	walk_in_place_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCEast:
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_in_place_fast_up
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalApproachPCSouth:
+	delay_16
+	walk_in_place_left
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalApproachPCSouth:
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackNorth:
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackWest:
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackEast:
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalTurnBackSouth:
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerNorth:
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerWest:
+	walk_fast_right
+	walk_fast_down
+	walk_in_place_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerEast:
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalWalkBackToPlayerSouth:
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_PlayerWatchRivalLeave:
+	delay_16
+	delay_16
+	walk_in_place_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveNorth:
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveWest:
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveEast:
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Movement_RivalLeaveSouth:
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+TwinleafTown_PlayersHouse_2F_Text_ItsAWii:
+	.string "It’s a Wii!\n"
+	.string "It’s controlled by a Wii Remote!$"
+
+TwinleafTown_PlayersHouse_2F_Text_PCPokemonBasics:
+	.string "{PLAYER} checked the PC.\p"
+	.string "Pokémon Basics...\p"
+	.string "People live alongside Pokémon in\n"
+	.string "this world.\p"
+	.string "The people that battle Pokémon are\n"
+	.string "called Pokémon Trainers.$"
+
+TwinleafTown_PlayersHouse_2F_Text_XButtonOpensMenu:
+	.string "The START Button\n"
+	.string "opens the menu!$"
+
+TwinleafTown_PlayersHouse_2F_Text_MomBoughtTVAsGift:
+	.string "Mom bought this TV as a gift.$"
+
+TwinleafTown_PlayersHouse_2F_Text_ThereYouAre:
+	.string "{RIVAL}: There you are!$"
+
+TwinleafTown_PlayersHouse_2F_Text_ProfRowanWouldGivePokemon:
+	.string "Hey, {PLAYER}!\n"
+	.string "Did you just see the TV? Sure you did!\p"
+	.string "Prof. Rowan’s that really important\n"
+	.string "guy who studies Pokémon, right?\p"
+	.string "That means he must have lots and lots\n"
+	.string "of Pokémon.\p"
+	.string "So, if we ask him, I bet he’d give us\n"
+	.string "some Pokémon!$"
+
+TwinleafTown_PlayersHouse_2F_Text_IsThisANewPC:
+	.string "Oh, hey!\n"
+	.string "Is this a new PC?!$"
+
+TwinleafTown_PlayersHouse_2F_Text_WhereWasI:
+	.string "{RIVAL}: Uh...\n"
+	.string "Where was I?$"
+
+TwinleafTown_PlayersHouse_2F_Text_SeeProfRowanAndGetPokemon:
+	.string "Oh, right, right! We’re going to go see\n"
+	.string "Prof. Rowan and get some Pokémon.\p"
+	.string "I’ll be waiting outside.\p"
+	.string "OK, {PLAYER}? If you’re late, I’m\n"
+	.string "fining you $10 million!$"
+
+TwinleafTown_PlayersHouse_2F_Text_ConcludesSpecialProgram:
+	.string "That concludes our special program,\n"
+	.string "“Let’s Ask Prof. Rowan!”\p"
+	.string "Brought to you by Jubilife TV on\n"
+	.string "Nationwide Net!$"
+
+TwinleafTown_PlayersHouse_2F_Text_SeeYouNextWeek:
+	.string "See you next week, same time,\n"
+	.string "same channel!$"

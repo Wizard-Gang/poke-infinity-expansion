@@ -13,6 +13,9 @@ test('every active scope uses the registry while Kanto numbering differs', () =>
   assert.deepEqual(ids('TRAINER_YOUNGSTER_BEN'), [865, 1, 865, 865]);
   assert.deepEqual(ids('TRAINER_JOHTO_COOLTRAINER_MEGAN'), [1488, 1488, 1488]);
   assert.deepEqual(ids('FLAG_KANTO_BADGE01_GET'), [5632, 5632, 5632]);
+  assert.deepEqual(ids('FLAG_HIDE_LAKE_VERITY_CYRUS'), [7168, 7168, 7168]);
+  assert.deepEqual(ids('VAR_TWINLEAF_BEDROOM_TV_STATE'), [16880, 16880, 16880]);
+  assert.deepEqual(ids('TRAINER_SINNOH_RIVAL_TURTWIG'), [2240, 2240, 2240]);
   assert.deepEqual(ids('ITEM_TM01'), [582]);
   assert.deepEqual(ids('ITEM_TM100'), [681]);
   assert.deepEqual(ids('ITEM_FIELD_ARROW'), []);
@@ -44,6 +47,7 @@ test('reserved offsets 768-779 and daily offsets 51-63 conflict only in a shared
 
 test('unregistered, held and zero extension IDs are refused', () => {
   assert.throws(() => audit(add('flags_johto', '#define FLAG_OUTSIDE (JOHTO_FLAGS_START + 768)')), /unregistered FLAG_OUTSIDE/);
+  assert.throws(() => audit(add('vars_sinnoh', '#define VAR_OUTSIDE (SINNOH_VARS_START + 160)')), /unregistered VAR_OUTSIDE/);
   assert.throws(() => audit(add('vars_kanto', '#define VAR_OUTSIDE 0')), /invalid zero ID/);
   assert.throws(() => audit(change('save', s => s.replace('CARTRIDGE_ID CARTRIDGE_FRLG', 'CARTRIDGE_ID CARTRIDGE_PLAZA'))),
     /firered selects a held cartridge/);

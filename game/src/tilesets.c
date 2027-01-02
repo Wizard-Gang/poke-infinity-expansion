@@ -6,3 +6,4 @@
 #include "data/tilesets/metatiles.h"
 #include "data/tilesets/headers.h"
 #include "data/tilesets/johto.h"
+#include "data/tilesets/sinnoh.h"

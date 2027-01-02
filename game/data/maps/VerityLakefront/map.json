@@ -1,0 +1,95 @@
+{
+  "id": "MAP_VERITY_LAKEFRONT",
+  "name": "VerityLakefront",
+  "layout": "LAYOUT_VERITY_LAKEFRONT",
+  "music": "MUS_RG_ROUTE1",
+  "region": "REGION_SINNOH",
+  "region_map_section": "MAPSEC_VERITY_LAKEFRONT",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE201",
+      "offset": 32,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_VERITY_LAKEFRONT_RIVAL",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 51,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VerityLakefront_EventScript_Rival",
+      "flag": "FLAG_HIDE_VERITY_LAKEFRONT_RIVAL"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 49,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_VERITY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 48,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_VERITY",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_VERITY_LAKEFRONT_STATE",
+      "var_value": "0",
+      "script": "VerityLakefront_EventScript_WereAtTheLake"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_VERITY_LAKEFRONT_STATE",
+      "var_value": "0",
+      "script": "VerityLakefront_EventScript_WereAtTheLake"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VerityLakefront_EventScript_TrainerTipsSignpost"
+    },
+    {
+      "type": "hidden_item",
+      "x": 54,
+      "y": 49,
+      "elevation": 3,
+      "item": "ITEM_TINY_MUSHROOM",
+      "flag": "FLAG_HIDDEN_ITEM_VERITY_LAKEFRONT_TINY_MUSHROOM",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}
