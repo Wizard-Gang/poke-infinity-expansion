@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { compare, memory } from '../tools/checks/budgets.mjs';
 
+const { targets } = JSON.parse(readFileSync('docs/contracts/targets.json', 'utf8'));
 function log(rom = 30000000, ewram = 241548, iwram = 25000) {
   return [
     'Memory region         Used Size  Region Size  %age Used',
@@ -12,7 +14,7 @@ function log(rom = 30000000, ewram = 241548, iwram = 25000) {
 }
 
 function pair() {
-  return ['emerald', 'firered'].map(target => ({
+  return Object.keys(targets).map(target => ({
     target, revision: 'b'.repeat(40), compiler: 'GCC 13.3.1', flags: '-O2',
     runner: 'fixture', emulator: 'synthetic-v1', trace: 'neutral boot',
     warmup: 120, samples: 20, romBytes: 30000001,
@@ -21,7 +23,7 @@ function pair() {
   }));
 }
 
-test('two comparable targets retain per-run median and nearest-rank p95', () => {
+test('comparable targets retain per-run median and nearest-rank p95', () => {
   const { results, status, frameLimitUs } = compare(pair());
   assert.equal(results.firered.memory.EWRAM.free, 20596);
   assert.equal(results.emerald.memory.EWRAM.free, 20444);
@@ -76,11 +78,12 @@ test('mixed or incomplete comparison inputs cannot pass', () => {
     delete reports[1][field];
     assert.throws(() => compare(reports));
   }
-  const [a, b] = pair();
+  const [a, b, ...rest] = pair();
   assert.throws(() => compare([a]));
-  assert.throws(() => compare([a, a]));
+  assert.throws(() => compare([a, b, ...rest].slice(1)));
+  assert.throws(() => compare([a, a, ...rest]));
   for (const runs of [undefined, [], [a.runs[0]], [...a.runs, a.runs[0]], [[1], [1]],
-    [a.runs[0], Array(20).fill(-1)]]) assert.throws(() => compare([a, { ...b, runs }]));
+    [a.runs[0], Array(20).fill(-1)]]) assert.throws(() => compare([a, { ...b, runs }, ...rest]));
 });
 
 test('absent timing remains pending and cannot mask a rejected cartridge', () => {

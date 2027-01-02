@@ -1,10 +1,11 @@
 # Native behavior comparisons
 
-Follow the [toolchain setup](../toolchain.md) and run both commands from the repository root. They use test cartridges with disposable memory. No personal trainer or browser session is needed.
+Follow the [toolchain setup](../toolchain.md) and run each command from the repository root. They use test cartridges with disposable memory. No personal trainer or browser session is needed.
 
 ```sh
 node tools/checks/games.mjs emerald
 node tools/checks/games.mjs firered
+node tools/checks/games.mjs heartgold
 ```
 
 The comparison uses [native tests](../../game/test). Reproduce its expectations with the inputs below. Each invocation builds the committed game, verifies the host pin, then runs the native tests without the host build flag. FireRed and LeafGreen share one run with BUILD=firered. This evidence covers common code only.
@@ -14,10 +15,11 @@ The comparison uses [native tests](../../game/test). Reproduce its expectations 
 | Emerald | 12 of 12 named assertions passed, 7 of 7 field samples matched | No regional playthrough |
 | FireRed | 12 of 12 named assertions passed, 7 of 7 field samples matched on gen1-frlg | No independent edition selection |
 | LeafGreen | Same gen1-frlg results | No additional execution |
+| HeartGold / SoulSilver | 12 of 12 named assertions passed, 7 of 7 field samples matched on gen2-hgss | One combined build, so no edition selection. Followers are on in this game. |
 
 ## Replay matrix
 
-Each row runs on both targets. The runner reports the game, current source revision, baseline revision, expected and observed verdict per case and field sample counts. PASS means the named native assertions below held. Only the field records have a separate byte comparison.
+Each row runs on every target. The runner reports the game, current source revision, baseline revision, expected and observed verdict per case and field sample counts. PASS means the named native assertions below held. Only the field records have a separate byte comparison.
 
 | Input and scenario | Expected observation |
 | --- | --- |

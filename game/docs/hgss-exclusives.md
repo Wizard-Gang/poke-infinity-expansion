@@ -1,6 +1,6 @@
 # HeartGold and SoulSilver exclusives in one ROM
 
-`make heartgold` builds one unreleased ROM for both games. Every Pokémon that only one of them had must be found in a single save. The maps arrive in parts, so most are not there yet.
+`make heartgold` builds one ROM for both games. Every Pokémon that only one of them had must be found in a single save. The maps arrive in parts, so most are not there yet.
 
 "In the two games" names the places with the Pokémon in HeartGold or SoulSilver. "Here" names those that this build already has. Pokémon of events and the Pokéwalker are left out.
 

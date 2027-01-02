@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { make } from '../platform/scripts/game.js';
@@ -93,6 +93,10 @@ test('the command refuses a target without a contract', () => {
     assert.equal(spawnSync(process.execPath, ['tools/checks/games.mjs', ...args]).status, 1, args.join(' '));
 });
 
+// Each test file of a region belongs to the check of its game, so a new file can't be left out.
+const storyTests = (region, more) => [...readdirSync('game/test').filter(file => file.startsWith(region + '_') && file.endsWith('.c')),
+  ...more.map(name => name + '.c')].map(file => 'test/' + file);
+
 const workflow = name => readFileSync('.github/workflows/' + name + '.yml', 'utf8');
 
 test('every PR and main push runs a real games check without a game build', () => {
@@ -120,7 +124,8 @@ test('only protected preparation checks out the selected game candidate for the 
   const targets = [...receipt.matchAll(/^ +node tools\/checks\/games\.mjs (\w+)$/gm)].map(m => m[1]);
   assert.deepEqual(targets.sort(), Object.keys(live.targets).sort());
   assert.deepEqual([...groups].sort(), ['login', 'matches', 'service', 'slots']);
-  const required = { emerald: ['Host', 'Plaza', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'], firered: ['Host', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'] };
+  const required = { emerald: ['Host', 'Plaza', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'], firered: ['Host', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call'],
+    heartgold: ['Host', 'Save', 'Avatar', 'Clock', 'Follower', 'Badge', 'TMs', 'Match call', ...storyTests('johto', ['apricorn_tree', 'mom_gifts', 'mom_savings', 'pokegear_clock'])] };
   assert.deepEqual(targets.sort(), Object.keys(required).sort());
   for (const [target, filters] of Object.entries(required)) {
     const configured = live.targets[target].tests;
@@ -172,10 +177,8 @@ test('the site selects every shipped game and a complete disposable registration
   const { chooseCartridge } = await import('../platform/web/cartridges.js');
   const c = readContract(), r = readRegistrations('a'.repeat(40));
   const current = checkTargets(c, r);
-  for (const name of ['heartgold', 'platinum']) {
-    assert.ok(current.notShipped.includes(name));
-    assert.ok(!current.shipped.includes(name));
-  }
+  assert.deepEqual(current.shipped, ['emerald', 'firered', 'heartgold']);
+  assert.deepEqual(current.notShipped, ['platinum']);
   const source = c.targets.firered;
   const target = c.targets.synthetic = { ...source, game: 'fixture', cartridge: 65535, saveId: 'fixture-slot' };
   const entry = structuredClone(r.release.find(item => item.key.target === 'firered'));
@@ -208,7 +211,8 @@ test('preflight rejects incomplete or ambiguous registrations', () => {
     change(c.targets, r, r.release[1]);
     assert.throws(() => checkTargets(c, r), reason);
   }
-  reject((t, r) => r.release.pop(), /does not ship/);
+  for (const { key: { target } } of registry.release)
+    reject((t, r) => r.release = r.release.filter(({ key }) => key.target !== target), new RegExp('does not ship ' + target));
   reject((t, r) => r.engine.push('firered'), /one engine/);
   reject((t, r) => r.host.capabilities ^= 1, /capabilities/);
   reject((t, r, e) => e.key.flags.pop(), /build flags/);

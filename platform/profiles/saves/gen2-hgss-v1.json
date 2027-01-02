@@ -1,0 +1,11 @@
+{
+  "flashSize": 131072,
+  "clockSize": 16,
+  "sectors": 17,
+  "sectorSize": 4096,
+  "checksumSize": 4084,
+  "signature": "0x08012025",
+  "schema": { "sector": 0, "offset": 144, "value": 7 },
+  "cartridge": { "sector": 0, "offset": 146, "value": 2 },
+  "layouts": ["080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579"]
+}

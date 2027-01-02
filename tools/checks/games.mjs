@@ -179,7 +179,7 @@ async function check(name) {
   const { dir } = gameBuild(profile, revision), flags = key.flags.filter(flag => flag !== 'HOST=1');
   const logs = new Map();
   for (const { filter, passed, total } of runTests([...contract.targets[name].tests, battleCase], filter => {
-    const log = 'check-' + name + '-' + filter + '.log';
+    const log = 'check-' + name + '-' + filter.replace(/\W+/g, '-') + '.log'; // A filter can be a test file.
     make(dir, log, 'check', 'TESTS=' + filter, ...flags);
     const output = readFileSync(join(dir, 'build', log), 'utf8');
     logs.set(filter, output);

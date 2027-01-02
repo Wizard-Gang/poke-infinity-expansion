@@ -1,5 +1,5 @@
-// A build of two cartridges: the list after sign-in, one ROM download, a save for each, and one World.
-// Emerald opens with a synthetic save, and the second cartridge with a new game. Disposable trainers only.
+// A build of two or more cartridges: the list after sign-in, one ROM download, a save for each, and one World.
+// Emerald opens with a synthetic save, and every other cartridge with a new game. Disposable trainers only.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { pack } from '../web/save-check.js';
@@ -11,7 +11,7 @@ assert.equal(new URL(origin).hostname, 'localhost');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] });
 try {
   const build = await (await fetch(origin + '/build.json')).json();
-  const [other] = build.others;
+  const [other, ...rest] = build.others;
   const list = d => d.page.locator('#cartridges');
   const listed = d => list(d).waitFor({ state: 'visible', timeout: 30000 });
   const choose = (d, id) => d.page.locator('[data-cartridge="' + id + '"]').click();
@@ -36,10 +36,10 @@ try {
   await first.signUp(origin);
   await listed(first);
   await first.shot('list');
-  assert.deepEqual(await list(first).locator('button').allInnerTexts().then(all => all.map(text => text.split('\n')[0])), [build.title, other.title]);
+  assert.deepEqual(await list(first).locator('button').allInnerTexts().then(all => all.map(text => text.split('\n')[0])), [build, ...build.others].map(({ title }) => title));
   await first.page.waitForTimeout(1000);
   assert.deepEqual([first.world, first.roms], [0, []]);
-  console.log('The list shows', build.title, 'and', other.title, 'before the World and before a ROM.');
+  console.log('The list shows', [build, ...build.others].map(({ title }) => title).join(', '), 'before the World and before a ROM.');
 
   // 2. Emerald, with a save of its own. Only its ROM comes down.
   first.account = (await (await api(first, 'session')).json()).account;
@@ -84,6 +84,26 @@ try {
   assert.deepEqual(first.roms, ['/' + other.file]);
   await first.play('Enter did not open the last cartridge', 200);
   console.log('Each cartridge continued its own save, and Enter opened the last one.');
+
+  for (const game of rest) {
+    first.state = null;
+    await reopen(first, game.id);
+    assert.deepEqual(first.roms, ['/' + game.file]);
+    await first.play('no new game in ' + game.title);
+    await first.save();
+    const at = first.at().join(), saved = await slots(first);
+    first.state = null;
+    await reopen(first, game.id);
+    await first.play(game.title + ' lost its save', 200);
+    assert.equal(first.at().join(), at);
+    assert.deepEqual(Object.keys(saved).sort(), [...Object.keys(revisions), ...rest.slice(0, rest.indexOf(game) + 1).map(({ saveId }) => saveId)].sort());
+    console.log(game.title, 'started a new game, saved and continued at', at);
+  }
+  if (rest.length) {
+    first.state = null;
+    await reopen(first, other.id);
+    await first.play(other.title + ' lost its save', 200);
+  }
 
   // 5. One World: both count. A trainer in Emerald stands on a map, and one in the other cartridge on none,
   //    although its page says where they are. So neither can invite the other.

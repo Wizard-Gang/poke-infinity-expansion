@@ -29,11 +29,11 @@ function makeSite(t, edit = () => {}, texts = {}) {
     rmSync(base, { recursive: true, force: true });
   });
   mkdirSync(dist);
-  const emerald = game('emerald', texts.emerald), red = game('firered', texts.firered);
+  const emerald = game('emerald', texts.emerald), others = Object.keys(targets).slice(1).map(name => game(name, texts[name]));
   const saveProfiles = Object.fromEntries(Object.values(targets).map(({ saveId, saveSchema, saveLayoutSha256 }) => [saveId, { schema: { value: saveSchema }, layouts: [saveLayoutSha256] }]));
-  const build = { ...emerald.info, code: commit, saveProfiles, others: [{ ...red.info, file: 'gen1-frlg.gz' }] };
-  const files = { '_headers': texts.headers ?? 'headers', 'index.html': texts.page ?? 'page', 'game.gz': gzipSync(emerald.rom), 'gen1-frlg.gz': gzipSync(red.rom),
-    'pokeemerald-host.manifest.json': JSON.stringify(build.manifest), 'gen1-frlg.manifest.json': JSON.stringify(red.info.manifest) };
+  const build = { ...emerald.info, code: commit, saveProfiles, others: others.map(({ info }) => ({ ...info, file: info.id + '.gz' })) };
+  const files = { '_headers': texts.headers ?? 'headers', 'index.html': texts.page ?? 'page', 'game.gz': gzipSync(emerald.rom), 'pokeemerald-host.manifest.json': JSON.stringify(build.manifest),
+    ...Object.fromEntries(others.flatMap(({ rom, info }) => [[info.id + '.gz', gzipSync(rom)], [info.id + '.manifest.json', JSON.stringify(info.manifest)]])) };
   edit(build, files);
   for (const [name, bytes] of Object.entries({ ...files, 'build.json': JSON.stringify(build) })) writeFileSync(join(dist, name), bytes);
   return { base, dist, out: join(base, 'packages') };
@@ -59,12 +59,12 @@ function destinationOf({ dir, manifest }, change = {}) {
 }
 const report = ({ dir, manifest }, destination, checks = passing(manifest)) => buildReport({ manifest, build: buildOf(dir), checks, destination, now: new Date(0) });
 
-test('a package holds both games and gets the same digest each time', async t => {
+test('a package holds every game and gets the same digest each time', async t => {
   const one = await seal(t), two = await seal(t);
   assert.equal(one.manifest.digest, two.manifest.digest);
   assert.notEqual((await seal(t, undefined, { page: 'other' })).manifest.digest, one.manifest.digest);
   assert.deepEqual(one.manifest.games.map(({ id, main, file, saveId }) => [id, main, file, saveId]),
-    [['emerald', true, 'game.gz', 'emerald-v8'], ['gen1-frlg', false, 'gen1-frlg.gz', 'gen1-frlg-v3']]);
+    [['emerald', true, 'game.gz', 'emerald-v8'], ['gen1-frlg', false, 'gen1-frlg.gz', 'gen1-frlg-v3'], ['gen2-hgss', false, 'gen2-hgss.gz', 'gen2-hgss-v1']]);
   assert.deepEqual(verifyPackage(one.dir), one.manifest);
   assert.equal(statSync(join(one.dir, 'site/game.gz')).mode & 0o777, 0o400);
   assert.equal(statSync(one.dir).mode & 0o777, 0o500);
@@ -80,7 +80,8 @@ test('a changed service setting changes the digest, and no setting names a live 
 });
 
 const wrong = [
-  ['a missing game', build => { build.others = []; delete build.saveProfiles['gen1-frlg-v3']; }, /Expected firered once/],
+  ['a missing game', build => { build.others.shift(); delete build.saveProfiles['gen1-frlg-v3']; }, /Expected firered once/],
+  ['the last game missing', build => { build.others.pop(); delete build.saveProfiles['gen2-hgss-v1']; }, /Expected heartgold once/],
   ['an extra game', build => { build.others.push({ ...build.others[0], id: 'other', saveId: 'other' }); }, /Unsupported game other/],
   ['a game twice', build => { build.others.push(build.others[0]); }, /Expected firered once/],
   ['a shared slot', build => { build.others[0].saveId = build.saveId; }, /share a save slot/],
@@ -97,9 +98,9 @@ const wrong = [
   ['another commit', build => { build.code = 'b'.repeat(40); }, /not from commit/],
   ['uncommitted changes', build => { build.code += '+dirty'; }, /not from commit/],
   ['the other game first', build => {
-    const { others: [red], code, saveProfiles, ...emerald } = build;
+    const { others: [red, ...rest], code, saveProfiles, ...emerald } = build;
     for (const key of Object.keys(build)) delete build[key];
-    Object.assign(build, red, { code, saveProfiles, others: [emerald] });
+    Object.assign(build, red, { code, saveProfiles, others: [emerald, ...rest] });
   }, /The first game is gen1-frlg/],
 ];
 for (const [name, edit, message] of wrong)
@@ -164,16 +165,16 @@ test('a package that changed after sealing is refused', async t => {
 test('an identical package sends nothing', async t => {
   const pack = await seal(t), result = report(pack, destinationOf(pack));
   assert.deepEqual([result.plan.upload, result.plan.remove, result.plan.service, result.plan.bytes], [[], [], 'reuse', 0]);
-  assert.deepEqual(result.games, { changed: [], reused: ['emerald', 'gen1-frlg'] });
-  assert.deepEqual(result.saves.map(({ effect }) => effect), ['current', 'current']);
+  assert.deepEqual(result.games, { changed: [], reused: ['emerald', 'gen1-frlg', 'gen2-hgss'] });
+  assert.deepEqual(result.saves.map(({ effect }) => effect), ['current', 'current', 'current']);
   assert.deepEqual([result.problems, result.warnings, result.ready], [[], [], true]);
   assert.deepEqual(result.rollback, { version: 'v1', commit, digest: pack.manifest.digest });
 });
 
-test('one changed game sends that game and leaves the other', async t => {
+test('one changed game sends that game and leaves the others', async t => {
   const live = await seal(t), next = await seal(t, undefined, { firered: 'newer' }), result = report(next, destinationOf(live));
   assert.deepEqual(result.plan.upload, ['build.json', 'gen1-frlg.gz', 'gen1-frlg.manifest.json']);
-  assert.deepEqual(result.games, { changed: ['gen1-frlg'], reused: ['emerald'] });
+  assert.deepEqual(result.games, { changed: ['gen1-frlg'], reused: ['emerald', 'gen2-hgss'] });
   assert.equal(result.plan.service, 'upload');
   const sizes = result.plan.upload.reduce((sum, name) => sum + next.manifest.site.files[name].bytes, next.manifest.service.files['server.js'].bytes);
   assert.equal(result.plan.bytes, sizes);
@@ -227,7 +228,8 @@ test('the plan digest changes with the destination, its version and the package'
 test('a fresh start is named before approval, and saves that cannot load block it', async t => {
   const pack = await seal(t), { others, ...emerald } = buildOf(pack.dir);
   const old = destinationOf(pack, { digest: null, build: { ...emerald, saveId: 'emerald-v5', saveSchema: 4 } }), result = report(pack, old);
-  assert.deepEqual(result.saves, [{ id: 'emerald', from: 'emerald-v5', to: 'emerald-v8', effect: 'fresh' }, { id: 'gen1-frlg', from: null, to: 'gen1-frlg-v3', effect: 'new' }]);
+  assert.deepEqual(result.saves, [{ id: 'emerald', from: 'emerald-v5', to: 'emerald-v8', effect: 'fresh' }, { id: 'gen1-frlg', from: null, to: 'gen1-frlg-v3', effect: 'new' },
+    { id: 'gen2-hgss', from: null, to: 'gen2-hgss-v1', effect: 'new' }]);
   assert(result.warnings.some(text => /Every emerald trainer starts a new game/.test(text)));
   assert.equal(result.ready, true);
   const blocked = live => report(pack, destinationOf(pack, { build: live })).problems.join();

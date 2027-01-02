@@ -1,5 +1,5 @@
 // Runs the service groups named, or every group: node tools/checks/services.mjs [group ...]
-// Stage the games first. `slots` needs both, the others need only Emerald.
+// Stage the games first. `slots` needs every game, the others need only Emerald.
 // Each command owns a scratch Worker, storage and browser.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ export function passed(name, output) {
     output.includes('Snapshot unavailable, host paused safely.') ? 3 : 0;
   const total = Number(/^# tests (\d+)$/m.exec(output)?.[1]);
   const count = Number(/^# pass (\d+)$/m.exec(output)?.[1]);
-  if (name === 'slots' && total !== 2) return 0;
+  if (name === 'slots' && total !== releaseProfiles.length) return 0;
   return count > 0 && count === total ? count : 0;
 }
 

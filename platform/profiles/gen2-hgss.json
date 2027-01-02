@@ -1,0 +1,10 @@
+{
+  "id": "gen2-hgss",
+  "saveId": "gen2-hgss-v1",
+  "saveSchema": 7,
+  "title": "HeartGold and SoulSilver",
+  "world": "Johto",
+  "adapter": "emerald",
+  "artifact": "pokeheartgold-host",
+  "handoff": "H01"
+}

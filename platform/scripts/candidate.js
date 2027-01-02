@@ -7,7 +7,7 @@ import { sourceCommit } from './game.js';
 import { hostInput, sha256 } from './host-input.js';
 
 // The cartridges that a release ships. The first is the main one.
-export const releaseProfiles = ['profiles/emerald.json', 'profiles/gen1-frlg.json'];
+export const releaseProfiles = ['profiles/emerald.json', 'profiles/gen1-frlg.json', 'profiles/gen2-hgss.json'];
 
 // ROM_PROFILE names the profiles of a build's cartridges, separated by commas. The first is the main one.
 export const profiles = () => (process.env.ROM_PROFILE || 'profiles/emerald.json').split(',')

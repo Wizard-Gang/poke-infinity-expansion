@@ -3,7 +3,7 @@
 What a release would deliver, and what the product owner reads before approving it. The code is in `tools/release/`, and `tests/package.test.mjs` checks every rule below with a made-up package.
 
 ```sh
-npm run build                                   # both games and the site, from one clean commit
+npm run build                                   # every game and the site, from one clean commit
 npm run package                                 # seals them and prints the folder
 npm run package:check -- build/packages/<digest>
 npm run package:report -- build/packages/<digest> destination.json
@@ -12,7 +12,7 @@ npm run package:report -- build/packages/<digest> destination.json
 These commands publish nothing and need no provider credentials. Run them in [the toolchain container](../toolchain.md) or on any machine that can build and has Google Chrome.
 
 - **Seal.** Copies the built site, bundles the service and measures both. It refuses a site or generated world data that changed after the build of the commit, a missing, extra or repeated game, a shared slot, a wrong save profile, an unknown schema or layout, a changed download and a game that would open in place of another.
-- **Check.** Serves the sealed files on a scratch service. A new trainer in each game saves, reloads and resumes, and the other game refuses that save. The package is measured again before and after.
+- **Check.** Serves the sealed files on a scratch service. A new trainer in each game saves, reloads and resumes, and the other games refuse that save. The package is measured again before and after.
 - **Fetch.** Copies a package that was sealed and checked in the container to the Mac, together with the results of its checks. See below.
 - **Report.** Compares the package with the live version. It exits with an error while anything blocks an approval.
 
@@ -28,7 +28,7 @@ node tools/release/fetch-package.mjs <container>:/home/node/source/build/package
 
 It copies into a temporary folder, measures every file again and checks that the copy is read-only. Only then does the package get its name in `build/packages/`. An interrupted, changed or writable copy is refused and removed. If the command itself was stopped, delete the leftover `build/packages/.fetching-*` folder after `chmod -R u+w`. The package in the container stays as it is. A plain `docker cp` to a folder fails, because the package is read-only.
 
-Deliver this package and never one that was sealed again on the Mac. A Mac build and a Docker build of one commit give two package digests, because the two games are compressed differently. The checks and the approval belong to one digest.
+Deliver this package and never one that was sealed again on the Mac. A Mac build and a Docker build of one commit give two package digests, because the games are compressed differently. The checks and the approval belong to one digest.
 
 ## Fields
 
@@ -41,7 +41,7 @@ A sealed package is a read-only folder in the ignored `build/packages/`. It hold
 | Field | Value |
 | --- | --- |
 | `format` | `1` |
-| `commit` | The one commit that both games, the site and the service come from |
+| `commit` | The one commit that the games, the site and the service come from |
 | `digest` | The package digest. It covers every file of `site/` and `service/` and the service settings. This is the identity that an approval names. |
 | `site` | `{ sha256, contentSha256, files }`. `files` maps each name to `{ bytes, sha256 }`. A compressed file also has `content`, the size and digest of what is inside. |
 | `service` | `{ sha256, files, settings }`. `files` as above. `settings` has the compatibility date and flags, bindings, migrations and asset routing. It has no name, address or account. |

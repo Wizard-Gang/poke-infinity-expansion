@@ -10,13 +10,14 @@ import { isDeepStrictEqual } from 'node:util';
 const targets = {
   'pokeemerald-host': { target: 'emerald', flags: ['HOST=1'], extensions: ['gba', 'manifest.json', 'catalog.json'] },
   'pokefirered-host': { target: 'firered', flags: ['HOST=1', 'BUILD=firered'], extensions: ['gba', 'manifest.json'] },
+  'pokeheartgold-host': { target: 'heartgold', flags: ['HOST=1', 'BUILD=heartgold'], extensions: ['gba', 'manifest.json'] },
 };
 const COMPILER = '13.3.1'; // Another release builds a ROM with another SHA-256.
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 2 ** 28, stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
-// The commit that both games and the site are built from. A game file that isn't in it stops the build,
+// The commit that the games and the site are built from. A game file that isn't in it stops the build,
 // because the ROM would not have it.
 export function sourceCommit() {
   const revision = git('rev-parse', 'HEAD');

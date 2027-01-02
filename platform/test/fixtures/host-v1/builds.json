@@ -58,5 +58,16 @@
       "gSaveblock3": 1412,
       "gPokemonStorage": 34876
     }
+  },
+  "H01": {
+    "revision": "2ba100af0f097004ccd92278ece59b0b87d17d7e",
+    "romSha256": "1d661c88c4d6915d184e1bd1fc99bf6731985e7e6b139db30afbabcb0e69931e",
+    "manifestSha256": "9ae22c3b7fc7e351e80182f2a4e60d63b5b51f8cd301720932d5e6a882764c70",
+    "save": {
+      "gSaveblock1": 18308,
+      "gSaveblock2": 4012,
+      "gSaveblock3": 1412,
+      "gPokemonStorage": 34876
+    }
   }
 }

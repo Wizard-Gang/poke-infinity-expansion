@@ -130,7 +130,7 @@ This is why the cartridge ID, and not the layout, decides who may load a save.
 - A save of another schema is refused, never read in part. To undo a change of format, go back to the earlier release and its slots.
 - New shared fields go at the end of a block. Fields of one game stay reserved in all of them and are never given to another.
 - Every target must have the same schema and digest. The game ID, slot and cartridge ID must differ. The slot must refuse a save whose label was replaced, by the cartridge ID inside it.
-- Emerald uses the slot `emerald-v8` and FireRed / LeafGreen `gen1-frlg-v3`. HeartGold is not shipped and has no slot.
+- Emerald uses the slot `emerald-v8`, FireRed / LeafGreen `gen1-frlg-v3` and HeartGold / SoulSilver `gen2-hgss-v1`. The Sinnoh build is not shipped and has no slot.
 
 ## Evidence and limits
 

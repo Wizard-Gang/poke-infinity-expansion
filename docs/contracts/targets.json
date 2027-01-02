@@ -25,6 +25,17 @@
       "saveSchema": 7,
       "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
       "tests": ["Host", "Save", "Avatar", "Clock", "Follower", "Badge", "TMs", "Match call"]
+    },
+    "heartgold": {
+      "game": "gen2-hgss",
+      "cartridge": 2,
+      "saveId": "gen2-hgss-v1",
+      "capabilities": 7935,
+      "catalog": null,
+      "saveSchema": 7,
+      "saveLayoutSha256": "080dcb1494e8026fb166714585e4764c81532c8cca2921508274f806595d4579",
+      "tests": ["Host", "Save", "Avatar", "Clock", "Follower", "Badge", "TMs", "Match call",
+        "test/apricorn_tree.c", "test/johto_clock.c", "test/johto_contacts.c", "test/johto_everstone.c", "test/johto_intro.c", "test/johto_lesson.c", "test/johto_mail.c", "test/johto_map_card.c", "test/johto_pokedex.c", "test/johto_region_map.c", "test/johto_start.c", "test/johto_title.c", "test/johto_violet.c", "test/johto_weekdays.c", "test/mom_gifts.c", "test/mom_savings.c", "test/pokegear_clock.c"]
     }
   }
 }

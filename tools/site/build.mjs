@@ -1,4 +1,4 @@
-// Build both games and the site from this commit: npm run build
+// Build every game and the site from this commit: npm run build
 // Stages the games from game/, packages platform/dist and records what went in, in the ignored build/ folder.
 // The record holds full build evidence, so keep it off GitHub. Nothing is published.
 import { execFileSync } from 'node:child_process';
@@ -31,7 +31,7 @@ const games = releaseProfiles.map(file => {
   if (key.revision !== commit || hash !== files[profile.artifact + '.gba'].sha256) throw Error('Mixed revisions in ' + profile.id);
   return { id: profile.id, key, files, pin, profile: measureFile(join(platform, file)), save: { saveId, saveSchema, saveLayoutSha256 } };
 });
-if (built.code !== commit || cartridges.length !== games.length) throw Error('The site is not this build of both games');
+if (built.code !== commit || cartridges.length !== games.length) throw Error('The site is not this build of every game');
 const site = listSite(dist), generated = measureGenerated(platform);
 const record = resolve(root, 'build/release-inputs', commit + '.json');
 mkdirSync(join(root, 'build/release-inputs'), { recursive: true });

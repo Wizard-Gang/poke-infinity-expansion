@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - name: Read the frozen action and commit
         id: candidate
@@ -83,10 +83,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           sudo sh tools/toolchain/linux-x64.sh > "$RUNNER_TEMP/toolchain.log" 2>&1 || { tail -30 "$RUNNER_TEMP/toolchain.log"; exit 1; }
           npm --prefix platform ci --ignore-scripts --no-audit --no-fund
-          # Stage both host builds once. Native test builds remain separate.
+          # Stage every host build once. Native test builds remain separate.
           node tools/site/build.mjs
           node tools/checks/games.mjs emerald
           node tools/checks/games.mjs firered
+          node tools/checks/games.mjs heartgold
           # No group filter runs every service, slot, login and match check.
           sudo unshare --net -- /bin/bash -ec '
             ip link set lo up

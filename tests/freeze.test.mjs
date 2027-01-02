@@ -6,6 +6,7 @@ import { posix } from 'node:path';
 import { base, freeze, repository, reviewers } from '../tools/governance/freeze.mjs';
 
 import { readContract, runTests } from '../tools/checks/games.mjs';
+import { releaseProfiles } from '../platform/scripts/candidate.js';
 import { groups } from '../tools/checks/services.mjs';
 
 const [reviewer, writer] = reviewers;
@@ -193,7 +194,7 @@ function evidence(sha) {
     for (const { filter, total, passed } of counts)
       reports.push({ sha, name: target + '/' + filter, status: 'success', total, passed });
   }
-  for (const [name, total] of Object.entries({ service: 12, slots: 2, login: 1, matches: 3 }))
+  for (const [name, total] of Object.entries({ service: 12, slots: releaseProfiles.length, login: 1, matches: 3 }))
     reports.push({ sha, name, status: 'success', total, passed: total });
   return reports;
 }
@@ -221,7 +222,8 @@ test('only complete frozen evidence can replace the previous candidate in rehear
   assert.equal(candidate.sha, next);
   assert.notEqual(candidate.sha, tip);
   const reports = evidence(next);
-  assert.equal(reports.length, 21);
+  assert.equal(reports.length, Object.values(readContract().targets).reduce((sum, { tests }) => sum + tests.length, groups.length));
+  assert.deepEqual(Object.keys(readContract().targets), ['emerald', 'firered', 'heartgold']);
   let selected = old;
   const select = rows => { selected = replay(candidate, rows); };
   const reject = rows => {

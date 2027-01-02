@@ -1,6 +1,6 @@
 # Game source
 
-The shared engine and the source of both supported games: Emerald (`make`) and FireRed / LeafGreen (`make firered`). It extends `pokeemerald-expansion` 1.18.1, whose own introduction and credits follow. The [host build](docs/tutorials/host_build.md) adds the interface that the browser platform reads.
+The shared engine and the source of the supported games: Emerald (`make`), FireRed / LeafGreen (`make firered`) and HeartGold / SoulSilver (`make heartgold`). It extends `pokeemerald-expansion` 1.18.1, whose own introduction and credits follow. The [host build](docs/tutorials/host_build.md) adds the interface that the browser platform reads.
 
 It includes art, sound and maps from the original games, as the upstream project does. It holds no complete original game, built cartridge or save. `reviewed-files.txt` pins every binary input by digest. See [the publication boundaries](../SECURITY.md).
 

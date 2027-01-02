@@ -62,7 +62,7 @@ test('this repository describes every engine target', () => {
   assert.deepEqual(Object.keys(games), ['emerald', 'firered', 'heartgold', 'platinum']);
   assert.deepEqual(repository.targets.heartgold.defines, ['EMERALD', 'HEARTGOLD']);
   assert.deepEqual(repository.targets.platinum.defines, ['EMERALD', 'PLATINUM']);
-  assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v8', 'gen1-frlg-v3', undefined, undefined]);
+  assert.deepEqual(Object.values(games).map(game => game.saveId), ['emerald-v8', 'gen1-frlg-v3', 'gen2-hgss-v1', undefined]);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_CRIES), ['TRUE', 'TRUE', 'FALSE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_TIME_ENCOUNTERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_FOLLOWERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
