@@ -1,0 +1,43 @@
+/*
+Sinnoh's trainers. The other games leave them out.
+The pictures stand in until the characters have their own.
+*/
+
+=== TRAINER_SINNOH_RIVAL_TURTWIG ===
+Name: Barry
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TURTWIG
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_SINNOH_RIVAL_CHIMCHAR ===
+Name: Barry
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CHIMCHAR
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_SINNOH_RIVAL_PIPLUP ===
+Name: Barry
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PIPLUP
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe

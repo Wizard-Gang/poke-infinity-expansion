@@ -58,6 +58,7 @@ src/data/trainers.h
 src/data/trainers_frlg.h
 src/data/trainers_johto.h
 src/data/trainers_johto_story.h
+src/data/trainers_sinnoh.h
 src/data/debug_trainers.h
 src/data/tutor_moves.h
 src/data/mining_minigame/enums.h

@@ -9924,6 +9924,176 @@
       "border_filepath": "data/layouts/SproutTower_3F/border.bin",
       "blockdata_filepath": "data/layouts/SproutTower_3F/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_TWINLEAF_TOWN",
+      "name": "TwinleafTown_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_SinnohTwinleafTownA",
+      "secondary_tileset": "gTileset_SinnohTwinleafTownB",
+      "border_filepath": "data/layouts/TwinleafTown/border.bin",
+      "blockdata_filepath": "data/layouts/TwinleafTown/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/TwinleafTown/margin.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE201",
+      "name": "Route201_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_SinnohRoute201A",
+      "secondary_tileset": "gTileset_SinnohRoute201B",
+      "border_filepath": "data/layouts/Route201/border.bin",
+      "blockdata_filepath": "data/layouts/Route201/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/Route201/margin.bin"
+    },
+    {
+      "id": "LAYOUT_VERITY_LAKEFRONT",
+      "name": "VerityLakefront_Layout",
+      "width": 64,
+      "height": 64,
+      "primary_tileset": "gTileset_SinnohRoute201A",
+      "secondary_tileset": "gTileset_SinnohRoute201B",
+      "border_filepath": "data/layouts/VerityLakefront/border.bin",
+      "blockdata_filepath": "data/layouts/VerityLakefront/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/VerityLakefront/margin.bin"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN",
+      "name": "SandgemTown_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_SinnohSandgemTownA",
+      "secondary_tileset": "gTileset_SinnohSandgemTownB",
+      "border_filepath": "data/layouts/SandgemTown/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/SandgemTown/margin.bin"
+    },
+    {
+      "id": "LAYOUT_LAKE_VERITY",
+      "name": "LakeVerity_Layout",
+      "width": 64,
+      "height": 64,
+      "primary_tileset": "gTileset_SinnohLakeVerityA",
+      "secondary_tileset": "gTileset_SinnohLakeVerityB",
+      "border_filepath": "data/layouts/LakeVerity/border.bin",
+      "blockdata_filepath": "data/layouts/LakeVerity/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/LakeVerity/margin.bin"
+    },
+    {
+      "id": "LAYOUT_TWINLEAF_TOWN_PLAYERS_HOUSE_1F",
+      "name": "TwinleafTown_PlayersHouse_1F_Layout",
+      "width": 11,
+      "height": 12,
+      "primary_tileset": "gTileset_SinnohTwinleafTownPlayersHouse1FA",
+      "secondary_tileset": "gTileset_SinnohTwinleafTownPlayersHouse1FB",
+      "border_filepath": "data/layouts/TwinleafTown_PlayersHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/TwinleafTown_PlayersHouse_1F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_TWINLEAF_TOWN_PLAYERS_HOUSE_2F",
+      "name": "TwinleafTown_PlayersHouse_2F_Layout",
+      "width": 10,
+      "height": 12,
+      "primary_tileset": "gTileset_SinnohTwinleafTownPlayersHouse2FA",
+      "secondary_tileset": "gTileset_SinnohTwinleafTownPlayersHouse2FB",
+      "border_filepath": "data/layouts/TwinleafTown_PlayersHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/TwinleafTown_PlayersHouse_2F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_TWINLEAF_TOWN_RIVALS_HOUSE_1F",
+      "name": "TwinleafTown_RivalsHouse_1F_Layout",
+      "width": 11,
+      "height": 12,
+      "primary_tileset": "gTileset_SinnohTwinleafTownRivalsHouse1FA",
+      "secondary_tileset": "gTileset_SinnohTwinleafTownRivalsHouse1FB",
+      "border_filepath": "data/layouts/TwinleafTown_RivalsHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/TwinleafTown_RivalsHouse_1F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_TWINLEAF_TOWN_RIVALS_HOUSE_2F",
+      "name": "TwinleafTown_RivalsHouse_2F_Layout",
+      "width": 10,
+      "height": 12,
+      "primary_tileset": "gTileset_SinnohTwinleafTownRivalsHouse2FA",
+      "secondary_tileset": "gTileset_SinnohTwinleafTownRivalsHouse2FB",
+      "border_filepath": "data/layouts/TwinleafTown_RivalsHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/TwinleafTown_RivalsHouse_2F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SINNOH_HOUSE",
+      "name": "Sinnoh_House_Layout",
+      "width": 9,
+      "height": 10,
+      "primary_tileset": "gTileset_SinnohHouseA",
+      "secondary_tileset": "gTileset_SinnohHouseB",
+      "border_filepath": "data/layouts/Sinnoh_House/border.bin",
+      "blockdata_filepath": "data/layouts/Sinnoh_House/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_ASSISTANTS_HOUSE_1F",
+      "name": "SandgemTown_AssistantsHouse_1F_Layout",
+      "width": 11,
+      "height": 12,
+      "primary_tileset": "gTileset_SinnohSandgemTownAssistantsHouse1FA",
+      "secondary_tileset": "gTileset_SinnohSandgemTownAssistantsHouse1FB",
+      "border_filepath": "data/layouts/SandgemTown_AssistantsHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_AssistantsHouse_1F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_ASSISTANTS_HOUSE_2F",
+      "name": "SandgemTown_AssistantsHouse_2F_Layout",
+      "width": 10,
+      "height": 11,
+      "primary_tileset": "gTileset_SinnohSandgemTownAssistantsHouse2FA",
+      "secondary_tileset": "gTileset_SinnohSandgemTownAssistantsHouse2FB",
+      "border_filepath": "data/layouts/SandgemTown_AssistantsHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_AssistantsHouse_2F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_MART",
+      "name": "SandgemTown_Mart_Layout",
+      "width": 10,
+      "height": 13,
+      "primary_tileset": "gTileset_SinnohMartA",
+      "secondary_tileset": "gTileset_SinnohMartB",
+      "border_filepath": "data/layouts/SandgemTown_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_Mart/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_POKEMON_CENTER_1F",
+      "name": "SandgemTown_PokemonCenter_1F_Layout",
+      "width": 16,
+      "height": 16,
+      "primary_tileset": "gTileset_SinnohPokemonCenter1FA",
+      "secondary_tileset": "gTileset_SinnohPokemonCenter1FB",
+      "border_filepath": "data/layouts/SandgemTown_PokemonCenter_1F/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_PokemonCenter_1F/map.bin",
+      "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_LAB",
+      "name": "SandgemTown_Lab_Layout",
+      "width": 20,
+      "height": 18,
+      "primary_tileset": "gTileset_SinnohSandgemTownLabA",
+      "secondary_tileset": "gTileset_SinnohSandgemTownLabB",
+      "border_filepath": "data/layouts/SandgemTown_Lab/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_Lab/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }

@@ -7,10 +7,13 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "menu.h"
+#include "overworld.h"
 #include "palette.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "scanline_effect.h"
+#include "script.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "sprite.h"
 #include "starter_choose.h"
@@ -117,6 +120,10 @@ static const u16 sStarterMon[STARTER_MON_COUNT] =
     SPECIES_BULBASAUR,
     SPECIES_SQUIRTLE,
     SPECIES_CHARMANDER,
+#elif IS_DPPT
+    SPECIES_TURTWIG,
+    SPECIES_CHIMCHAR,
+    SPECIES_PIPLUP,
 #else
     SPECIES_TREECKO,
     SPECIES_TORCHIC,
@@ -482,7 +489,7 @@ static void Task_StarterChoose(u8 taskId)
 {
     CreateStarterPokemonLabel(gTasks[taskId].tStarterSelection);
     DrawStdFrameWithCustomTileAndPalette(0, FALSE, 0x2A8, 0xD);
-    AddTextPrinterParameterized(0, FONT_NORMAL, gText_BirchInTrouble, 0, 1, 0, NULL);
+    AddTextPrinterParameterized(0, FONT_NORMAL, IS_DPPT ? COMPOUND_STRING("Rowan: Go on! Open the briefcase and\nchoose a Pokémon!") : gText_BirchInTrouble, 0, 1, 0, NULL);
     PutWindowTilemap(0);
     ScheduleBgCopyTilemapToVram(0);
     gTasks[taskId].func = Task_HandleStarterChooseInput;
@@ -672,3 +679,26 @@ static void SpriteCB_StarterPokemon(struct Sprite *sprite)
     if (sprite->y < STARTER_PKMN_POS_Y)
         sprite->y += 2;
 }
+
+#if IS_DPPT
+static void CB2_GiveStarterInField(void)
+{
+    VarSet(VAR_STARTER_MON, gSpecialVar_Result);
+    ScriptGiveMon(GetStarterPokemon(gSpecialVar_Result), 5, ITEM_NONE);
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+static void CB2_ChooseStarterInField(void)
+{
+    CleanupOverworldWindowsAndTilemaps();
+    gMain.savedCallback = CB2_GiveStarterInField;
+    SetMainCallback2(CB2_ChooseStarter);
+}
+
+// Goes back to the script afterwards. ChooseStarter starts a wild battle instead.
+void ChooseStarterInField(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE | SCREFF_SAVE);
+    SetMainCallback2(CB2_ChooseStarterInField);
+}
+#endif

@@ -478,6 +478,9 @@ static const u8 *ExpandPlaceholder_RivalName(void)
     if ((IS_FRLG || (IS_HGSS && gSaveBlock1Ptr->rivalName[0] != CHAR_SPACE)) && gSaveBlock1Ptr->rivalName[0] != EOS)
         return gSaveBlock1Ptr->rivalName;
 
+#if IS_DPPT
+    return COMPOUND_STRING("Barry");
+#endif
     if (gSaveBlock2Ptr->playerGender == MALE)
         return (IS_FRLG ? gText_ExpandedPlaceholder_Green : gText_ExpandedPlaceholder_May);
     else

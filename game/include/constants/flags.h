@@ -1648,6 +1648,7 @@
 #define RESERVED_FLAGS_START (JOHTO_FLAGS_START + NUM_JOHTO_FLAGS)
 #define NUM_RESERVED_FLAGS   (4 * 768)
 #define FLAGS_COUNT (RESERVED_FLAGS_START + NUM_RESERVED_FLAGS)
+#include "constants/flags_sinnoh.h"
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

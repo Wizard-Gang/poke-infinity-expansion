@@ -274,6 +274,17 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
 	call EventScript_ResetAllBerries
 	call EventScript_SetKantoStoryFinished
+.if IS_DPPT @ People who come into Sinnoh's story later, and the way out of Twinleaf Town until Barry is ready.
+	setflag FLAG_HIDE_ROUTE_201_ASSISTANT
+	setflag FLAG_HIDE_ROUTE_201_BRIEFCASE
+	setflag FLAG_HIDE_ROUTE_201_PROF_ROWAN
+	setflag FLAG_HIDE_SANDGEM_TOWN_PROF_ROWAN
+	setflag FLAG_HIDE_SANDGEM_TOWN_RIVAL
+	setflag FLAG_HIDE_TWINLEAF_TOWN_PLAYERS_HOUSE_1F_RIVALS_MOM
+	setflag FLAG_HIDE_TWINLEAF_TOWN_PLAYERS_HOUSE_2F_RIVAL
+	setflag FLAG_HIDE_TWINLEAF_TOWN_RIVAL
+	setvar VAR_TWINLEAF_TOWN_EXIT_STATE, 1
+.endif
 	end
 
 @ In the HeartGold / SoulSilver ROM the Kanto maps start with their story events already over.

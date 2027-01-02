@@ -20,6 +20,8 @@ def VersionGuard(shared_label, map_name, heartgold_kanto_maps):
         return "#if defined(FIRERED)" + (" || IS_HGSS" if map_name in heartgold_kanto_maps else "")
     if shared_label.startswith("gJohto_"):
         return "#if IS_HGSS"
+    if shared_label.startswith("gSinnoh_"):
+        return "#if IS_DPPT"
     return "#ifdef EMERALD"
 
 

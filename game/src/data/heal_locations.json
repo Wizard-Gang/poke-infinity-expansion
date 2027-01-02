@@ -385,10 +385,25 @@
     },
     {
       "only_in": "IS_DPPT",
-      "id": "HEAL_LOCATION_SINNOH_TEST_ROOM",
-      "map": "MAP_SINNOH_TEST_ROOM",
-      "x": 4,
-      "y": 6
+      "id": "HEAL_LOCATION_TWINLEAF_TOWN",
+      "map": "MAP_TWINLEAF_TOWN",
+      "x": 20,
+      "y": 22,
+      "respawn_map": "MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_x": 6,
+      "respawn_y": 9,
+      "respawn_npc": "LOCALID_TWINLEAF_TOWN_PLAYERS_HOUSE_1F_MOM"
+    },
+    {
+      "only_in": "IS_DPPT",
+      "id": "HEAL_LOCATION_SANDGEM_TOWN",
+      "map": "MAP_SANDGEM_TOWN",
+      "x": 17,
+      "y": 11,
+      "respawn_map": "MAP_SANDGEM_TOWN_POKEMON_CENTER_1F",
+      "respawn_x": 7,
+      "respawn_y": 7,
+      "respawn_npc": "LOCALID_SANDGEM_TOWN_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

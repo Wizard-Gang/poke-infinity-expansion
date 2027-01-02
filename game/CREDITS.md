@@ -138,3 +138,4 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [Data Files](https://www.pokecommunity.com/showthread.php?t=417909)
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
 - [pokeemerald](https://github.com/pret/pokeemerald/)
+- [pokeplatinum](https://github.com/pret/pokeplatinum): Sinnoh's maps, tiles, texts and scenes

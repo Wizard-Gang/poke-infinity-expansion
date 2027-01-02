@@ -4,6 +4,7 @@
 #include "constants/battle_partner.h"
 #include "constants/opponents_frlg.h"
 #include "constants/opponents_johto.h"
+#include "constants/opponents_sinnoh.h"
 
 #define TRAINER_NONE                          0
 #define TRAINER_SAWYER_1                      1
@@ -877,6 +878,9 @@
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
+#elif IS_DPPT
+#define TRAINERS_COUNT                      (SINNOH_TRAINERS_START + TRAINERS_COUNT_SINNOH)
+#define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD

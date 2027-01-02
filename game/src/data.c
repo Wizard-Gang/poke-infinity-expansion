@@ -244,6 +244,9 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #if IS_HGSS
 #include "data/trainers_johto_story.h"
 #endif
+#if IS_DPPT
+#include "data/trainers_sinnoh.h"
+#endif
 #endif
 };
 #endif

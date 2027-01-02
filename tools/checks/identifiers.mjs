@@ -53,7 +53,8 @@ function definitions(read, target) {
     }
   });
   const files = ['flags', 'vars', 'opponents', 'opponents_frlg', 'save',
-    ...(red ? ['flags_frlg', 'vars_frlg'] : ['flags_kanto', 'flags_johto', 'vars_kanto', 'vars_johto', 'opponents_johto'])];
+    ...(red ? ['flags_frlg', 'vars_frlg'] : ['flags_kanto', 'flags_johto', 'flags_sinnoh', 'vars_kanto', 'vars_johto', 'vars_sinnoh',
+      'opponents_johto', 'opponents_sinnoh'])];
   for (const file of files) {
     let active = true, condition = null, taken = false;
     rows(read(file)).forEach((line, i) => {

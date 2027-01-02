@@ -63,7 +63,7 @@ Numbers count from `RESERVED_VARS_START` (16720). 640 are reserved (0-639) since
 | Offsets | Owner | Checked |
 | --- | --- | --- |
 | 0-159 | Johto | Confirmed; 0-144 and 153-156 named. 143-144 hold the Apricorn trees that were picked today. The name at 156 is the start of four variables, 156-159 |
-| 160-319 | Sinnoh | Confirmed; 160-315 used |
+| 160-319 | Sinnoh | Confirmed; 160-315 used. The base already has 160-170, the first story states |
 | 320-479 | Unova | Confirmed; all used |
 | 480-639 | Free | Confirmed; 480-511 were held for Sinnoh in notes only and no code uses them, so #223 released them |
 
@@ -73,7 +73,7 @@ Numbers count from `RESERVED_FLAGS_START` (7168). There are four blocks of 768, 
 
 | Offsets | Owner | Checked |
 | --- | --- | --- |
-| 0-767, block 1 | Sinnoh | Confirmed. The base defines none |
+| 0-767, block 1 | Sinnoh | Confirmed. The base already has 0-22, the first story |
 | 768-1535, block 2 | Unova | Confirmed |
 | 1536-1791, first 256 of block 3 | Unova | Confirmed; used to 1714 |
 | 1792-1919, 256-383 of block 3 | Sinnoh | Confirmed; 1792-1888 used. 1877-1888 hold the twelve ground items of settled collision 1 |
@@ -133,19 +133,22 @@ Run `node tools/checks/identifiers.mjs` from the repository root. The following 
 | heartgold | 10240 | 976 | 4096 | 5568 | 7168 | 16720 | 2 |
 | platinum | 10240 | 976 | 4096 | 5568 | 7168 | 16720 | 4 |
 
-Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its own Kanto numbering starting at 0. Emerald, heartgold and platinum use the three trainer ranges above. Trainer 0 means no trainer. Zero-valued compatibility flags and variables in the base and FireRed headers are placeholders. Kanto and Johto extension headers may not introduce zero assignments.
+Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its own Kanto numbering starting at 0. Emerald, heartgold and platinum use the trainer ranges above. Trainer 0 means no trainer. Zero-valued compatibility flags and variables in the base and FireRed headers are placeholders. Kanto, Johto and Sinnoh extension headers may not introduce zero assignments.
 
 | Target | Kind | Header | Active ranges |
 | --- | --- | --- | --- |
 | emerald | flag | flags | 1-1279,5376-5631,16384-16511 |
 | emerald | flag | flags_kanto | 5632-6399 |
 | emerald | flag | flags_johto | 6400-7167 |
+| emerald | flag | flags_sinnoh | 7168-7935 |
 | emerald | var | vars | 16384-16639,32768-32789 |
 | emerald | var | vars_kanto | 16640-16719 |
 | emerald | var | vars_johto | 16720-16879 |
+| emerald | var | vars_sinnoh | 16880-17039 |
 | emerald | trainer | opponents | 1-863 |
 | emerald | trainer | opponents_frlg | 864-1487 |
 | emerald | trainer | opponents_johto | 1488-2239 |
+| emerald | trainer | opponents_sinnoh | 2240-2815 |
 | firered | flag | flags | 1-31 |
 | firered | flag | flags_frlg | 32-1279,2048-2303,16384-16511 |
 | firered | var | vars | 16384-16415,32768-32789 |
@@ -154,21 +157,27 @@ Each trainer owns the defeat flag at 1280 plus its trainer ID. FireRed uses its 
 | heartgold | flag | flags | 1-1279,5376-5631,16384-16511 |
 | heartgold | flag | flags_kanto | 5632-6399 |
 | heartgold | flag | flags_johto | 6400-7167 |
+| heartgold | flag | flags_sinnoh | 7168-7935 |
 | heartgold | var | vars | 16384-16639,32768-32789 |
 | heartgold | var | vars_kanto | 16640-16719 |
 | heartgold | var | vars_johto | 16720-16879 |
+| heartgold | var | vars_sinnoh | 16880-17039 |
 | heartgold | trainer | opponents | 1-863 |
 | heartgold | trainer | opponents_frlg | 864-1487 |
 | heartgold | trainer | opponents_johto | 1488-2239 |
+| heartgold | trainer | opponents_sinnoh | 2240-2815 |
 | platinum | flag | flags | 1-1279,5376-5631,16384-16511 |
 | platinum | flag | flags_kanto | 5632-6399 |
 | platinum | flag | flags_johto | 6400-7167 |
+| platinum | flag | flags_sinnoh | 7168-7935 |
 | platinum | var | vars | 16384-16639,32768-32789 |
 | platinum | var | vars_kanto | 16640-16719 |
 | platinum | var | vars_johto | 16720-16879 |
+| platinum | var | vars_sinnoh | 16880-17039 |
 | platinum | trainer | opponents | 1-863 |
 | platinum | trainer | opponents_frlg | 864-1487 |
 | platinum | trainer | opponents_johto | 1488-2239 |
+| platinum | trainer | opponents_sinnoh | 2240-2815 |
 
 Temporary names and direct symbolic aliases refer to the original owner. Hidden item and trainer range markers do not claim entries. Special flags and variables live outside the saved ranges. In flags_frlg.h the unused labels at 0x4002 and 0x4004 share their numbers with FLAG_ENABLE_MULTI_CORRIDOR_DOOR and FLAG_STORING_ITEMS_IN_PYRAMID_BAG respectively. Only these two unused labels are exempt at those addresses.
 
