@@ -4661,7 +4661,7 @@ u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)
 {
     if (IS_FRLG)
         return NationalToKantoOrder(nationalNum);
-    return NationalToHoennOrder(nationalNum);
+    return GAME_REGION == REGION_JOHTO ? (u32)NationalToJohtoOrder(nationalNum) : (u32)NationalToHoennOrder(nationalNum);
 }
 
 enum KantoDexOrder NationalToKantoOrder(enum NationalDexOrder nationalNum)
@@ -4713,7 +4713,7 @@ u32 SpeciesToRegionalPokedexNum(enum Species species)
 {
     if (IS_FRLG)
         return SpeciesToKantoPokedexNum(species);
-    return SpeciesToHoennPokedexNum(species);
+    return GAME_REGION == REGION_JOHTO ? (u32)SpeciesToJohtoPokedexNum(species) : (u32)SpeciesToHoennPokedexNum(species);
 }
 
 enum KantoDexOrder SpeciesToKantoPokedexNum(enum Species species)
@@ -4734,7 +4734,7 @@ enum NationalDexOrder RegionalToNationalOrder(u32 regionalNum)
 {
     if (IS_FRLG)
         return KantoToNationalOrder(regionalNum);
-    return HoennToNationalOrder(regionalNum);
+    return GAME_REGION == REGION_JOHTO ? JohtoToNationalOrder(regionalNum) : HoennToNationalOrder(regionalNum);
 }
 
 enum NationalDexOrder KantoToNationalOrder(enum KantoDexOrder kantoNum)
@@ -5062,7 +5062,7 @@ u16 SpeciesToPokedexNum(enum Species species)
     else
     {
         species = SpeciesToRegionalPokedexNum(species);
-        if (species <= REGIONAL_DEX_COUNT)
+        if (species <= REGIONAL_DEX_COUNT && !(GAME_REGION == REGION_JOHTO && species == 0)) // Johto hides a number that is not in its list.
             return species;
         return 0xFFFF;
     }
@@ -5072,7 +5072,7 @@ bool32 IsSpeciesInRegionalDex(enum Species species)
 {
     if (IS_FRLG)
         return IsSpeciesInKantoDex(species);
-    return IsSpeciesInHoennDex(species);
+    return GAME_REGION == REGION_JOHTO ? IsSpeciesInJohtoDex(species) : IsSpeciesInHoennDex(species);
 }
 
 bool32 IsSpeciesInKantoDex(enum Species species)
@@ -7042,3 +7042,74 @@ bool32 IsMonValidForBattle(struct Pokemon *mon)
     enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
     return species != SPECIES_NONE && species != SPECIES_EGG;
 }
+
+// The Johto Pokédex. It has no source file of its own, and it stands below every recorded
+// line number, because a new object file or a moved line changes the ROMs of the other games.
+// The order was compared with Pokémon Heart and Soul, whose authors docs/contracts/regions.md credits.
+#if IS_HGSS
+
+static const enum NationalDexOrder sJohtoToNationalOrder[JOHTO_DEX_COUNT - 1] =
+{
+#define JOHTO_TO_NATIONAL(name) [JOHTO_DEX_##name - 1] = NATIONAL_DEX_##name,
+    FOREACH_SPECIES_IN_JOHTO_DEX_ORDER(JOHTO_TO_NATIONAL)
+#undef JOHTO_TO_NATIONAL
+};
+
+enum NationalDexOrder JohtoToNationalOrder(enum JohtoDexOrder johtoNum)
+{
+    if (johtoNum == JOHTO_DEX_NONE || johtoNum >= JOHTO_DEX_COUNT)
+        return NATIONAL_DEX_NONE;
+
+    return sJohtoToNationalOrder[johtoNum - 1];
+}
+
+enum JohtoDexOrder NationalToJohtoOrder(enum NationalDexOrder nationalNum)
+{
+    if (nationalNum == NATIONAL_DEX_NONE)
+        return JOHTO_DEX_NONE;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sJohtoToNationalOrder); i++)
+    {
+        if (sJohtoToNationalOrder[i] == nationalNum)
+            return i + 1;
+    }
+    return JOHTO_DEX_NONE;
+}
+
+enum JohtoDexOrder SpeciesToJohtoPokedexNum(enum Species species)
+{
+    return NationalToJohtoOrder(SpeciesToNationalPokedexNum(species));
+}
+
+bool32 IsSpeciesInJohtoDex(enum Species species)
+{
+    return SpeciesToJohtoPokedexNum(species) != JOHTO_DEX_NONE;
+}
+
+u16 GetJohtoPokedexCount(u8 caseID)
+{
+    u32 count = 0;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sJohtoToNationalOrder); i++)
+    {
+        if (GetSetPokedexFlag(sJohtoToNationalOrder[i], caseID))
+            count++;
+    }
+    return count;
+}
+
+// Mew and Celebi are not needed.
+bool16 HasAllJohtoMons(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJohtoToNationalOrder); i++)
+    {
+        enum NationalDexOrder dexNum = sJohtoToNationalOrder[i];
+        const struct SpeciesInfo *info = &gSpeciesInfo[NationalPokedexNumToSpecies(dexNum)];
+
+        if (!(info->isMythical && !info->dexForceRequired) && !GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+#endif // IS_HGSS
