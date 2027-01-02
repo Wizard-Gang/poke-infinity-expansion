@@ -6,7 +6,7 @@ import { fields, readDescriptions, readMapSets, readRepository, readTargets, res
 // Two made-up regions with one target each. Duo stands for a combined build of two games. They reserve no ID.
 const values = { GAME_REGION: 'REGION_TEST', GAME_START_MAP: 'MAP_TEST_ROOM', GAME_START_X: '-1', GAME_START_Y: '4',
   GAME_START_IN_TRUCK: 'FALSE', GAME_START_HEAL: 'HEAL_LOCATION_TEST', GAME_DEX_ENDS_AT_DEOXYS: 'FALSE', GAME_HAS_CRIES: 'TRUE',
-  GAME_HAS_TIME_ENCOUNTERS: 'FALSE', GAME_HAS_FOLLOWERS: 'FALSE' };
+  GAME_HAS_TIME_ENCOUNTERS: 'FALSE', GAME_HAS_FOLLOWERS: 'FALSE', GAME_USES_MACHINE_CLOCK: 'FALSE' };
 const block = (word, define, more = {}) => '#' + word + ' defined(' + define + ')\n' + Object.entries({ ...values, ...more })
   .filter(([, value]) => value !== null).map(([name, value]) => '    #define ' + name + ' ' + value + ' // Why.\n').join('');
 const header = (sun = {}, duo = {}) => block('if', 'DUO', { GAME_REGION: 'REGION_DUO', GAME_START_MAP: 'MAP_TEST_HUT', ...duo }) + block('elif', 'SUN', sun) + '#else\n    #error "None"\n#endif\n';
@@ -66,13 +66,14 @@ test('this repository describes every engine target', () => {
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_CRIES), ['TRUE', 'TRUE', 'FALSE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_TIME_ENCOUNTERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.deepEqual(Object.values(games).map(game => game.GAME_HAS_FOLLOWERS), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
+  assert.deepEqual(Object.values(games).map(game => game.GAME_USES_MACHINE_CLOCK), ['FALSE', 'FALSE', 'TRUE', 'FALSE']);
   assert.throws(() => readTargets('BUILD_NAME ?= one\nifeq (one, $(or $(BUILD), $(MAKECMDGOALS)))\n    BUILD_NAME := one\n'), /repeated build target one/);
   assert.deepEqual(readMapSets('nothing'), {});
 });
 
 test('the engine reads the description where a new game starts', () => {
   const source = name => readFileSync(new URL('../game/src/' + name + '.c', import.meta.url), 'utf8');
-  for (const [file, used] of [['new_game', ['GAME_START_MAP', 'GAME_START_X', 'GAME_START_Y', 'GAME_START_HEAL']],
+  for (const [file, used] of [['new_game', ['GAME_START_MAP', 'GAME_START_X', 'GAME_START_Y', 'GAME_START_HEAL', 'GAME_USES_MACHINE_CLOCK']],
     ['overworld', ['GAME_START_IN_TRUCK']], ['pokedex', ['GAME_DEX_ENDS_AT_DEOXYS']]])
     for (const field of used) assert.match(source(file), new RegExp('\\b' + field + '\\b'), file + ' does not use ' + field);
   assert.match(readFileSync(new URL('../game/include/config/pokemon.h', import.meta.url), 'utf8'), /^#define P_CRIES_ENABLED +GAME_HAS_CRIES\b/m);
