@@ -17,6 +17,7 @@ Route30_MrPokemonsHouse_OnFrame:
 
 Route30_MrPokemonsHouse_EventScript_Errand::
 	lockall
+	startfollowerscene
 	applymovement LOCALID_MR_POKEMON, Route30_MrPokemonsHouse_Movement_Notices
 	waitmovement 0
 	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, Route30_MrPokemonsHouse_Movement_LookLeft
@@ -71,6 +72,7 @@ Route30_MrPokemonsHouse_EventScript_Errand::
 	setvar VAR_ELMS_LAB_STATE, 4
 	setvar VAR_ROUTE30_STATE, 2
 	setvar VAR_CHERRYGROVE_CITY_STATE, 3
+	endfollowerscene
 	releaseall
 	end
 

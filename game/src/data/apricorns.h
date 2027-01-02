@@ -15,4 +15,36 @@ const struct ApricornTree gApricornTrees[APRICORN_TREE_COUNT] =
         .apricornType = APRICORN_RED,
     },
     #endif
+    #if IS_HGSS
+    [APRICORN_TREE_ROUTE29] =
+    {
+        .minimum = 1,
+        .maximum = 1,
+        .apricornType = APRICORN_GREEN,
+    },
+    [APRICORN_TREE_ROUTE30_SOUTH] =
+    {
+        .minimum = 1,
+        .maximum = 1,
+        .apricornType = APRICORN_GREEN,
+    },
+    [APRICORN_TREE_ROUTE30_NORTH] =
+    {
+        .minimum = 1,
+        .maximum = 1,
+        .apricornType = APRICORN_PINK,
+    },
+    [APRICORN_TREE_ROUTE31] =
+    {
+        .minimum = 1,
+        .maximum = 1,
+        .apricornType = APRICORN_BLACK,
+    },
+    [APRICORN_TREE_VIOLET_CITY] =
+    {
+        .minimum = 1,
+        .maximum = 1,
+        .apricornType = APRICORN_YELLOW,
+    },
+    #endif
 };

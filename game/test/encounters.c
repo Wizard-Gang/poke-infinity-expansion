@@ -88,6 +88,46 @@ TEST("Encounter tables on Route 29 follow the hour, and Hoothoot is common only 
     SetTimeOfDay(0);
 }
 
+TEST("Encounter tables on Routes 30 and 31 have Spinarak at night and Ledyba in the morning")
+{
+    static const u16 maps[] = {MAP_ROUTE30, MAP_ROUTE31};
+
+    for (u32 i = 0; i < ARRAY_COUNT(maps); i++)
+    {
+        u32 headerId;
+        const struct WildPokemonInfo *morning, *night;
+
+        GoTo(maps[i]);
+        headerId = GetCurrentMapWildMonHeaderId();
+        ASSUME(headerId != HEADER_NONE);
+        morning = TableAt(headerId, MORNING_HOUR_BEGIN, WILD_AREA_LAND);
+        night = TableAt(headerId, NIGHT_HOUR_BEGIN, WILD_AREA_LAND);
+
+        EXPECT_NE(morning, night);
+        EXPECT_EQ(ChanceOf(morning, SPECIES_SPINARAK), 0);
+        EXPECT_GT(ChanceOf(morning, SPECIES_LEDYBA), 0);
+        EXPECT_EQ(ChanceOf(night, SPECIES_SPINARAK), 15);
+        EXPECT_EQ(ChanceOf(night, SPECIES_LEDYBA), 0);
+        EXPECT_EQ(TableAt(headerId, DAY_HOUR_BEGIN, WILD_AREA_LAND), morning);
+        // Water and fishing have no night table, so they keep the other one.
+        EXPECT_NE(TableAt(headerId, NIGHT_HOUR_BEGIN, WILD_AREA_WATER), NULL);
+        EXPECT_NE(TableAt(headerId, NIGHT_HOUR_BEGIN, WILD_AREA_FISHING), NULL);
+    }
+    SetTimeOfDay(0);
+}
+
+static bool32 HasNightTable(u32 headerId)
+{
+    static const u16 maps[] = {MAP_ROUTE29, MAP_ROUTE30, MAP_ROUTE31};
+
+    for (u32 i = 0; i < ARRAY_COUNT(maps); i++)
+    {
+        if (gWildMonHeaders[headerId].mapGroup == MAP_GROUP(maps[i]) && gWildMonHeaders[headerId].mapNum == MAP_NUM(maps[i]))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 TEST("Encounter tables of every other map are the same at each hour and none goes missing")
 {
     static const u8 areas[] = {WILD_AREA_LAND, WILD_AREA_WATER, WILD_AREA_ROCKS, WILD_AREA_FISHING, WILD_AREA_HIDDEN};
@@ -98,7 +138,7 @@ TEST("Encounter tables of every other map are the same at each hour and none goe
     {
         u32 found = 0;
 
-        if (gWildMonHeaders[i].mapGroup == MAP_GROUP(MAP_ROUTE29) && gWildMonHeaders[i].mapNum == MAP_NUM(MAP_ROUTE29))
+        if (HasNightTable(i))
             continue;
         maps++;
         for (u32 j = 0; j < ARRAY_COUNT(areas); j++)

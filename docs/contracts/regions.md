@@ -13,6 +13,7 @@ One engine source builds every game. A game is one build target in `game/Makefil
 | `GAME_DEX_ENDS_AT_DEOXYS` | Whether the complete Pokédex stops at Deoxys and leaves out Lugia and Ho-Oh |
 | `GAME_HAS_CRIES` | Whether the cartridge holds the Pokémon cries, about 9 MB. The HeartGold / SoulSilver and Sinnoh builds go without them for now, and [#22](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/22) brings them back. |
 | `GAME_HAS_TIME_ENCOUNTERS` | Whether wild Pokémon depend on the time of day. Only the HeartGold / SoulSilver build has it on. |
+| `GAME_HAS_FOLLOWERS` | Whether the lead Pokémon walks behind the player. Only the HeartGold / SoulSilver build has it on. A scene where it would stand in the way starts with `startfollowerscene` and runs `endfollowerscene` before every way out. |
 
 Other parts of a region already have one source. Do not copy them into the description.
 

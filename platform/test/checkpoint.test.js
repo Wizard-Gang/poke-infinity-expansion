@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { flashProblem, inspect, pack, sealSector, unpack } from '../web/save-check.js';
 import { trainerSave } from '../scripts/trainers.js';
 
-const profiles = Object.fromEntries(['emerald-v7', 'gen1-frlg-v2'].map(id => [id, JSON.parse(readFileSync('profiles/saves/' + id + '.json'))]));
+const profiles = Object.fromEntries(['emerald-v8', 'gen1-frlg-v3'].map(id => [id, JSON.parse(readFileSync('profiles/saves/' + id + '.json'))]));
 test('keeps native cartridge bytes, resume data, location and build separate', async () => {
   const build = { hash: 'b'.repeat(64) };
   const state = Uint8Array.of(255, 0, 42, 73);
@@ -48,7 +48,7 @@ test('save schema and account slot are independent of ROM identity and byte leng
   await assert.rejects(unpack(legacy, { ...build, saveSchema: 1 }), /schema/);
 });
 
-const profile = profiles['emerald-v7'], sector = profile.sectorSize;
+const profile = profiles['emerald-v8'], sector = profile.sectorSize;
 const trainer = await trainerSave(3);
 const changed = change => {
   const copy = Uint8Array.from(trainer);
@@ -84,25 +84,25 @@ test('a flash the game never saved to is no save yet', () => {
 });
 test('a slot takes only its own cartridge and layouts, whatever the ROM hash', async () => {
   const look = async (build, saveId, flash = trainer) =>
-    inspect(await pack({ saveSchema: 6, ...build }, 'Lobby', flash, new Uint8Array(9)).arrayBuffer(), saveId, profiles[saveId]);
+    inspect(await pack({ saveSchema: 7, ...build }, 'Lobby', flash, new Uint8Array(9)).arrayBuffer(), saveId, profiles[saveId]);
   const [emerald, kanto] = Object.keys(profiles).map(saveId => ({ hash: 'a'.repeat(64), saveId, saveLayoutSha256: profiles[saveId].layouts[0] }));
-  const first = await look(emerald, 'emerald-v7'), rebuilt = await look({ ...emerald, hash: 'b'.repeat(64) }, 'emerald-v7');
+  const first = await look(emerald, 'emerald-v8'), rebuilt = await look({ ...emerald, hash: 'b'.repeat(64) }, 'emerald-v8');
   assert.equal(first.problem, undefined);
   assert.equal(rebuilt.problem, undefined);
   assert.equal(first.flash, rebuilt.flash);
   assert.notEqual(first.digest, rebuilt.digest);
   const red = changed((b, v) => { v.setUint16(0x92, 1, true); sealSector(v, 0, profile); });
-  assert.equal((await look(kanto, 'gen1-frlg-v2', red)).problem, undefined);
+  assert.equal((await look(kanto, 'gen1-frlg-v3', red)).problem, undefined);
   // The bytes decide, whatever the header says.
-  assert.match((await look(kanto, 'gen1-frlg-v2')).problem, /another cartridge/);
-  assert.match((await look(emerald, 'emerald-v7', red)).problem, /another cartridge/);
-  assert.match((await look(kanto, 'emerald-v7')).problem, /another cartridge/);
+  assert.match((await look(kanto, 'gen1-frlg-v3')).problem, /another cartridge/);
+  assert.match((await look(emerald, 'emerald-v8', red)).problem, /another cartridge/);
+  assert.match((await look(kanto, 'emerald-v8')).problem, /another cartridge/);
   // Both games share a layout, so a label with this slot is refused by the cartridge ID inside the save.
-  assert.match((await look({ ...kanto, saveId: 'emerald-v7' }, 'emerald-v7', red)).problem, /another cartridge/);
-  assert.match((await look({ ...emerald, saveLayoutSha256: 'f'.repeat(64) }, 'emerald-v7')).problem, /layout/);
-  assert.match((await look({ ...emerald, saveLayoutSha256: undefined }, 'emerald-v7')).problem, /layout/);
-  assert.match((await look({ ...emerald, saveSchema: 3 }, 'emerald-v7')).problem, /schema/);
-  assert.match((await look(emerald, 'emerald-v7', trainer.subarray(0, 5000))).problem, /size/);
-  assert.equal((await look(emerald, 'emerald-v7', new Uint8Array())).flash, null);
-  assert.match((await inspect(Uint8Array.of(1), 'emerald-v7', profile)).problem, /read/);
+  assert.match((await look({ ...kanto, saveId: 'emerald-v8' }, 'emerald-v8', red)).problem, /another cartridge/);
+  assert.match((await look({ ...emerald, saveLayoutSha256: 'f'.repeat(64) }, 'emerald-v8')).problem, /layout/);
+  assert.match((await look({ ...emerald, saveLayoutSha256: undefined }, 'emerald-v8')).problem, /layout/);
+  assert.match((await look({ ...emerald, saveSchema: 3 }, 'emerald-v8')).problem, /schema/);
+  assert.match((await look(emerald, 'emerald-v8', trainer.subarray(0, 5000))).problem, /size/);
+  assert.equal((await look(emerald, 'emerald-v8', new Uint8Array())).flash, null);
+  assert.match((await inspect(Uint8Array.of(1), 'emerald-v8', profile)).problem, /read/);
 });

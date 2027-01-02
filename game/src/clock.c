@@ -113,6 +113,22 @@ void ClockAdvance(const struct ClockProfile *profile, u16 *savedDay, s32 today, 
         profile->weekly(weeks);
 }
 
+bool32 ClockWorks(s32 minute, u16 errors)
+{
+    return minute >= 0 && !(errors & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK));
+}
+
+// Whether a wait of `length` minutes is over. After the clock went back, a wait starts again
+// instead of lasting longer than its full length. Without a clock nothing changes.
+bool32 ClockWaitOver(u32 *until, u32 length, s32 minute, u16 errors)
+{
+    if (!ClockWorks(minute, errors))
+        return FALSE;
+    if (*until > minute + length)
+        *until = minute + length;
+    return minute >= *until;
+}
+
 static void UpdatePerMinute(struct Time *localTime)
 {
     struct Time difference;

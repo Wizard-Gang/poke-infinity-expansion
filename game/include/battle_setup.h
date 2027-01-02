@@ -144,6 +144,11 @@ void BattleSetup_StartTrainerBattle_Debug(void);
 s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId);
 s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId);
 u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBattleTrainerId);
+void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 tableId);
+bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table, u16 firstBattleTrainerId);
+void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId);
+struct ContactProfile;
+bool32 UpdateRandomTrainerRematches(const struct ContactProfile *profile, u16 mapGroup, u16 mapNum);
 u8 GetRivalBattleFlags(void);
 // The tutorial's value holds the bit for healing too. Johto's first rival battle heals, but it teaches nothing.
 #define IS_RIVAL_BATTLE_TUTORIAL(flags) (IS_HGSS ? ((flags) & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL : ((flags) & RIVAL_BATTLE_TUTORIAL) != 0)

@@ -33,4 +33,4 @@ Run `node --test tests/behavior.test.mjs` for the offline failure cases. Missing
 
 ## Limits
 
-The shared engine keeps separate slots and combines two Kanto editions. The HnS progression clock does not establish weekday behavior. Regional warp playthroughs, separate edition choices, browser comparisons and activation of followers remain open. Add calls and cooldowns once [#11](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/11) supplies the corresponding behavior. New profiles need explicit evidence before they can pass.
+The shared engine keeps separate slots and combines two Kanto editions. The HnS progression clock does not establish weekday behavior. Regional warp playthroughs, separate edition choices, browser comparisons and activation of followers remain open. The `Match call` tests cover calls, cooldowns and rematches with made-up regions. No pinned baseline for them exists, because the baseline neither saves nor declines a call. New profiles need explicit evidence before they can pass.
