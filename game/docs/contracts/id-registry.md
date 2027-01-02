@@ -52,7 +52,7 @@ A trainer's ID also picks its "defeated" flag, so an ID range is a flag range to
 | 0-863 | Hoenn | Confirmed in the base |
 | 864-1487 | Kanto | Confirmed in the base |
 | 1488-2239 | Johto | Confirmed; 1488-1783 used. The base already has 209 of the 296. 1697-1701 are the first story trainers |
-| 2240-2815 | Sinnoh | Confirmed; 2240-2755 used. The base already has 2240-2245 |
+| 2240-2815 | Sinnoh | Confirmed; 2240-2755 used. The base already has 2240-2251 |
 | 2816-3167 | Sinnoh; no trainers, the flags hold items on the ground | Confirmed; the flags of 2816-3113 used |
 | 3168-4095 | Unova | Confirmed; within 3169-3783 used |
 
@@ -73,7 +73,7 @@ Numbers count from `RESERVED_FLAGS_START` (7168). There are four blocks of 768, 
 
 | Offsets | Owner | Checked |
 | --- | --- | --- |
-| 0-767, block 1 | Sinnoh | Confirmed. The base already has 0-25, the first story, Briar Lane and Copperwick |
+| 0-767, block 1 | Sinnoh | Confirmed. The base already has 0-35: the first story, Briar Lane, Copperwick, the eight Badges (26-33) and the first Gym |
 | 768-1535, block 2 | Unova | Confirmed |
 | 1536-1791, first 256 of block 3 | Unova | Confirmed; used to 1714 |
 | 1792-1919, 256-383 of block 3 | Sinnoh | Confirmed; 1792-1888 used. 1877-1888 hold the twelve ground items of settled collision 1 |
