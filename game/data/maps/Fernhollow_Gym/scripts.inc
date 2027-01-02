@@ -224,7 +224,7 @@ Fernhollow_Gym_Text_QuillAfter:
 
 Fernhollow_Gym_Text_TamsinIntro:
 	.string "Tamsin: You helped us in the hollow,\n"
-	.string "and now everybody is home.\p"
+	.string "and now the bell calls us home.\p"
 	.string "So let me thank you properly: by not\n"
 	.string "holding back at all!$"
 
