@@ -24,5 +24,9 @@
 // One bit for each Apricorn tree that was picked today. Both are cleared every day.
 #define VAR_JOHTO_APRICORN_TREES_1    (JOHTO_VARS_START + 143)
 #define VAR_JOHTO_APRICORN_TREES_2    (JOHTO_VARS_START + 144)
+// What Mom saves for the player, in two halves. See mom_savings.h for the states.
+#define VAR_MOM_SAVINGS_LOW           (JOHTO_VARS_START + 145)
+#define VAR_MOM_SAVINGS_HIGH          (JOHTO_VARS_START + 146)
+#define VAR_MOM_SAVINGS_STATE         (JOHTO_VARS_START + 147)
 
 #endif // GUARD_CONSTANTS_VARS_JOHTO_H
