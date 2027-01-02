@@ -49,6 +49,7 @@
   - [How to use FRLG](tutorials/how_to_frlg.md)
     - [FireRed and LeafGreen exclusives in one ROM](frlg-exclusives.md)
   - [HeartGold and SoulSilver exclusives in one ROM](hgss-exclusives.md)
+  - [Diamond, Pearl and Platinum exclusives in one ROM](dppt-exclusives.md)
   - [Ruby and Sapphire exclusives in one ROM](rs-exclusives.md)
   - [Emerald gap audit](emerald-gap-audit.md)
   - [How to delete vanilla maps](tutorials/how_to_delete_vanilla_maps.md)
