@@ -198,7 +198,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
     [MENU_ACTION_POKEMON]         = {gText_MenuPokemon, {.u8_void = StartMenuPokemonCallback}},
     [MENU_ACTION_BAG]             = {gText_MenuBag,     {.u8_void = StartMenuBagCallback}},
-    [MENU_ACTION_POKENAV]         = {gText_MenuPokenav, {.u8_void = StartMenuPokeNavCallback}},
+    [MENU_ACTION_POKENAV]         = {IS_HGSS ? COMPOUND_STRING("POKéGEAR") : gText_MenuPokenav, {.u8_void = StartMenuPokeNavCallback}},
     [MENU_ACTION_PLAYER]          = {gText_MenuPlayer,  {.u8_void = StartMenuPlayerNameCallback}},
     [MENU_ACTION_SAVE]            = {gText_MenuSave,    {.u8_void = StartMenuSaveCallback}},
     [MENU_ACTION_OPTION]          = {gText_MenuOption,  {.u8_void = StartMenuOptionCallback}},
@@ -342,6 +342,16 @@ static void AddStartMenuAction(u8 action)
     AppendToList(sCurrentStartMenuActions, &sNumStartMenuActions, action);
 }
 
+static bool32 HasPokenav(void)
+{
+#if IS_HGSS
+    // The Pokégear has one screen for now, the map. The Guide Gent gives its card at the end of his tour.
+    return FlagGet(FLAG_RECEIVED_POKEGEAR) && VarGet(VAR_CHERRYGROVE_CITY_STATE) != 0;
+#else
+    return FlagGet(FLAG_SYS_POKENAV_GET) == TRUE;
+#endif
+}
+
 static void BuildNormalStartMenu(void)
 {
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
@@ -355,7 +365,7 @@ static void BuildNormalStartMenu(void)
 
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    if (HasPokenav())
         AddStartMenuAction(MENU_ACTION_POKENAV);
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
@@ -372,7 +382,7 @@ static void BuildDebugStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    if (HasPokenav())
         AddStartMenuAction(MENU_ACTION_POKENAV);
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
@@ -398,7 +408,7 @@ static void BuildLinkModeStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    if (HasPokenav())
     {
         AddStartMenuAction(MENU_ACTION_POKENAV);
     }
@@ -413,7 +423,7 @@ static void BuildUnionRoomStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    if (HasPokenav())
     {
         AddStartMenuAction(MENU_ACTION_POKENAV);
     }
@@ -732,6 +742,13 @@ static bool8 StartMenuBagCallback(void)
     return FALSE;
 }
 
+#if IS_HGSS
+static void CB2_OpenPokegear(void)
+{
+    FieldInitRegionMap(CB2_ReturnToFieldWithOpenMenu);
+}
+#endif
+
 static bool8 StartMenuPokeNavCallback(void)
 {
     if (!gPaletteFade.active)
@@ -739,7 +756,11 @@ static bool8 StartMenuPokeNavCallback(void)
         PlayRainStoppingSoundEffect();
         RemoveExtraStartMenuWindows();
         CleanupOverworldWindowsAndTilemaps();
+#if IS_HGSS
+        SetMainCallback2(CB2_OpenPokegear);
+#else
         SetMainCallback2(CB2_InitPokeNav);  // Display PokéNav
+#endif
 
         return TRUE;
     }

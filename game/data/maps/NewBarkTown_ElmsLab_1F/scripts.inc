@@ -336,7 +336,24 @@ NewBarkTown_ElmsLab_1F_EventScript_ElmMeetAssistant:
 	end
 
 NewBarkTown_ElmsLab_1F_EventScript_ElmHowIsEgg:
+	goto_if_ge VAR_ELMS_LAB_STATE, 8, NewBarkTown_ElmsLab_1F_EventScript_ElmTakeCare
+	callnative CheckPartyForHatchedTogepi, requests_effects=1
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_ElmsLab_1F_EventScript_ElmSeesTogepi
 	msgbox NewBarkTown_ElmsLab_1F_Text_HowIsEgg, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_ElmSeesTogepi:
+	msgbox NewBarkTown_ElmsLab_1F_Text_ItHatched, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_ELMS_LAB_STATE, 8
+	msgbox NewBarkTown_ElmsLab_1F_Text_Everstone, MSGBOX_DEFAULT
+	release
+	end
+
+NewBarkTown_ElmsLab_1F_EventScript_ElmTakeCare:
+	msgbox NewBarkTown_ElmsLab_1F_Text_TakeCare, MSGBOX_DEFAULT
 	release
 	end
 
@@ -903,6 +920,28 @@ NewBarkTown_ElmsLab_1F_Text_HowIsEgg:
 	.string "everywhere you go?\p"
 	.string "Time and care will make it hatch and\n"
 	.string "give you a healthy Pokémon eventually!$"
+
+NewBarkTown_ElmsLab_1F_Text_ItHatched:
+	.string "Professor Elm: {PLAYER}! That Pokémon...\n"
+	.string "Did it hatch from the Egg?\p"
+	.string "Amazing! I have never seen one like it\n"
+	.string "in Johto!\p"
+	.string "So that Egg really was a discovery. I\n"
+	.string "must tell Mr. Pokémon about this!\p"
+	.string "Thank you for showing me. Please, take\n"
+	.string "this!$"
+
+NewBarkTown_ElmsLab_1F_Text_Everstone:
+	.string "Professor Elm: That’s an Everstone. A\n"
+	.string "Pokémon that holds it will not evolve.\p"
+	.string "Some people like their Pokémon just\n"
+	.string "the way they are!$"
+
+NewBarkTown_ElmsLab_1F_Text_TakeCare:
+	.string "Professor Elm: Hi, {PLAYER}! How are\n"
+	.string "you and your Pokémon getting along?\p"
+	.string "There is still so much to learn about\n"
+	.string "them. Keep up the good work!$"
 
 NewBarkTown_ElmsLab_1F_Text_LoudNoise:
 	.string "There was a loud noise outside... When\n"
